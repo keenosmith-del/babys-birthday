@@ -14,6 +14,8 @@ import type { BubbleTeaResponse } from "../content/bubbleTea";
 
 import type { BraceletResponse } from "../content/bracelet";
 
+import type { DateNightResponse } from "../content/dateNight";
+
 export interface SavedRingResponse extends RingSpecification {
   savedAt: string;
 }
@@ -39,6 +41,8 @@ interface ResponseState {
 
   bracelet: BraceletResponse | null;
 
+  dateNight: DateNightResponse | null;
+
   saveRing: (ring: RingSpecification) => void;
 
   saveQuizAnswers: (answers: QuizAnswer[]) => void;
@@ -52,6 +56,8 @@ interface ResponseState {
   saveBubbleTea: (bubbleTea: BubbleTeaResponse) => void;
 
   saveBracelet: (bracelet: BraceletResponse) => void;
+
+  saveDateNight: (dateNight: DateNightResponse) => void;
 
   clearResponses: () => void;
 }
@@ -72,6 +78,8 @@ export const useResponseStore = create<ResponseState>()(
       bubbleTea: null,
 
       bracelet: null,
+
+      dateNight: null,
 
       saveRing: (ring) =>
         set({
@@ -122,6 +130,15 @@ export const useResponseStore = create<ResponseState>()(
           },
         }),
 
+      saveDateNight: (dateNight) =>
+        set({
+          dateNight: {
+            ...dateNight,
+
+            snacks: [...dateNight.snacks],
+          },
+        }),
+
       clearResponses: () =>
         set({
           ring: null,
@@ -137,6 +154,8 @@ export const useResponseStore = create<ResponseState>()(
           bubbleTea: null,
 
           bracelet: null,
+
+          dateNight: null,
         }),
     }),
     {
@@ -158,6 +177,8 @@ export const useResponseStore = create<ResponseState>()(
         bubbleTea: state.bubbleTea,
 
         bracelet: state.bracelet,
+
+        dateNight: state.dateNight,
       }),
     },
   ),

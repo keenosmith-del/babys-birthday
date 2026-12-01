@@ -28,6 +28,8 @@ import BraceletScene from "../scenes/08-bracelet/BraceletScene";
 
 import DateNightScene from "../scenes/08-date-night/DateNightScene";
 
+import ConstellationScene from "../scenes/09-constellation/ConstellationScene";
+
 export default function SceneController() {
   const currentScene = useExperienceStore((state) => state.currentScene);
 
@@ -81,6 +83,10 @@ export default function SceneController() {
     advanceScene("bracelet", "date-night");
   }, [advanceScene]);
 
+  const completeDateNight = useCallback(() => {
+    advanceScene("date-night", "constellation");
+  }, [advanceScene]);
+
   switch (currentScene) {
     case "introduction":
       return <Introduction onComplete={completeIntroduction} />;
@@ -119,7 +125,10 @@ export default function SceneController() {
       return <BraceletScene onComplete={completeBracelet} />;
 
     case "date-night":
-      return <DateNightScene />;
+      return <DateNightScene onComplete={completeDateNight} />;
+
+    case "constellation":
+      return <ConstellationScene />;
 
     default:
       return null;

@@ -13,7 +13,8 @@ export type SceneId =
   | "sweets"
   | "bubble-tea"
   | "bracelet"
-  | "date-night";
+  | "date-night"
+  | "constellation";
 
 export type GiftKind = "coupon" | "keepsake";
 

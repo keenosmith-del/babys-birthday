@@ -1,0 +1,566 @@
+.date-scene-transition {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+}
+
+.date-scene,
+.date-spinner-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-8);
+
+  width: 100%;
+  max-width: 1000px;
+
+  text-align: center;
+}
+
+.date-artwork {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+}
+
+/* Dinner and movie-night options */
+
+.date-evening-options {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(30px, 7vw, 95px);
+
+  width: 100%;
+}
+
+.date-evening-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: var(--space-5);
+
+  width: 320px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: var(--radius-medium);
+
+  background: transparent;
+
+  color: var(--color-secondary);
+
+  font-size: var(--font-size-body);
+}
+
+.date-evening-art {
+  width: 100%;
+
+  aspect-ratio: 320 / 250;
+
+  transition: transform var(--duration-normal) var(--ease-smooth);
+}
+
+.date-evening-option:hover {
+  color: var(--color-primary);
+}
+
+.date-evening-option:hover .date-evening-art {
+  transform: scale(1.045);
+}
+
+.date-evening-option:active .date-evening-art {
+  transform: scale(0.98);
+}
+
+/* Shared visual selection options */
+
+.date-visual-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-3);
+
+  padding: 0;
+
+  border: 0;
+  border-radius: var(--radius-medium);
+
+  background: transparent;
+
+  color: var(--color-secondary);
+
+  font-size: var(--font-size-small);
+
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.date-visual-option:hover,
+.date-visual-option[aria-pressed="true"] {
+  color: var(--color-primary);
+}
+
+.date-visual-option[aria-pressed="true"] {
+  font-weight: var(--font-weight-medium);
+}
+
+.date-choice-indicator {
+  display: grid;
+  place-items: center;
+
+  width: 14px;
+  height: 14px;
+
+  border: 1px solid #d1d1d6;
+  border-radius: 50%;
+}
+
+.date-visual-option[aria-pressed="true"] .date-choice-indicator {
+  border-color: var(--color-primary);
+}
+
+.date-visual-option[aria-pressed="true"] .date-choice-indicator::after {
+  content: "";
+
+  display: block;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: var(--color-primary);
+}
+
+/* Movie genres */
+
+.date-genre-options {
+  display: grid;
+
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+
+  gap: clamp(14px, 3vw, 34px);
+
+  width: 100%;
+  max-width: 780px;
+}
+
+.date-genre-option {
+  min-width: 0;
+}
+
+.date-genre-art {
+  width: 94px;
+
+  aspect-ratio: 75 / 100;
+
+  transition: transform var(--duration-normal) var(--ease-smooth);
+}
+
+.date-genre-option:hover .date-genre-art {
+  transform: translateY(-5px);
+}
+
+.date-genre-option[aria-pressed="true"] .date-genre-art {
+  transform: translateY(-3px);
+}
+
+/* Movie spinner */
+
+.date-spinner-scene {
+  gap: var(--space-4);
+}
+
+.date-spinner {
+  position: relative;
+
+  width: 300px;
+
+  aspect-ratio: 1;
+
+  flex-shrink: 0;
+
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.date-spinner-wheel {
+  width: 100%;
+  height: 100%;
+
+  transform-origin: center center;
+}
+
+.date-spinner-wheel > svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+.date-spinner-pointer {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+}
+
+.date-spinner-result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 42px;
+}
+
+.date-spinner-result p {
+  margin: 0;
+
+  font-size: 23px;
+  font-weight: var(--font-weight-medium);
+
+  letter-spacing: -0.02em;
+
+  color: var(--color-primary);
+
+  animation: date-result-in 0.35s var(--ease-smooth) both;
+}
+
+.date-spinner-result > span {
+  font-size: var(--font-size-small);
+
+  color: var(--color-secondary);
+}
+
+@keyframes date-result-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Movie snacks */
+
+.date-snack-scene {
+  gap: var(--space-5);
+}
+
+.date-snack-tray {
+  position: relative;
+
+  width: 330px;
+
+  aspect-ratio: 320 / 190;
+}
+
+.date-empty-tray {
+  position: absolute;
+
+  left: 50%;
+  top: 47%;
+
+  transform: translate(-50%, -50%);
+
+  color: #a49c90;
+
+  font-size: var(--font-size-small);
+
+  pointer-events: none;
+}
+
+.date-snack-options {
+  display: grid;
+
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+
+  gap: clamp(12px, 3vw, 34px);
+
+  width: 100%;
+  max-width: 750px;
+}
+
+.date-snack-option {
+  min-width: 0;
+
+  gap: var(--space-2);
+}
+
+.date-snack-art {
+  width: 66px;
+  height: 66px;
+
+  transition: transform var(--duration-normal) var(--ease-smooth);
+}
+
+.date-snack-option:hover .date-snack-art {
+  transform: scale(1.09);
+}
+
+.date-snack-description {
+  min-height: 22px;
+
+  font-size: var(--font-size-caption);
+}
+
+/* Ingredient placement */
+
+.date-snack-enter {
+  transform-box: fill-box;
+
+  transform-origin: center;
+
+  animation: date-snack-drop 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes date-snack-drop {
+  from {
+    opacity: 0;
+
+    transform: translateY(-12px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Cosy clothing */
+
+.date-clothing-options {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  gap: clamp(24px, 6vw, 75px);
+
+  width: 100%;
+}
+
+.date-clothing-option {
+  width: 165px;
+
+  gap: var(--space-4);
+}
+
+.date-onesie-art {
+  width: 150px;
+
+  aspect-ratio: 160 / 230;
+
+  transition: transform var(--duration-normal) var(--ease-smooth);
+}
+
+.date-socks-art {
+  width: 145px;
+
+  aspect-ratio: 150 / 160;
+
+  transition: transform var(--duration-normal) var(--ease-smooth);
+}
+
+.date-clothing-option:hover .date-onesie-art,
+.date-clothing-option:hover .date-socks-art {
+  transform: scale(1.045);
+}
+
+/* Navigation controls */
+
+.date-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-4);
+}
+
+.date-navigation .button--primary {
+  min-width: 115px;
+}
+
+.date-text-button {
+  padding: 8px 12px;
+
+  border: 0;
+  border-radius: var(--radius-full);
+
+  background: transparent;
+
+  color: var(--color-secondary);
+
+  font-size: var(--font-size-small);
+
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.date-text-button:hover:not(:disabled) {
+  color: var(--color-primary);
+}
+
+.date-text-button:disabled {
+  opacity: 0.4;
+}
+
+/* Finished package */
+
+.date-finished-scene {
+  gap: var(--space-5);
+}
+
+.date-package-artwork {
+  width: 370px;
+
+  aspect-ratio: 360 / 290;
+}
+
+.date-package-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: var(--space-4);
+
+  width: 100%;
+  max-width: 700px;
+}
+
+.date-package-summary {
+  margin: 0;
+
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+
+  line-height: 1.5;
+
+  color: var(--color-primary);
+}
+
+.date-package-details .scene-description {
+  font-size: var(--font-size-small);
+}
+
+/* Collection flight */
+
+.date-flight-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+/* Compact desktop browser windows */
+
+@media (max-width: 900px) {
+  .date-evening-options {
+    gap: var(--space-8);
+  }
+
+  .date-evening-option {
+    width: 260px;
+  }
+
+  .date-genre-options {
+    gap: var(--space-3);
+  }
+
+  .date-genre-art {
+    width: 79px;
+  }
+
+  .date-snack-options {
+    gap: var(--space-3);
+  }
+
+  .date-snack-art {
+    width: 58px;
+    height: 58px;
+  }
+
+  .date-clothing-options {
+    gap: var(--space-8);
+  }
+
+  .date-clothing-option {
+    width: 140px;
+  }
+
+  .date-onesie-art {
+    width: 130px;
+  }
+
+  .date-socks-art {
+    width: 125px;
+  }
+}
+
+@media (max-height: 720px) {
+  .date-scene,
+  .date-spinner-scene {
+    gap: var(--space-4);
+  }
+
+  .date-scene .birthday-message,
+  .date-spinner-scene .birthday-message {
+    font-size: 40px;
+  }
+
+  .date-spinner {
+    width: 255px;
+  }
+
+  .date-snack-tray {
+    width: 280px;
+  }
+
+  .date-package-artwork {
+    width: 315px;
+  }
+
+  .date-onesie-art {
+    width: 130px;
+  }
+
+  .date-socks-art {
+    width: 125px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .date-snack-enter,
+  .date-spinner-result p {
+    animation: none;
+  }
+
+  .date-evening-art,
+  .date-genre-art,
+  .date-snack-art,
+  .date-onesie-art,
+  .date-socks-art {
+    transition: none;
+  }
+}
