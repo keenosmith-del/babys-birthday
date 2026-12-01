@@ -17,6 +17,7 @@ import {
   CircleDot,
   Film,
   Mail,
+  Utensils,
 } from "lucide-react";
 
 import { useExperienceStore } from "../../store/experienceStore";
@@ -28,6 +29,8 @@ import { constellationKeyId } from "../../content/constellation";
 import { loveLetterGiftId } from "../../content/loveLetter";
 
 import LetterReader from "./LetterReader";
+
+import { braaiGiftId } from "../../content/braai";
 
 import "./gift-collection.css";
 
@@ -183,11 +186,13 @@ export default function GiftCollection() {
                                           ? CircleDot
                                           : gift.id === "birthday-movie-night"
                                             ? Film
-                                            : gift.id === constellationKeyId
-                                              ? KeyRound
-                                              : gift.id === loveLetterGiftId
-                                                ? Mail
-                                                : Gift;
+                                            : gift.id === braaiGiftId
+                                              ? Utensils
+                                              : gift.id === constellationKeyId
+                                                ? KeyRound
+                                                : gift.id === loveLetterGiftId
+                                                  ? Mail
+                                                  : Gift;
 
                       return (
                         <div key={gift.id} className="collection-item">

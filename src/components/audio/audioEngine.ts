@@ -18,7 +18,9 @@ export type SoundEffect =
   | "star"
   | "unlock"
   | "candle"
-  | "celebrate";
+  | "celebrate"
+  | "braai-tongs"
+  | "bottle-open";
 
 interface AudioState {
   volume: number;
@@ -300,6 +302,135 @@ function noise(
   };
 }
 
+/*
+ * Continuous charcoal braai ambience.
+ *
+ * Filtered noise produces the gentle
+ * sizzle of cooking meat. Occasional
+ * short bursts simulate crackling coals.
+ *
+ * Returns an explicit cleanup function
+ * so the ambience cannot leak into
+ * subsequent scenes.
+ */
+
+export function startBraaiSizzle(): () => void {
+  const activeGraph = graph;
+
+  if (!activeGraph) {
+    return () => {};
+  }
+
+  const { context, effects, noiseBuffer } = activeGraph;
+
+  if (context.state === "closed") {
+    return () => {};
+  }
+
+  const source = context.createBufferSource();
+
+  const highPass = context.createBiquadFilter();
+
+  const lowPass = context.createBiquadFilter();
+
+  const envelope = context.createGain();
+
+  source.buffer = noiseBuffer;
+
+  source.loop = true;
+
+  highPass.type = "highpass";
+
+  highPass.frequency.value = 950;
+
+  lowPass.type = "lowpass";
+
+  lowPass.frequency.value = 4700;
+
+  envelope.gain.value = 0;
+
+  source.connect(highPass);
+
+  highPass.connect(lowPass);
+
+  lowPass.connect(envelope);
+
+  envelope.connect(effects);
+
+  source.start();
+
+  envelope.gain.setTargetAtTime(0.032, context.currentTime, 0.45);
+
+  let stopped = false;
+
+  /*
+   * Irregular little crackles beneath
+   * the continuous cooking sound.
+   */
+
+  const crackleTimer = window.setInterval(() => {
+    if (stopped || graph !== activeGraph || context.state !== "running") {
+      return;
+    }
+
+    const { muted, volume } = useAudioStore.getState();
+
+    if (muted || volume === 0) {
+      return;
+    }
+
+    if (Math.random() > 0.58) {
+      noise(
+        0.035 + Math.random() * 0.06,
+
+        0.025 + Math.random() * 0.03,
+
+        1200 + Math.random() * 2200,
+      );
+    }
+  }, 440);
+
+  function disconnect() {
+    source.disconnect();
+
+    highPass.disconnect();
+
+    lowPass.disconnect();
+
+    envelope.disconnect();
+  }
+
+  source.onended = disconnect;
+
+  return () => {
+    if (stopped) {
+      return;
+    }
+
+    stopped = true;
+
+    window.clearInterval(crackleTimer);
+
+    if (context.state === "closed") {
+      disconnect();
+
+      return;
+    }
+
+    const now = context.currentTime;
+
+    envelope.gain.cancelScheduledValues(now);
+
+    envelope.gain.setTargetAtTime(0, now, 0.035);
+
+    try {
+      source.stop(now + 0.16);
+    } catch {
+      disconnect();
+    }
+  };
+}
+
 function collectionChime() {
   tone(659.25, 0.28, 0.065);
 
@@ -414,6 +545,40 @@ export function playSound(effect: SoundEffect) {
 
     case "candle":
       noise(0.2, 0.065, 2200);
+      break;
+
+    case "braai-tongs":
+      /*
+       * Small metallic click, followed
+       * by a soft movement of food.
+       */
+
+      tone(1450, 0.055, 0.045, 0, "triangle");
+
+      noise(0.045, 0.07, 2900);
+
+      tone(920, 0.07, 0.025, 0.055, "triangle");
+
+      noise(0.16, 0.035, 1700, 0.07);
+
+      break;
+
+    case "bottle-open":
+      /*
+       * Crown cap releasing,
+       * pressure escaping and fizz.
+       */
+
+      tone(1750, 0.055, 0.08, 0, "triangle");
+
+      tone(380, 0.075, 0.085, 0.018);
+
+      noise(0.045, 0.16, 2800);
+
+      noise(0.32, 0.13, 4100, 0.035, "highpass");
+
+      noise(0.68, 0.055, 2400, 0.12, "highpass");
+
       break;
 
     case "celebrate":

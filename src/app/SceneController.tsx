@@ -36,6 +36,8 @@ import LoveLetterScene from "../scenes/11-love-letter/LoveLetterScene";
 
 import BirthdayRequestsScene from "../scenes/11-birthday-requests/BirthdayRequestsScene";
 
+import BraaiScene from "../scenes/08-braai/BraaiScene";
+
 export default function SceneController() {
   const currentScene = useExperienceStore((state) => state.currentScene);
 
@@ -90,7 +92,11 @@ export default function SceneController() {
   }, [advanceScene]);
 
   const completeDateNight = useCallback(() => {
-    advanceScene("date-night", "constellation");
+    advanceScene("date-night", "braai");
+  }, [advanceScene]);
+
+  const completeBraai = useCallback(() => {
+    advanceScene("braai", "constellation");
   }, [advanceScene]);
 
   const completeConstellation = useCallback(() => {
@@ -144,6 +150,9 @@ export default function SceneController() {
 
     case "date-night":
       return <DateNightScene onComplete={completeDateNight} />;
+
+    case "braai":
+      return <BraaiScene onComplete={completeBraai} />;
 
     case "constellation":
       return <ConstellationScene onComplete={completeConstellation} />;

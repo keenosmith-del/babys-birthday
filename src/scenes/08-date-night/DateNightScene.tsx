@@ -146,31 +146,6 @@ const dateConclusion = [
     fadeOutMs: 650,
     gapAfterMs: 250,
   },
-  {
-    id: "date-look-outside",
-
-    text: "For now, look outside.",
-
-    animation: "fade",
-
-    fadeInMs: 600,
-    holdMs: 2000,
-    fadeOutMs: 600,
-    gapAfterMs: 250,
-  },
-  {
-    id: "date-same-sky",
-
-    text: "We're still under the same sky.",
-
-    animation: "stream",
-
-    initialDelayMs: 150,
-    characterDelayMs: 65,
-    holdMs: 2500,
-    fadeOutMs: 650,
-    gapAfterMs: 300,
-  },
 ] as const satisfies readonly NarrativeMessage[];
 
 export default function DateNightScene({ onComplete }: DateNightSceneProps) {

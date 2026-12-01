@@ -16,6 +16,8 @@ import type { BraceletResponse } from "../content/bracelet";
 
 import type { DateNightResponse } from "../content/dateNight";
 
+import type { BraaiResponse } from "../content/braai";
+
 export interface SavedRingResponse extends RingSpecification {
   savedAt: string;
 }
@@ -43,6 +45,8 @@ interface ResponseState {
 
   dateNight: DateNightResponse | null;
 
+  braai: BraaiResponse | null;
+
   saveRing: (ring: RingSpecification) => void;
 
   saveQuizAnswers: (answers: QuizAnswer[]) => void;
@@ -58,6 +62,8 @@ interface ResponseState {
   saveBracelet: (bracelet: BraceletResponse) => void;
 
   saveDateNight: (dateNight: DateNightResponse) => void;
+
+  saveBraai: (braai: BraaiResponse) => void;
 
   clearResponses: () => void;
 }
@@ -80,6 +86,8 @@ export const useResponseStore = create<ResponseState>()(
       bracelet: null,
 
       dateNight: null,
+
+      braai: null,
 
       saveRing: (ring) =>
         set({
@@ -139,6 +147,15 @@ export const useResponseStore = create<ResponseState>()(
           },
         }),
 
+      saveBraai: (braai) =>
+        set({
+          braai: {
+            ...braai,
+
+            foods: [...braai.foods],
+          },
+        }),
+
       clearResponses: () =>
         set({
           ring: null,
@@ -156,6 +173,8 @@ export const useResponseStore = create<ResponseState>()(
           bracelet: null,
 
           dateNight: null,
+
+          braai: null,
         }),
     }),
     {
@@ -179,6 +198,8 @@ export const useResponseStore = create<ResponseState>()(
         bracelet: state.bracelet,
 
         dateNight: state.dateNight,
+
+        braai: state.braai,
       }),
     },
   ),

@@ -16,6 +16,7 @@ export type SceneId =
   | "bubble-tea"
   | "bracelet"
   | "date-night"
+  | "braai"
   | "constellation"
   | "treasure-hunt"
   | "love-letter"
