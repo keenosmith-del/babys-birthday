@@ -1,0 +1,180 @@
+.flower-scene-transition {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+}
+
+.flower-selection,
+.flower-confirmation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-10);
+
+  width: 100%;
+  max-width: 960px;
+
+  text-align: center;
+}
+
+/* Three individual bouquets */
+
+.flower-options {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(24px, 5vw, 75px);
+
+  width: 100%;
+}
+
+.flower-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-4);
+
+  width: 180px;
+
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-medium);
+
+  background: transparent;
+
+  color: var(--color-primary);
+
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.flower-option-artwork {
+  width: 160px;
+  height: 213px;
+}
+
+.flower-bouquet-svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+}
+
+.flower-option-name {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+
+  color: var(--color-secondary);
+
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.flower-option:hover .flower-option-name,
+.flower-option--selected .flower-option-name {
+  color: var(--color-primary);
+}
+
+.flower-option--selected .flower-option-name {
+  font-weight: var(--font-weight-medium);
+}
+
+/* Selection indicator */
+
+.flower-selection-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 14px;
+  height: 14px;
+
+  border: 1px solid #d1d1d6;
+  border-radius: 50%;
+}
+
+.flower-option--selected .flower-selection-indicator {
+  border-color: var(--color-primary);
+}
+
+.flower-selection-indicator > span {
+  display: block;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: var(--color-primary);
+}
+
+.flower-selection .button--primary {
+  min-width: 130px;
+}
+
+/* Selected bouquet */
+
+.flower-confirmation {
+  gap: var(--space-6);
+}
+
+.flower-confirmation .birthday-message {
+  max-width: 900px;
+}
+
+.flower-bouquet-stage {
+  width: 225px;
+  height: 300px;
+}
+
+.flower-confirmation-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: var(--space-5);
+
+  min-height: 90px;
+}
+
+.flower-confirmation-actions .button {
+  min-width: 110px;
+}
+
+@media (max-width: 900px) {
+  .flower-options {
+    gap: var(--space-6);
+  }
+
+  .flower-option {
+    width: 150px;
+  }
+
+  .flower-option-artwork {
+    width: 140px;
+    height: 187px;
+  }
+
+  .flower-confirmation .birthday-message {
+    font-size: 40px;
+  }
+}
+
+@media (max-height: 720px) {
+  .flower-selection {
+    gap: var(--space-6);
+  }
+
+  .flower-bouquet-stage {
+    width: 195px;
+    height: 260px;
+  }
+}

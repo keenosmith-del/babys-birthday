@@ -18,6 +18,10 @@ import PictureOfUsScene from "../scenes/06-picture-of-us/PictureOfUsScene";
 
 import LoveJarScene from "../scenes/07-love-jar/LoveJarScene";
 
+import FlowersScene from "../scenes/07-flowers/FlowersScene";
+
+import SweetsScene from "../scenes/07-sweets/SweetsScene";
+
 export default function SceneController() {
   const currentScene = useExperienceStore((state) => state.currentScene);
 
@@ -51,6 +55,14 @@ export default function SceneController() {
     advanceScene("picture-of-us", "love-jar");
   }, [advanceScene]);
 
+  const completeLoveJar = useCallback(() => {
+    advanceScene("love-jar", "flowers");
+  }, [advanceScene]);
+
+  const completeFlowers = useCallback(() => {
+    advanceScene("flowers", "sweets");
+  }, [advanceScene]);
+
   switch (currentScene) {
     case "introduction":
       return <Introduction onComplete={completeIntroduction} />;
@@ -74,7 +86,13 @@ export default function SceneController() {
       return <PictureOfUsScene onComplete={completePicture} />;
 
     case "love-jar":
-      return <LoveJarScene />;
+      return <LoveJarScene onComplete={completeLoveJar} />;
+
+    case "flowers":
+      return <FlowersScene onComplete={completeFlowers} />;
+
+    case "sweets":
+      return <SweetsScene />;
 
     default:
       return null;

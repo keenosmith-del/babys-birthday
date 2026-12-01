@@ -270,3 +270,87 @@
 
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
 }
+
+/* Collected love jar */
+
+.collected-love-notes {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  width: 100%;
+
+  margin: 14px 0 8px;
+}
+
+.collected-love-note-paper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  width: 100%;
+  min-height: 130px;
+
+  padding: 20px 14px;
+
+  border-radius: 4px;
+
+  text-align: center;
+}
+
+.collected-love-note-paper p {
+  margin: 0;
+
+  font-size: 13px;
+  line-height: 1.6;
+
+  color: var(--color-primary);
+}
+
+.collected-love-note-paper > span {
+  font-size: 12px;
+
+  color: #91636d;
+}
+
+.collected-love-note-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+.collected-love-note-nav > span {
+  font-size: 10px;
+
+  font-variant-numeric: tabular-nums;
+
+  color: var(--color-secondary);
+}
+
+.collected-love-note-nav button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 26px;
+  height: 26px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: var(--color-surface);
+
+  color: var(--color-primary);
+}
+
+.collected-love-note-nav button:hover {
+  background: var(--color-surface-hover);
+}

@@ -2,9 +2,21 @@ import { useEffect, useState } from "react";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-import { Gift, Ticket, X, ChevronRight } from "lucide-react";
+import {
+  Gift,
+  Ticket,
+  X,
+  ChevronRight,
+  Heart,
+  Flower2,
+  Gem,
+  Image as ImageIcon,
+  KeyRound,
+} from "lucide-react";
 
 import { useExperienceStore } from "../../store/experienceStore";
+
+import { CollectedLoveNotes } from "../../scenes/07-love-jar/LoveNote";
 
 import "./gift-collection.css";
 
@@ -127,6 +139,21 @@ export default function GiftCollection() {
                     {gifts.map((gift) => {
                       const expanded = selectedId === gift.id;
 
+                      const ItemIcon =
+                        gift.kind === "coupon"
+                          ? Ticket
+                          : gift.id === "love-jar"
+                            ? Heart
+                            : gift.id === "birthday-flowers"
+                              ? Flower2
+                              : gift.id === "custom-ring"
+                                ? Gem
+                                : gift.id === "picture-of-us"
+                                  ? ImageIcon
+                                  : gift.id === "secret-scratch-card"
+                                    ? KeyRound
+                                    : Gift;
+
                       return (
                         <div key={gift.id} className="collection-item">
                           <button
@@ -145,11 +172,7 @@ export default function GiftCollection() {
                                 color: gift.accent,
                               }}
                             >
-                              {gift.kind === "coupon" ? (
-                                <Ticket size={19} strokeWidth={1.6} />
-                              ) : (
-                                <Gift size={19} strokeWidth={1.6} />
-                              )}
+                              <ItemIcon size={19} strokeWidth={1.6} />
                             </span>
 
                             <span className="collection-item-information">
@@ -203,7 +226,9 @@ export default function GiftCollection() {
                                   />
                                 )}
 
-                                <p>{gift.description}</p>
+                                {gift.notes && gift.notes.length > 0 && (
+                                  <CollectedLoveNotes notes={gift.notes} />
+                                )}
 
                                 {gift.kind === "coupon" && (
                                   <span className="collection-item-expiry">

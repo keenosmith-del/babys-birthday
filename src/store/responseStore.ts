@@ -5,6 +5,8 @@ import type { RingSpecification } from "../content/ringOptions";
 
 import type { QuizAnswer } from "../content/relationshipQuiz";
 
+import type { FlowerType } from "../content/flowers";
+
 export interface SavedRingResponse extends RingSpecification {
   savedAt: string;
 }
@@ -22,11 +24,15 @@ interface ResponseState {
 
   picture: SavedPicture | null;
 
+  flower: FlowerType | null;
+
   saveRing: (ring: RingSpecification) => void;
 
   saveQuizAnswers: (answers: QuizAnswer[]) => void;
 
   savePicture: (picture: Omit<SavedPicture, "savedAt">) => void;
+
+  saveFlower: (flower: FlowerType) => void;
 
   clearResponses: () => void;
 }
@@ -39,6 +45,8 @@ export const useResponseStore = create<ResponseState>()(
       quizAnswers: [],
 
       picture: null,
+
+      flower: null,
 
       saveRing: (ring) =>
         set({
@@ -61,11 +69,17 @@ export const useResponseStore = create<ResponseState>()(
           },
         }),
 
+      saveFlower: (flower) =>
+        set({
+          flower,
+        }),
+
       clearResponses: () =>
         set({
           ring: null,
           quizAnswers: [],
           picture: null,
+          flower: null,
         }),
     }),
     {
@@ -75,8 +89,12 @@ export const useResponseStore = create<ResponseState>()(
 
       partialize: (state) => ({
         ring: state.ring,
+
         quizAnswers: state.quizAnswers,
+
         picture: state.picture,
+
+        flower: state.flower,
       }),
     },
   ),

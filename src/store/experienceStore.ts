@@ -8,7 +8,9 @@ export type SceneId =
   | "ring-designer"
   | "relationship-quiz"
   | "picture-of-us"
-  | "love-jar";
+  | "love-jar"
+  | "flowers"
+  | "sweets";
 
 export type GiftKind = "coupon" | "keepsake";
 
@@ -21,6 +23,8 @@ export interface GiftItem {
   accent: string;
 
   imageDataUrl?: string;
+
+  notes?: readonly string[];
 }
 
 export interface CollectedGift extends GiftItem {
