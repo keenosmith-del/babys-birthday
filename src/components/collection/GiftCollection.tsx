@@ -16,6 +16,7 @@ import {
   CupSoda,
   CircleDot,
   Film,
+  Mail,
 } from "lucide-react";
 
 import { useExperienceStore } from "../../store/experienceStore";
@@ -23,6 +24,10 @@ import { useExperienceStore } from "../../store/experienceStore";
 import { CollectedLoveNotes } from "../../scenes/07-love-jar/LoveNote";
 
 import { constellationKeyId } from "../../content/constellation";
+
+import { loveLetterGiftId } from "../../content/loveLetter";
+
+import LetterReader from "./LetterReader";
 
 import "./gift-collection.css";
 
@@ -39,6 +44,12 @@ export default function GiftCollection() {
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
+  const [readerOpen, setReaderOpen] = useState(false);
+
+  const collectedLetter = gifts.find(
+    (gift) => gift.id === loveLetterGiftId,
+  )?.letter;
+
   const reducedMotion = Boolean(useReducedMotion());
 
   const count = gifts.length;
@@ -47,7 +58,7 @@ export default function GiftCollection() {
     currentScene !== "introduction" && currentScene !== "gift-box";
 
   useEffect(() => {
-    if (!collectionOpen) {
+    if (!collectionOpen || readerOpen) {
       return;
     }
 
@@ -62,7 +73,13 @@ export default function GiftCollection() {
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [collectionOpen, setCollectionOpen]);
+  }, [collectionOpen, readerOpen, setCollectionOpen]);
+
+  useEffect(() => {
+    if (!collectionOpen) {
+      setReaderOpen(false);
+    }
+  }, [collectionOpen]);
 
   function toggleCollection() {
     setCollectionOpen(!collectionOpen);
@@ -168,7 +185,9 @@ export default function GiftCollection() {
                                             ? Film
                                             : gift.id === constellationKeyId
                                               ? KeyRound
-                                              : Gift;
+                                              : gift.id === loveLetterGiftId
+                                                ? Mail
+                                                : Gift;
 
                       return (
                         <div key={gift.id} className="collection-item">
@@ -244,6 +263,23 @@ export default function GiftCollection() {
 
                                 <p>{gift.description}</p>
 
+                                {gift.letter && (
+                                  <div className="collection-letter-actions">
+                                    <span className="collection-letter-date">
+                                      {gift.letter.date}
+                                    </span>
+
+                                    <button
+                                      type="button"
+                                      className="collection-letter-read"
+                                      onClick={() => setReaderOpen(true)}
+                                    >
+                                      <Mail size={14} strokeWidth={1.6} />
+                                      Read again
+                                    </button>
+                                  </div>
+                                )}
+
                                 {gift.notes && gift.notes.length > 0 && (
                                   <CollectedLoveNotes notes={gift.notes} />
                                 )}
@@ -305,6 +341,13 @@ export default function GiftCollection() {
               {count}
             </span>
           </motion.button>
+
+          {readerOpen && collectionOpen && collectedLetter && (
+            <LetterReader
+              letter={collectedLetter}
+              onClose={() => setReaderOpen(false)}
+            />
+          )}
         </motion.div>
       )}
     </AnimatePresence>

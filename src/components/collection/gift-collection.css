@@ -354,3 +354,58 @@
 .collected-love-note-nav button:hover {
   background: var(--color-surface-hover);
 }
+
+/* Collected love letter */
+
+.collection-letter-actions {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  width: 100%;
+
+  margin: 12px 0 16px;
+}
+
+.collection-letter-date {
+  display: block;
+
+  font-size: 11px;
+
+  color: var(--color-secondary);
+}
+
+.collection-letter-read {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  width: 100%;
+
+  min-height: 36px;
+
+  padding: 8px 12px;
+
+  border: 0;
+  border-radius: var(--radius-full);
+
+  background: var(--color-surface);
+
+  color: var(--color-primary);
+
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+
+.collection-letter-read:hover {
+  background: var(--color-surface-hover);
+}
+
+.collection-letter-read:active {
+  transform: scale(0.98);
+}

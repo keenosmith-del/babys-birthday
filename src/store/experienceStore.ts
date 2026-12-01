@@ -1,5 +1,7 @@
 import { create } from "zustand";
 
+import type { LoveLetterContent } from "../content/loveLetter";
+
 export type SceneId =
   | "introduction"
   | "gift-box"
@@ -16,21 +18,29 @@ export type SceneId =
   | "date-night"
   | "constellation"
   | "treasure-hunt"
-  | "love-letter";
+  | "love-letter"
+  | "birthday-requests";
 
 export type GiftKind = "coupon" | "keepsake";
 
 export interface GiftItem {
   id: string;
+
   kind: GiftKind;
+
   title: string;
+
   description: string;
+
   color: string;
+
   accent: string;
 
   imageDataUrl?: string;
 
   notes?: readonly string[];
+
+  letter?: LoveLetterContent;
 }
 
 export interface CollectedGift extends GiftItem {

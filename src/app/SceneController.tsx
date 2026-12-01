@@ -34,6 +34,8 @@ import TreasureHuntScene from "../scenes/10-treasure-hunt/TreasureHuntScene";
 
 import LoveLetterScene from "../scenes/11-love-letter/LoveLetterScene";
 
+import BirthdayRequestsScene from "../scenes/11-birthday-requests/BirthdayRequestsScene";
+
 export default function SceneController() {
   const currentScene = useExperienceStore((state) => state.currentScene);
 
@@ -99,6 +101,10 @@ export default function SceneController() {
     advanceScene("treasure-hunt", "love-letter");
   }, [advanceScene]);
 
+  const completeLoveLetter = useCallback(() => {
+    advanceScene("love-letter", "birthday-requests");
+  }, [advanceScene]);
+
   switch (currentScene) {
     case "introduction":
       return <Introduction onComplete={completeIntroduction} />;
@@ -146,7 +152,10 @@ export default function SceneController() {
       return <TreasureHuntScene onComplete={completeTreasureHunt} />;
 
     case "love-letter":
-      return <LoveLetterScene />;
+      return <LoveLetterScene onComplete={completeLoveLetter} />;
+
+    case "birthday-requests":
+      return <BirthdayRequestsScene />;
 
     default:
       return null;
