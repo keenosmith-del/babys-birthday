@@ -26,6 +26,8 @@ import BubbleTeaScene from "../scenes/08-bubble-tea/BubbleTeaScene";
 
 import BraceletScene from "../scenes/08-bracelet/BraceletScene";
 
+import DateNightScene from "../scenes/08-date-night/DateNightScene";
+
 export default function SceneController() {
   const currentScene = useExperienceStore((state) => state.currentScene);
 
@@ -75,6 +77,10 @@ export default function SceneController() {
     advanceScene("bubble-tea", "bracelet");
   }, [advanceScene]);
 
+  const completeBracelet = useCallback(() => {
+    advanceScene("bracelet", "date-night");
+  }, [advanceScene]);
+
   switch (currentScene) {
     case "introduction":
       return <Introduction onComplete={completeIntroduction} />;
@@ -110,7 +116,10 @@ export default function SceneController() {
       return <BubbleTeaScene onComplete={completeBubbleTea} />;
 
     case "bracelet":
-      return <BraceletScene />;
+      return <BraceletScene onComplete={completeBracelet} />;
+
+    case "date-night":
+      return <DateNightScene />;
 
     default:
       return null;

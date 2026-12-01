@@ -14,6 +14,7 @@ import {
   KeyRound,
   Cookie,
   CupSoda,
+  CircleDot,
 } from "lucide-react";
 
 import { useExperienceStore } from "../../store/experienceStore";
@@ -158,7 +159,9 @@ export default function GiftCollection() {
                                       ? Cookie
                                       : gift.id === "birthday-bubble-tea"
                                         ? CupSoda
-                                        : Gift;
+                                        : gift.id === "birthday-bracelet"
+                                          ? CircleDot
+                                          : Gift;
 
                       return (
                         <div key={gift.id} className="collection-item">
