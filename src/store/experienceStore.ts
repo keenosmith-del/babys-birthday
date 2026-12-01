@@ -1,7 +1,11 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
 
-export type SceneId = "introduction" | "gift-box" | "coupons" | "scratch-card";
+export type SceneId =
+  | "introduction"
+  | "gift-box"
+  | "coupons"
+  | "scratch-card"
+  | "ring-designer";
 
 export type GiftKind = "coupon" | "keepsake";
 
@@ -34,67 +38,52 @@ interface ExperienceState {
   resetExperience: () => void;
 }
 
-export const useExperienceStore = create<ExperienceState>()(
-  persist(
-    (set) => ({
-      currentScene: "introduction",
+export const useExperienceStore = create<ExperienceState>((set) => ({
+  currentScene: "introduction",
 
-      gifts: [],
+  gifts: [],
 
-      collectionOpen: false,
+  collectionOpen: false,
 
-      advanceScene: (from, to) =>
-        set((state) => {
-          if (state.currentScene !== from) {
-            return state;
-          }
+  advanceScene: (from, to) =>
+    set((state) => {
+      if (state.currentScene !== from) {
+        return state;
+      }
 
-          return {
-            currentScene: to,
-          };
-        }),
-
-      collectGift: (gift) =>
-        set((state) => {
-          const alreadyCollected = state.gifts.some(
-            (item) => item.id === gift.id,
-          );
-
-          if (alreadyCollected) {
-            return state;
-          }
-
-          return {
-            gifts: [
-              ...state.gifts,
-              {
-                ...gift,
-                collectedAt: new Date().toISOString(),
-              },
-            ],
-          };
-        }),
-
-      setCollectionOpen: (open) =>
-        set({
-          collectionOpen: open,
-        }),
-
-      resetExperience: () =>
-        set({
-          currentScene: "introduction",
-          gifts: [],
-          collectionOpen: false,
-        }),
+      return {
+        currentScene: to,
+      };
     }),
-    {
-      name: "babys-birthday-experience",
 
-      version: 1,
+  collectGift: (gift) =>
+    set((state) => {
+      const alreadyCollected = state.gifts.some((item) => item.id === gift.id);
 
-      partialize: (state) => ({
-        gifts: state.gifts,
-      }),
-    },
-  ),
-);
+      if (alreadyCollected) {
+        return state;
+      }
+
+      return {
+        gifts: [
+          ...state.gifts,
+          {
+            ...gift,
+            collectedAt: new Date().toISOString(),
+          },
+        ],
+      };
+    }),
+
+  setCollectionOpen: (open) =>
+    set({
+      collectionOpen: open,
+    }),
+
+  resetExperience: () =>
+    set({
+      currentScene: "introduction",
+      gifts: [],
+      collectionOpen: false,
+    }),
+}));

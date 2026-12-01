@@ -1,0 +1,277 @@
+.scratch-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-8);
+
+  width: 100%;
+  max-width: 900px;
+
+  text-align: center;
+}
+
+.scratch-scene-heading {
+  margin: 0;
+
+  font-size: var(--font-size-narrative);
+  font-weight: var(--font-weight-medium);
+
+  line-height: 1.2;
+  letter-spacing: var(--letter-spacing-narrative);
+
+  color: var(--color-primary);
+}
+
+.scratch-scene-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: var(--space-5);
+}
+
+.scratch-card-wrapper {
+  width: 520px;
+  height: 280px;
+}
+
+/* Single scratchable surface */
+
+.scratch-card-paper {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  border-radius: var(--radius-large);
+
+  background: #faf8f4;
+
+  box-shadow: var(--shadow-soft);
+
+  overflow: hidden;
+
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Revealed content */
+
+.scratch-card-secret {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  width: 100%;
+  height: 100%;
+
+  padding: var(--space-6);
+}
+
+.scratch-card-star {
+  display: block;
+
+  width: 24px;
+  height: 24px;
+
+  flex-shrink: 0;
+
+  color: #8d7b5c;
+}
+
+.scratch-secret-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 6px;
+}
+
+.scratch-secret-label {
+  font-size: 9px;
+  font-weight: var(--font-weight-semibold);
+
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+
+  color: var(--color-secondary);
+}
+
+.scratch-passphrase {
+  font-size: 28px;
+  font-weight: var(--font-weight-medium);
+
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+
+  color: var(--color-primary);
+}
+
+.scratch-combination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+}
+
+.scratch-combination-digit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 42px;
+
+  border-radius: 8px;
+
+  background: var(--color-white);
+
+  font-size: 24px;
+  font-weight: var(--font-weight-medium);
+
+  font-variant-numeric: tabular-nums;
+
+  color: var(--color-primary);
+}
+
+.scratch-key-clue {
+  margin: 2px 0 0;
+
+  font-size: 12px;
+  line-height: 1.4;
+
+  color: var(--color-secondary);
+}
+
+/* Scratch coating */
+
+.scratch-card-canvas {
+  position: absolute;
+
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  touch-action: none;
+
+  opacity: 1;
+
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='20' fill='%23ffffff' fill-opacity='.2' stroke='%23ffffff' stroke-width='2'/%3E%3Ccircle cx='22' cy='22' r='19' fill='none' stroke='%235C4E36' stroke-opacity='.35' stroke-width='1'/%3E%3C/svg%3E")
+      22 22,
+    crosshair;
+
+  transition: opacity 650ms var(--ease-smooth);
+
+  z-index: 2;
+}
+
+.scratch-card-canvas--revealed {
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+/* Instructions */
+
+.scratch-scene-instruction {
+  margin: 0;
+
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+
+  color: var(--color-secondary);
+}
+
+.scratch-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-3);
+
+  min-height: 78px;
+}
+
+.scratch-progress {
+  width: 100px;
+  height: 3px;
+
+  border-radius: var(--radius-full);
+
+  background: var(--color-border);
+
+  overflow: hidden;
+}
+
+.scratch-progress-fill {
+  height: 100%;
+
+  border-radius: var(--radius-full);
+
+  background: #8d7b5c;
+
+  transition: width 150ms var(--ease-standard);
+}
+
+.scratch-keep-button {
+  min-width: 120px;
+}
+
+/* Accessible alternative */
+
+.scratch-accessible-reveal {
+  position: absolute;
+
+  top: 12px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+
+  border: 0;
+
+  overflow: hidden;
+
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+
+  z-index: 3;
+}
+
+.scratch-accessible-reveal:focus-visible {
+  width: auto;
+  height: auto;
+
+  padding: 10px 16px;
+
+  clip-path: none;
+
+  border-radius: var(--radius-full);
+
+  background: var(--color-primary);
+
+  color: var(--color-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scratch-card-canvas,
+  .scratch-progress-fill {
+    transition: none;
+  }
+}

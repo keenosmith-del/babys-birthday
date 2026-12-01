@@ -10,6 +10,8 @@ import CouponsScene from "../scenes/03-coupons/CouponsScene";
 
 import ScratchCardScene from "../scenes/04-scratch-card/ScratchCardScene";
 
+import RingDesignerScene from "../scenes/05-ring-designer/RingDesignerScene";
+
 export default function SceneController() {
   const currentScene = useExperienceStore((state) => state.currentScene);
 
@@ -27,6 +29,10 @@ export default function SceneController() {
     advanceScene("coupons", "scratch-card");
   }, [advanceScene]);
 
+  const completeScratchCard = useCallback(() => {
+    advanceScene("scratch-card", "ring-designer");
+  }, [advanceScene]);
+
   switch (currentScene) {
     case "introduction":
       return <Introduction onComplete={completeIntroduction} />;
@@ -38,7 +44,10 @@ export default function SceneController() {
       return <CouponsScene onComplete={completeCoupons} />;
 
     case "scratch-card":
-      return <ScratchCardScene />;
+      return <ScratchCardScene onComplete={completeScratchCard} />;
+
+    case "ring-designer":
+      return <RingDesignerScene />;
 
     default:
       return null;

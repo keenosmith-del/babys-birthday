@@ -250,3 +250,8 @@
 
   font-size: var(--font-size-small);
 }
+
+.collection-item-details p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
