@@ -1,0 +1,173 @@
+.constellation-transition {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+}
+
+.constellation-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-6);
+
+  width: 100%;
+
+  text-align: center;
+}
+
+/* Interactive star field */
+
+.constellation-board {
+  position: relative;
+
+  width: 380px;
+
+  aspect-ratio: 300 / 265;
+
+  flex-shrink: 0;
+
+  touch-action: none;
+
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.constellation-drawing {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+}
+
+.constellation-star-target {
+  position: absolute;
+
+  width: 10%;
+
+  aspect-ratio: 1;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: transparent;
+
+  transform: translate(-50%, -50%);
+}
+
+.constellation-star-target:focus-visible {
+  outline: 1px solid #d5d8dd;
+
+  outline-offset: 2px;
+}
+
+.constellation-star-target:disabled {
+  pointer-events: none;
+}
+
+/* Next star pulse */
+
+.constellation-next-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation: constellation-pulse 1.7s ease-in-out infinite;
+}
+
+@keyframes constellation-pulse {
+  0%,
+  100% {
+    opacity: 0.12;
+
+    transform: scale(0.85);
+  }
+
+  50% {
+    opacity: 0.28;
+
+    transform: scale(1.25);
+  }
+}
+
+/* Progress and guidance */
+
+.constellation-progress {
+  margin: 0;
+
+  font-size: var(--font-size-small);
+
+  font-variant-numeric: tabular-nums;
+
+  color: #c7c7cc;
+}
+
+.constellation-instruction {
+  min-height: 18px;
+
+  margin: 0;
+
+  font-size: var(--font-size-caption);
+
+  color: #a1a1a6;
+}
+
+/* Silver key reveal */
+
+.constellation-key-scene {
+  gap: var(--space-8);
+}
+
+.constellation-key-artwork {
+  width: 240px;
+
+  aspect-ratio: 240 / 210;
+
+  filter: drop-shadow(0 0 25px #d5d8dd12);
+}
+
+.constellation-key-svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+.constellation-key-actions {
+  min-height: 44px;
+}
+
+.constellation-flight-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+@media (max-height: 720px) {
+  .constellation-scene {
+    gap: var(--space-4);
+  }
+
+  .constellation-board {
+    width: 315px;
+  }
+
+  .constellation-key-artwork {
+    width: 205px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .constellation-next-glow {
+    animation: none;
+  }
+}

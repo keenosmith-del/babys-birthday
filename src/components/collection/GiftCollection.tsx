@@ -22,6 +22,8 @@ import { useExperienceStore } from "../../store/experienceStore";
 
 import { CollectedLoveNotes } from "../../scenes/07-love-jar/LoveNote";
 
+import { constellationKeyId } from "../../content/constellation";
+
 import "./gift-collection.css";
 
 export default function GiftCollection() {
@@ -164,7 +166,9 @@ export default function GiftCollection() {
                                           ? CircleDot
                                           : gift.id === "birthday-movie-night"
                                             ? Film
-                                            : Gift;
+                                            : gift.id === constellationKeyId
+                                              ? KeyRound
+                                              : Gift;
 
                       return (
                         <div key={gift.id} className="collection-item">

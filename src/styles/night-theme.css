@@ -1,0 +1,150 @@
+.birthday-app {
+  position: relative;
+  isolation: isolate;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  color: var(--color-primary);
+
+  background: var(--color-background);
+
+  transition:
+    background-color 1.2s ease-in-out,
+    color 0.6s ease-in-out;
+}
+
+.birthday-app > .birthday-screen {
+  position: relative;
+
+  background: transparent;
+}
+
+.birthday-app--night {
+  --color-background: #1d1d1f;
+  --color-primary: #f5f5f7;
+  --color-secondary: #a1a1a6;
+  --color-surface: #2c2c2e;
+  --color-surface-hover: #38383a;
+  --color-border: #414144;
+
+  color-scheme: dark;
+}
+
+/* Full-screen star field */
+
+.birthday-night-sky {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: -1;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  transition: opacity 1.2s ease-in-out;
+}
+
+.birthday-app--night .birthday-night-sky {
+  opacity: 1;
+}
+
+.birthday-background-star {
+  position: absolute;
+
+  display: block;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+}
+
+.birthday-app--night .birthday-background-star {
+  animation: birthday-star-twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes birthday-star-twinkle {
+  from {
+    transform: scale(0.7);
+  }
+
+  to {
+    transform: scale(1.15);
+
+    box-shadow: 0 0 5px #ffffff30;
+  }
+}
+
+/* White primary buttons against charcoal */
+
+.birthday-app--night .button--primary {
+  color: #1d1d1f;
+
+  background: #f5f5f7;
+}
+
+.birthday-app--night .button--primary:hover:not(:disabled) {
+  background: #dcdce0;
+}
+
+/* Collection and audio controls */
+
+.birthday-app--night .birthday-audio-controls,
+.birthday-app--night .gift-collection-trigger {
+  background: #2c2c2e;
+
+  border-color: #414144;
+
+  box-shadow: none;
+}
+
+.birthday-app--night .gift-collection-panel {
+  background: #262628;
+
+  border-color: #414144;
+
+  box-shadow: 0 16px 48px #00000035;
+}
+
+.birthday-app--night .gift-collection-trigger:hover {
+  background: #38383a;
+}
+
+/* Preserve readable text on pastel love notes */
+
+.birthday-app--night .collected-love-note-paper p {
+  color: #1d1d1f;
+}
+
+/* Preserve the original keepsake image surface */
+
+.birthday-app--night .collection-keepsake-image {
+  background: #ffffff;
+}
+
+/* Smoother control changes */
+
+.birthday-audio-controls,
+.gift-collection-trigger,
+.gift-collection-panel {
+  transition:
+    background-color 0.6s ease-in-out,
+    border-color 0.6s ease-in-out,
+    color 0.4s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-app,
+  .birthday-night-sky,
+  .birthday-audio-controls,
+  .gift-collection-trigger,
+  .gift-collection-panel {
+    transition: none;
+  }
+
+  .birthday-app--night .birthday-background-star {
+    animation: none;
+  }
+}

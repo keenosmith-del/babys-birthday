@@ -1,0 +1,393 @@
+.private-letter-transition {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+}
+
+.private-letter-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 1000px;
+
+  gap: var(--space-4);
+
+  text-align: center;
+}
+
+/* Consistent positioning across lock stages */
+
+.private-letter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  min-height: 70px;
+}
+
+.private-letter-heading .birthday-message {
+  max-width: 900px;
+
+  font-size: 42px;
+}
+
+.private-letter-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  height: 245px;
+}
+
+.private-letter-stage-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+}
+
+/* Ivory envelope */
+
+.private-envelope-artwork {
+  width: 330px;
+
+  aspect-ratio: 340 / 240;
+}
+
+.private-envelope-svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+}
+
+/* Minimal lock progress indicators */
+
+.private-progress-space {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  min-height: 46px;
+}
+
+.private-lock-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-10);
+}
+
+.private-lock-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 9px;
+
+  min-width: 75px;
+
+  color: #77777d;
+
+  font-size: 11px;
+
+  transition: color var(--duration-normal) var(--ease-standard);
+}
+
+.private-lock-status--active {
+  color: #f5f5f7;
+}
+
+.private-lock-status--complete {
+  color: #c7cbd1;
+}
+
+/* Silver key mechanism */
+
+.private-key-mechanism {
+  position: relative;
+
+  width: 240px;
+  height: 180px;
+}
+
+.private-key-lock {
+  position: absolute;
+
+  right: 28px;
+  top: 54px;
+
+  color: #b9bdc3;
+}
+
+.private-key-artwork {
+  position: absolute;
+
+  left: 4px;
+  top: 43px;
+
+  width: 125px;
+  height: 110px;
+
+  transform-origin: center center;
+}
+
+.private-key-artwork svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+/* Four independent number wheels */
+
+.private-combination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-3);
+}
+
+.private-digit-wheel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 8px;
+
+  width: 62px;
+
+  padding: 8px 4px;
+
+  border: 1px solid #414144;
+  border-radius: 14px;
+
+  background: #2c2c2e;
+}
+
+.private-digit-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 30px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 7px;
+
+  background: transparent;
+
+  color: #a1a1a6;
+}
+
+.private-digit-arrow:hover:not(:disabled) {
+  background: #38383a;
+
+  color: #f5f5f7;
+}
+
+.private-digit-value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 46px;
+
+  border-radius: 7px;
+
+  font-size: 32px;
+  font-weight: var(--font-weight-medium);
+
+  font-variant-numeric: tabular-nums;
+
+  color: #f5f5f7;
+
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.private-digit-value:focus-visible {
+  outline: 1px solid #d5d8dd;
+
+  outline-offset: 2px;
+}
+
+/* Rounded secret passphrase input */
+
+.private-passphrase-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-6);
+
+  width: 100%;
+
+  color: #b9bdc3;
+}
+
+.private-passphrase-input {
+  display: block;
+
+  width: 340px;
+  max-width: 100%;
+
+  height: 49px;
+
+  padding: 0 24px;
+
+  border: 1px solid #414144;
+  border-radius: var(--radius-full);
+
+  background: #2c2c2e;
+
+  color: #f5f5f7;
+
+  font-size: var(--font-size-small);
+
+  text-align: center;
+
+  caret-color: #f5f5f7;
+}
+
+.private-passphrase-input::placeholder {
+  color: #929298;
+}
+
+.private-passphrase-input:focus {
+  border-color: #a1a1a6;
+
+  outline: none;
+}
+
+/* Unlocking actions */
+
+.private-letter-actions {
+  width: 100%;
+
+  min-height: 112px;
+}
+
+.private-action-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.private-action-content .button--primary {
+  min-width: 125px;
+}
+
+.private-collection-link {
+  min-height: 25px;
+
+  padding: 3px 8px;
+
+  border: 0;
+  border-radius: var(--radius-full);
+
+  background: transparent;
+
+  color: #a1a1a6;
+
+  font-size: var(--font-size-caption);
+}
+
+.private-collection-link:hover {
+  color: #f5f5f7;
+}
+
+.private-feedback {
+  margin: 0;
+
+  font-size: var(--font-size-small);
+
+  line-height: 1.5;
+
+  color: var(--color-secondary);
+}
+
+.private-error {
+  min-height: 20px;
+
+  font-size: var(--font-size-caption);
+
+  color: #d4bfc5;
+}
+
+/* Explicit light-switch interaction */
+
+.private-light-button {
+  gap: 10px;
+
+  min-height: 46px;
+
+  padding: 12px 24px;
+}
+
+.private-light-button > svg {
+  transition: transform 0.5s var(--ease-smooth);
+}
+
+.private-light-button:hover > svg {
+  transform: rotate(35deg);
+}
+
+/* Compact MacBook browser windows */
+
+@media (max-height: 720px) {
+  .private-letter-scene {
+    gap: var(--space-3);
+  }
+
+  .private-letter-heading {
+    min-height: 60px;
+  }
+
+  .private-letter-heading .birthday-message {
+    font-size: 36px;
+  }
+
+  .private-letter-stage {
+    height: 205px;
+  }
+
+  .private-envelope-artwork {
+    width: 285px;
+  }
+
+  .private-letter-actions {
+    min-height: 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .private-light-button > svg,
+  .private-lock-status {
+    transition: none;
+  }
+}

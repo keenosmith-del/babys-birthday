@@ -30,6 +30,10 @@ import DateNightScene from "../scenes/08-date-night/DateNightScene";
 
 import ConstellationScene from "../scenes/09-constellation/ConstellationScene";
 
+import TreasureHuntScene from "../scenes/10-treasure-hunt/TreasureHuntScene";
+
+import LoveLetterScene from "../scenes/11-love-letter/LoveLetterScene";
+
 export default function SceneController() {
   const currentScene = useExperienceStore((state) => state.currentScene);
 
@@ -87,6 +91,14 @@ export default function SceneController() {
     advanceScene("date-night", "constellation");
   }, [advanceScene]);
 
+  const completeConstellation = useCallback(() => {
+    advanceScene("constellation", "treasure-hunt");
+  }, [advanceScene]);
+
+  const completeTreasureHunt = useCallback(() => {
+    advanceScene("treasure-hunt", "love-letter");
+  }, [advanceScene]);
+
   switch (currentScene) {
     case "introduction":
       return <Introduction onComplete={completeIntroduction} />;
@@ -128,7 +140,13 @@ export default function SceneController() {
       return <DateNightScene onComplete={completeDateNight} />;
 
     case "constellation":
-      return <ConstellationScene />;
+      return <ConstellationScene onComplete={completeConstellation} />;
+
+    case "treasure-hunt":
+      return <TreasureHuntScene onComplete={completeTreasureHunt} />;
+
+    case "love-letter":
+      return <LoveLetterScene />;
 
     default:
       return null;
