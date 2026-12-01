@@ -8,6 +8,8 @@ import GiftBoxScene from "../scenes/02-gift-box/GiftBoxScene";
 
 import CouponsScene from "../scenes/03-coupons/CouponsScene";
 
+import ScratchCardScene from "../scenes/04-scratch-card/ScratchCardScene";
+
 export default function SceneController() {
   const currentScene = useExperienceStore((state) => state.currentScene);
 
@@ -21,6 +23,10 @@ export default function SceneController() {
     advanceScene("gift-box", "coupons");
   }, [advanceScene]);
 
+  const completeCoupons = useCallback(() => {
+    advanceScene("coupons", "scratch-card");
+  }, [advanceScene]);
+
   switch (currentScene) {
     case "introduction":
       return <Introduction onComplete={completeIntroduction} />;
@@ -29,7 +35,10 @@ export default function SceneController() {
       return <GiftBoxScene onComplete={completeGiftBox} />;
 
     case "coupons":
-      return <CouponsScene />;
+      return <CouponsScene onComplete={completeCoupons} />;
+
+    case "scratch-card":
+      return <ScratchCardScene />;
 
     default:
       return null;

@@ -1,0 +1,260 @@
+import { useEffect, useState } from "react";
+
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+
+import { Gift, Ticket, X, ChevronRight } from "lucide-react";
+
+import { useExperienceStore } from "../../store/experienceStore";
+
+import "./gift-collection.css";
+
+export default function GiftCollection() {
+  const currentScene = useExperienceStore((state) => state.currentScene);
+
+  const gifts = useExperienceStore((state) => state.gifts);
+
+  const collectionOpen = useExperienceStore((state) => state.collectionOpen);
+
+  const setCollectionOpen = useExperienceStore(
+    (state) => state.setCollectionOpen,
+  );
+
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  const reducedMotion = Boolean(useReducedMotion());
+
+  const count = gifts.length;
+
+  const visible =
+    currentScene !== "introduction" && currentScene !== "gift-box";
+
+  useEffect(() => {
+    if (!collectionOpen) {
+      return;
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setCollectionOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [collectionOpen, setCollectionOpen]);
+
+  function toggleCollection() {
+    setCollectionOpen(!collectionOpen);
+  }
+
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.div
+          className="gift-collection"
+          initial={{
+            opacity: 0,
+            y: 10,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
+          }}
+          exit={{
+            opacity: 0,
+            y: 10,
+          }}
+          transition={{
+            duration: reducedMotion ? 0 : 0.35,
+          }}
+        >
+          <AnimatePresence>
+            {collectionOpen && (
+              <motion.aside
+                id="gift-collection-panel"
+                className="gift-collection-panel"
+                aria-label="Collected gifts"
+                initial={{
+                  opacity: 0,
+                  scale: 0.96,
+                  y: 8,
+                }}
+                animate={{
+                  opacity: 1,
+                  scale: 1,
+                  y: 0,
+                }}
+                exit={{
+                  opacity: 0,
+                  scale: 0.96,
+                  y: 8,
+                }}
+                transition={{
+                  duration: reducedMotion ? 0 : 0.2,
+                }}
+              >
+                <header className="collection-header">
+                  <div>
+                    <h2 className="collection-title">Your gifts</h2>
+
+                    <p className="collection-subtitle">
+                      {count}{" "}
+                      {count === 1 ? "collected gift" : "collected gifts"}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="collection-close"
+                    aria-label="Close gift collection"
+                    onClick={() => setCollectionOpen(false)}
+                  >
+                    <X size={17} />
+                  </button>
+                </header>
+
+                {count === 0 ? (
+                  <div className="collection-empty">
+                    <Gift size={28} strokeWidth={1.4} />
+
+                    <p>Nothing collected yet.</p>
+                  </div>
+                ) : (
+                  <div className="collection-items">
+                    {gifts.map((gift) => {
+                      const expanded = selectedId === gift.id;
+
+                      return (
+                        <div key={gift.id} className="collection-item">
+                          <button
+                            type="button"
+                            className="collection-item-button"
+                            aria-expanded={expanded}
+                            onClick={() =>
+                              setSelectedId(expanded ? null : gift.id)
+                            }
+                          >
+                            <span
+                              className="collection-item-icon"
+                              style={{
+                                backgroundColor: gift.color,
+
+                                color: gift.accent,
+                              }}
+                            >
+                              {gift.kind === "coupon" ? (
+                                <Ticket size={19} strokeWidth={1.6} />
+                              ) : (
+                                <Gift size={19} strokeWidth={1.6} />
+                              )}
+                            </span>
+
+                            <span className="collection-item-information">
+                              <span className="collection-item-title">
+                                {gift.title}
+                              </span>
+
+                              <span className="collection-item-type">
+                                {gift.kind === "coupon"
+                                  ? "Birthday coupon"
+                                  : "Keepsake"}
+                              </span>
+                            </span>
+
+                            <motion.span
+                              className="collection-item-chevron"
+                              animate={{
+                                rotate: expanded ? 90 : 0,
+                              }}
+                            >
+                              <ChevronRight size={15} />
+                            </motion.span>
+                          </button>
+
+                          <AnimatePresence>
+                            {expanded && (
+                              <motion.div
+                                className="collection-item-details"
+                                initial={{
+                                  opacity: 0,
+                                  height: 0,
+                                }}
+                                animate={{
+                                  opacity: 1,
+                                  height: "auto",
+                                }}
+                                exit={{
+                                  opacity: 0,
+                                  height: 0,
+                                }}
+                                transition={{
+                                  duration: reducedMotion ? 0 : 0.2,
+                                }}
+                              >
+                                <p>{gift.description}</p>
+
+                                {gift.kind === "coupon" && (
+                                  <span className="collection-item-expiry">
+                                    No expiry
+                                  </span>
+                                )}
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </motion.aside>
+            )}
+          </AnimatePresence>
+
+          <motion.button
+            key={count}
+            id="gift-collection-trigger"
+            type="button"
+            className="gift-collection-trigger"
+            aria-label={`Your gifts, ${count} collected`}
+            aria-expanded={collectionOpen}
+            aria-controls={collectionOpen ? "gift-collection-panel" : undefined}
+            initial={{
+              scale: 1,
+            }}
+            animate={
+              count > 0 && !reducedMotion
+                ? {
+                    scale: [1, 1.18, 0.96, 1],
+                  }
+                : {
+                    scale: 1,
+                  }
+            }
+            transition={{
+              duration: 0.45,
+
+              ease: "easeInOut",
+            }}
+            whileHover={
+              reducedMotion
+                ? undefined
+                : {
+                    scale: 1.04,
+                  }
+            }
+            onClick={toggleCollection}
+          >
+            <Gift size={21} strokeWidth={1.7} />
+
+            <span className="collection-count" aria-live="polite">
+              {count}
+            </span>
+          </motion.button>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
