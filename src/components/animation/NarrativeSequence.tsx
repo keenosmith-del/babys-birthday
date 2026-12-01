@@ -20,6 +20,7 @@ export interface NarrativeMessage {
 
 interface NarrativeSequenceProps {
   messages: readonly NarrativeMessage[];
+  onComplete?: () => void;
 }
 
 interface NarrativeStepProps {
@@ -62,11 +63,6 @@ function NarrativeStep({ message, onAdvance }: NarrativeStepProps) {
     }
   }, [phase, animation]);
 
-  /*
-   * Preserve progression when the operating system
-   * requests reduced motion.
-   */
-
   useEffect(() => {
     if (!reducedMotion) {
       return;
@@ -81,14 +77,6 @@ function NarrativeStep({ message, onAdvance }: NarrativeStepProps) {
     }
   }, [reducedMotion, phase, animation]);
 
-  /*
-   * Start the reading period only after the text
-   * has finished streaming or fading in.
-   *
-   * A null hold duration keeps the current message
-   * visible indefinitely.
-   */
-
   useEffect(() => {
     if (phase !== "read" || holdMs === null) {
       return;
@@ -102,11 +90,6 @@ function NarrativeStep({ message, onAdvance }: NarrativeStepProps) {
       window.clearTimeout(timeoutId);
     };
   }, [phase, holdMs]);
-
-  /*
-   * Introduce a brief blank interval only after
-   * the outgoing fade has completed.
-   */
 
   useEffect(() => {
     if (phase !== "gap") {
@@ -156,12 +139,21 @@ function NarrativeStep({ message, onAdvance }: NarrativeStepProps) {
 
 export default function NarrativeSequence({
   messages,
+  onComplete,
 }: NarrativeSequenceProps) {
   const [messageIndex, setMessageIndex] = useState(0);
 
   const advanceMessage = useCallback(() => {
-    setMessageIndex((currentIndex) => currentIndex + 1);
-  }, []);
+    const isFinalMessage = messageIndex === messages.length - 1;
+
+    if (isFinalMessage) {
+      setMessageIndex(messages.length);
+      onComplete?.();
+      return;
+    }
+
+    setMessageIndex(messageIndex + 1);
+  }, [messageIndex, messages.length, onComplete]);
 
   const currentMessage = messages[messageIndex];
 

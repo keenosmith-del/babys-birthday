@@ -1,0 +1,37 @@
+import { useCallback } from "react";
+
+import { useExperienceStore } from "../store/experienceStore";
+
+import Introduction from "../scenes/01-introduction/Introduction";
+
+import GiftBoxScene from "../scenes/02-gift-box/GiftBoxScene";
+
+import CouponsScene from "../scenes/03-coupons/CouponsScene";
+
+export default function SceneController() {
+  const currentScene = useExperienceStore((state) => state.currentScene);
+
+  const advanceScene = useExperienceStore((state) => state.advanceScene);
+
+  const completeIntroduction = useCallback(() => {
+    advanceScene("introduction", "gift-box");
+  }, [advanceScene]);
+
+  const completeGiftBox = useCallback(() => {
+    advanceScene("gift-box", "coupons");
+  }, [advanceScene]);
+
+  switch (currentScene) {
+    case "introduction":
+      return <Introduction onComplete={completeIntroduction} />;
+
+    case "gift-box":
+      return <GiftBoxScene onComplete={completeGiftBox} />;
+
+    case "coupons":
+      return <CouponsScene />;
+
+    default:
+      return null;
+  }
+}

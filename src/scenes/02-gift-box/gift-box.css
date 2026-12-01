@@ -1,0 +1,106 @@
+.gift-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-6);
+
+  width: 100%;
+  max-width: 900px;
+
+  text-align: center;
+
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gift-scene-heading {
+  margin: 0;
+
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+  letter-spacing: var(--letter-spacing-heading);
+
+  color: var(--color-primary);
+}
+
+.gift-box-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-3);
+
+  padding: 0;
+
+  border: 0;
+  border-radius: var(--radius-extra-large);
+
+  color: inherit;
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.gift-box-button:disabled {
+  cursor: default;
+}
+
+.gift-box-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 12px;
+}
+
+.gift-box-entrance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gift-box-object {
+  position: relative;
+
+  width: 320px;
+  height: auto;
+
+  transform-origin: 50% 85%;
+
+  will-change: transform;
+}
+
+.gift-box-svg {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  overflow: visible;
+
+  transform-origin: 50% 85%;
+}
+
+.gift-box-lid {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.gift-scene-instruction {
+  display: block;
+
+  margin: 0;
+
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+
+  color: var(--color-secondary);
+
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.gift-box-button:hover:not(:disabled) .gift-scene-instruction {
+  color: var(--color-primary);
+}

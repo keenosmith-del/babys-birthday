@@ -1,9 +1,9 @@
-import Introduction from "../scenes/01-introduction/Introduction";
+import SceneController from "./SceneController";
 
 export default function App() {
   return (
     <main className="birthday-screen">
-      <Introduction />
+      <SceneController />
     </main>
   );
 }

@@ -2,6 +2,15 @@ import NarrativeSequence from "../../components/animation/NarrativeSequence";
 
 import { introductionMessages } from "../../content/introduction";
 
-export default function Introduction() {
-  return <NarrativeSequence messages={introductionMessages} />;
+interface IntroductionProps {
+  onComplete: () => void;
+}
+
+export default function Introduction({ onComplete }: IntroductionProps) {
+  return (
+    <NarrativeSequence
+      messages={introductionMessages}
+      onComplete={onComplete}
+    />
+  );
 }

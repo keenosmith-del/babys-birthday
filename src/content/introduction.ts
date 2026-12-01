@@ -33,12 +33,4 @@ export const introductionMessages = [
     fadeOutMs: 650,
     gapAfterMs: 400,
   },
-  {
-    id: "first-gift-prompt",
-    text: "Go on.. open it.",
-    animation: "fade",
-    variant: "scene",
-    fadeInMs: 650,
-    holdMs: null,
-  },
 ] as const satisfies readonly NarrativeMessage[];
