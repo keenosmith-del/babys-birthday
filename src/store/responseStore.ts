@@ -3,14 +3,30 @@ import { persist } from "zustand/middleware";
 
 import type { RingSpecification } from "../content/ringOptions";
 
+import type { QuizAnswer } from "../content/relationshipQuiz";
+
 export interface SavedRingResponse extends RingSpecification {
+  savedAt: string;
+}
+
+export interface SavedPicture {
+  imageDataUrl: string;
+  caption: string;
   savedAt: string;
 }
 
 interface ResponseState {
   ring: SavedRingResponse | null;
 
+  quizAnswers: QuizAnswer[];
+
+  picture: SavedPicture | null;
+
   saveRing: (ring: RingSpecification) => void;
+
+  saveQuizAnswers: (answers: QuizAnswer[]) => void;
+
+  savePicture: (picture: Omit<SavedPicture, "savedAt">) => void;
 
   clearResponses: () => void;
 }
@@ -20,6 +36,10 @@ export const useResponseStore = create<ResponseState>()(
     (set) => ({
       ring: null,
 
+      quizAnswers: [],
+
+      picture: null,
+
       saveRing: (ring) =>
         set({
           ring: {
@@ -28,9 +48,24 @@ export const useResponseStore = create<ResponseState>()(
           },
         }),
 
+      saveQuizAnswers: (answers) =>
+        set({
+          quizAnswers: [...answers],
+        }),
+
+      savePicture: (picture) =>
+        set({
+          picture: {
+            ...picture,
+            savedAt: new Date().toISOString(),
+          },
+        }),
+
       clearResponses: () =>
         set({
           ring: null,
+          quizAnswers: [],
+          picture: null,
         }),
     }),
     {
@@ -40,6 +75,8 @@ export const useResponseStore = create<ResponseState>()(
 
       partialize: (state) => ({
         ring: state.ring,
+        quizAnswers: state.quizAnswers,
+        picture: state.picture,
       }),
     },
   ),

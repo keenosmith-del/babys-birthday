@@ -12,6 +12,12 @@ import ScratchCardScene from "../scenes/04-scratch-card/ScratchCardScene";
 
 import RingDesignerScene from "../scenes/05-ring-designer/RingDesignerScene";
 
+import RelationshipQuizScene from "../scenes/06-relationship-quiz/RelationshipQuizScene";
+
+import PictureOfUsScene from "../scenes/06-picture-of-us/PictureOfUsScene";
+
+import LoveJarScene from "../scenes/07-love-jar/LoveJarScene";
+
 export default function SceneController() {
   const currentScene = useExperienceStore((state) => state.currentScene);
 
@@ -33,6 +39,18 @@ export default function SceneController() {
     advanceScene("scratch-card", "ring-designer");
   }, [advanceScene]);
 
+  const completeRingDesigner = useCallback(() => {
+    advanceScene("ring-designer", "relationship-quiz");
+  }, [advanceScene]);
+
+  const completeRelationshipQuiz = useCallback(() => {
+    advanceScene("relationship-quiz", "picture-of-us");
+  }, [advanceScene]);
+
+  const completePicture = useCallback(() => {
+    advanceScene("picture-of-us", "love-jar");
+  }, [advanceScene]);
+
   switch (currentScene) {
     case "introduction":
       return <Introduction onComplete={completeIntroduction} />;
@@ -47,7 +65,16 @@ export default function SceneController() {
       return <ScratchCardScene onComplete={completeScratchCard} />;
 
     case "ring-designer":
-      return <RingDesignerScene />;
+      return <RingDesignerScene onComplete={completeRingDesigner} />;
+
+    case "relationship-quiz":
+      return <RelationshipQuizScene onComplete={completeRelationshipQuiz} />;
+
+    case "picture-of-us":
+      return <PictureOfUsScene onComplete={completePicture} />;
+
+    case "love-jar":
+      return <LoveJarScene />;
 
     default:
       return null;

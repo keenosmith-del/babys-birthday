@@ -194,6 +194,15 @@ export default function GiftCollection() {
                                   duration: reducedMotion ? 0 : 0.2,
                                 }}
                               >
+                                {gift.imageDataUrl && (
+                                  <img
+                                    className="collection-keepsake-image"
+                                    src={gift.imageDataUrl}
+                                    alt={gift.title}
+                                    draggable={false}
+                                  />
+                                )}
+
                                 <p>{gift.description}</p>
 
                                 {gift.kind === "coupon" && (

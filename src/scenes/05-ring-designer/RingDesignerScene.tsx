@@ -120,7 +120,11 @@ const ringConclusion = [
 
     fadeInMs: 500,
 
-    holdMs: null,
+    holdMs: 1300,
+
+    fadeOutMs: 600,
+
+    gapAfterMs: 250,
   },
 ] as const satisfies readonly NarrativeMessage[];
 
@@ -135,7 +139,13 @@ type RingPhase =
   | "collected"
   | "outro";
 
-export default function RingDesignerScene() {
+interface RingDesignerSceneProps {
+  onComplete: () => void;
+}
+
+export default function RingDesignerScene({
+  onComplete,
+}: RingDesignerSceneProps) {
   const [phase, setPhase] = useState<RingPhase>("introduction");
 
   const [measurement, setMeasurement] = useState<RingMeasurement | null>(null);
@@ -392,7 +402,12 @@ export default function RingDesignerScene() {
             </section>
           )}
 
-          {phase === "outro" && <NarrativeSequence messages={ringConclusion} />}
+          {phase === "outro" && (
+            <NarrativeSequence
+              messages={ringConclusion}
+              onComplete={onComplete}
+            />
+          )}
         </motion.div>
       </AnimatePresence>
 

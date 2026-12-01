@@ -5,7 +5,10 @@ export type SceneId =
   | "gift-box"
   | "coupons"
   | "scratch-card"
-  | "ring-designer";
+  | "ring-designer"
+  | "relationship-quiz"
+  | "picture-of-us"
+  | "love-jar";
 
 export type GiftKind = "coupon" | "keepsake";
 
@@ -16,6 +19,8 @@ export interface GiftItem {
   description: string;
   color: string;
   accent: string;
+
+  imageDataUrl?: string;
 }
 
 export interface CollectedGift extends GiftItem {
