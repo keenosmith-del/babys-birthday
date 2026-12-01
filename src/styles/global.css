@@ -1,10 +1,10 @@
-:root {
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial,
-    sans-serif;
+@import "./tokens.css";
 
-  color: #1d1d1f;
-  background: #ffffff;
+:root {
+  font-family: var(--font-family);
+
+  color: var(--color-text);
+  background: var(--color-background);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -26,6 +26,7 @@ body,
 #root {
   width: 100%;
   min-height: 100%;
+
   margin: 0;
   padding: 0;
 }
@@ -43,7 +44,26 @@ select {
 
 button {
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
+
+button:disabled {
+  cursor: default;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: var(--color-white);
+  background: var(--color-primary);
+}
+
+/* Application screen */
 
 .birthday-screen {
   display: flex;
@@ -54,19 +74,129 @@ button {
   min-height: 100vh;
   min-height: 100dvh;
 
-  padding: 48px;
+  padding: var(--space-12);
 
-  background: #ffffff;
+  background: var(--color-background);
+}
+
+/* Narrative transitions */
+
+.narrative-transition {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
 }
 
 .birthday-message {
+  width: 100%;
+  max-width: 1100px;
+
   margin: 0;
 
-  font-size: 48px;
-  font-weight: 500;
+  font-size: var(--font-size-narrative);
+  font-weight: var(--font-weight-medium);
   line-height: 1.2;
-  letter-spacing: -0.035em;
+  letter-spacing: var(--letter-spacing-narrative);
 
-  color: #1d1d1f;
+  color: var(--color-primary);
   text-align: center;
+
+  white-space: pre-line;
+}
+
+.birthday-message--scene {
+  font-size: var(--font-size-heading);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+/* Shared typography */
+
+.scene-heading {
+  margin: 0;
+
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+  letter-spacing: var(--letter-spacing-heading);
+
+  color: var(--color-primary);
+  text-align: center;
+}
+
+.scene-description {
+  margin: 0;
+
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+
+  color: var(--color-secondary);
+  text-align: center;
+}
+
+/* Shared buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-2);
+
+  min-height: 44px;
+
+  padding: var(--space-3) var(--space-6);
+
+  border: 0;
+  border-radius: var(--radius-full);
+
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.button:disabled {
+  opacity: 0.4;
+}
+
+.button--primary {
+  color: var(--color-white);
+  background: var(--color-primary);
+}
+
+.button--primary:hover:not(:disabled) {
+  background: var(--color-black);
+}
+
+.button--secondary {
+  color: var(--color-primary);
+  background: var(--color-surface);
+}
+
+.button--secondary:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+}
+
+.button--icon {
+  width: 44px;
+  height: 44px;
+
+  padding: 0;
+
+  color: var(--color-primary);
+  background: var(--color-surface);
+}
+
+.button--icon:hover:not(:disabled) {
+  background: var(--color-surface-hover);
 }

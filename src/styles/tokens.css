@@ -1,0 +1,78 @@
+:root {
+  /* Typography */
+
+  --font-family:
+    -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial,
+    sans-serif;
+
+  --font-size-narrative: 48px;
+  --font-size-heading: 32px;
+  --font-size-subheading: 24px;
+  --font-size-body: 16px;
+  --font-size-small: 14px;
+  --font-size-caption: 12px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --letter-spacing-narrative: -0.035em;
+  --letter-spacing-heading: -0.025em;
+
+  /* Colours */
+
+  --color-white: #ffffff;
+  --color-off-white: #fafafa;
+  --color-surface: #f5f5f7;
+  --color-surface-hover: #edededf;
+
+  --color-border: #e8e8ed;
+
+  --color-primary: #1d1d1f;
+  --color-secondary: #86868b;
+  --color-black: #000000;
+
+  --color-background: var(--color-white);
+  --color-text: var(--color-primary);
+
+  /* Spacing */
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Border radii */
+
+  --radius-small: 8px;
+  --radius-medium: 12px;
+  --radius-large: 20px;
+  --radius-extra-large: 28px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+  --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.06);
+
+  --shadow-floating: 0 16px 48px rgba(0, 0, 0, 0.08);
+
+  /* Animation */
+
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --duration-fade: 650ms;
+
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
