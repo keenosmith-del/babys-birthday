@@ -22,6 +22,10 @@ import FlowersScene from "../scenes/07-flowers/FlowersScene";
 
 import SweetsScene from "../scenes/07-sweets/SweetsScene";
 
+import BubbleTeaScene from "../scenes/08-bubble-tea/BubbleTeaScene";
+
+import BraceletScene from "../scenes/08-bracelet/BraceletScene";
+
 export default function SceneController() {
   const currentScene = useExperienceStore((state) => state.currentScene);
 
@@ -63,6 +67,14 @@ export default function SceneController() {
     advanceScene("flowers", "sweets");
   }, [advanceScene]);
 
+  const completeSweets = useCallback(() => {
+    advanceScene("sweets", "bubble-tea");
+  }, [advanceScene]);
+
+  const completeBubbleTea = useCallback(() => {
+    advanceScene("bubble-tea", "bracelet");
+  }, [advanceScene]);
+
   switch (currentScene) {
     case "introduction":
       return <Introduction onComplete={completeIntroduction} />;
@@ -92,7 +104,13 @@ export default function SceneController() {
       return <FlowersScene onComplete={completeFlowers} />;
 
     case "sweets":
-      return <SweetsScene />;
+      return <SweetsScene onComplete={completeSweets} />;
+
+    case "bubble-tea":
+      return <BubbleTeaScene onComplete={completeBubbleTea} />;
+
+    case "bracelet":
+      return <BraceletScene />;
 
     default:
       return null;

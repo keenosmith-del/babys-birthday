@@ -1,4 +1,5 @@
 import { create } from "zustand";
+
 import { persist } from "zustand/middleware";
 
 import type { RingSpecification } from "../content/ringOptions";
@@ -6,6 +7,10 @@ import type { RingSpecification } from "../content/ringOptions";
 import type { QuizAnswer } from "../content/relationshipQuiz";
 
 import type { FlowerType } from "../content/flowers";
+
+import type { DessertResponse } from "../content/sweets";
+
+import type { BubbleTeaResponse } from "../content/bubbleTea";
 
 export interface SavedRingResponse extends RingSpecification {
   savedAt: string;
@@ -26,6 +31,10 @@ interface ResponseState {
 
   flower: FlowerType | null;
 
+  dessert: DessertResponse | null;
+
+  bubbleTea: BubbleTeaResponse | null;
+
   saveRing: (ring: RingSpecification) => void;
 
   saveQuizAnswers: (answers: QuizAnswer[]) => void;
@@ -33,6 +42,10 @@ interface ResponseState {
   savePicture: (picture: Omit<SavedPicture, "savedAt">) => void;
 
   saveFlower: (flower: FlowerType) => void;
+
+  saveDessert: (dessert: DessertResponse) => void;
+
+  saveBubbleTea: (bubbleTea: BubbleTeaResponse) => void;
 
   clearResponses: () => void;
 }
@@ -48,10 +61,15 @@ export const useResponseStore = create<ResponseState>()(
 
       flower: null,
 
+      dessert: null,
+
+      bubbleTea: null,
+
       saveRing: (ring) =>
         set({
           ring: {
             ...ring,
+
             savedAt: new Date().toISOString(),
           },
         }),
@@ -65,6 +83,7 @@ export const useResponseStore = create<ResponseState>()(
         set({
           picture: {
             ...picture,
+
             savedAt: new Date().toISOString(),
           },
         }),
@@ -74,12 +93,29 @@ export const useResponseStore = create<ResponseState>()(
           flower,
         }),
 
+      saveDessert: (dessert) =>
+        set({
+          dessert,
+        }),
+
+      saveBubbleTea: (bubbleTea) =>
+        set({
+          bubbleTea,
+        }),
+
       clearResponses: () =>
         set({
           ring: null,
+
           quizAnswers: [],
+
           picture: null,
+
           flower: null,
+
+          dessert: null,
+
+          bubbleTea: null,
         }),
     }),
     {
@@ -95,6 +131,10 @@ export const useResponseStore = create<ResponseState>()(
         picture: state.picture,
 
         flower: state.flower,
+
+        dessert: state.dessert,
+
+        bubbleTea: state.bubbleTea,
       }),
     },
   ),

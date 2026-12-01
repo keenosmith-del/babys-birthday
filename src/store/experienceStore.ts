@@ -10,7 +10,9 @@ export type SceneId =
   | "picture-of-us"
   | "love-jar"
   | "flowers"
-  | "sweets";
+  | "sweets"
+  | "bubble-tea"
+  | "bracelet";
 
 export type GiftKind = "coupon" | "keepsake";
 

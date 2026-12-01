@@ -12,6 +12,8 @@ import {
   Gem,
   Image as ImageIcon,
   KeyRound,
+  Cookie,
+  CupSoda,
 } from "lucide-react";
 
 import { useExperienceStore } from "../../store/experienceStore";
@@ -152,7 +154,11 @@ export default function GiftCollection() {
                                   ? ImageIcon
                                   : gift.id === "secret-scratch-card"
                                     ? KeyRound
-                                    : Gift;
+                                    : gift.id === "birthday-dessert"
+                                      ? Cookie
+                                      : gift.id === "birthday-bubble-tea"
+                                        ? CupSoda
+                                        : Gift;
 
                       return (
                         <div key={gift.id} className="collection-item">
@@ -225,6 +231,8 @@ export default function GiftCollection() {
                                     draggable={false}
                                   />
                                 )}
+
+                                <p>{gift.description}</p>
 
                                 {gift.notes && gift.notes.length > 0 && (
                                   <CollectedLoveNotes notes={gift.notes} />
