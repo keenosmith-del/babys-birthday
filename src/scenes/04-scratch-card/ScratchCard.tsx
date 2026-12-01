@@ -4,6 +4,8 @@ import type { PointerEvent as ReactPointerEvent, ReactNode } from "react";
 
 import { scratchCardSecrets } from "../../content/scratchCard";
 
+import { playSound } from "../../components/audio/audioEngine";
+
 const CANVAS_WIDTH = 520;
 const CANVAS_HEIGHT = 280;
 
@@ -245,6 +247,8 @@ export default function ScratchCard({
 
     previousPoint.current = null;
 
+    playSound("reveal");
+
     onProgress(1);
 
     onReveal();
@@ -317,6 +321,15 @@ export default function ScratchCard({
     }
 
     const previous = previousPoint.current;
+
+    if (
+      point.x >= 0 &&
+      point.x <= CANVAS_WIDTH &&
+      point.y >= 0 &&
+      point.y <= CANVAS_HEIGHT
+    ) {
+      playSound("scratch");
+    }
 
     context.globalCompositeOperation = "destination-out";
 

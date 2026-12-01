@@ -1,0 +1,442 @@
+import { create } from "zustand";
+
+import { createBackgroundMusic } from "./backgroundMusic";
+
+export type SoundEffect =
+  | "select"
+  | "gift-open"
+  | "paper-tear"
+  | "collect"
+  | "scratch"
+  | "reveal"
+  | "box-close"
+  | "camera"
+  | "paper"
+  | "bead"
+  | "pour"
+  | "pop"
+  | "star"
+  | "unlock"
+  | "candle"
+  | "celebrate";
+
+interface AudioState {
+  volume: number;
+  muted: boolean;
+  ready: boolean;
+}
+
+export const useAudioStore = create<AudioState>(() => ({
+  volume: 35,
+  muted: false,
+  ready: false,
+}));
+
+interface AudioGraph {
+  context: AudioContext;
+  master: GainNode;
+  music: GainNode;
+  effects: GainNode;
+  musicSource: AudioBufferSourceNode;
+  noiseBuffer: AudioBuffer;
+}
+
+let graph: AudioGraph | null = null;
+
+const lastPlayed = new Map<SoundEffect, number>();
+
+const effectIntervals: Partial<Record<SoundEffect, number>> = {
+  select: 70,
+  scratch: 85,
+  bead: 60,
+  pop: 65,
+  star: 100,
+  collect: 180,
+  paper: 100,
+};
+
+function createNoiseBuffer(context: AudioContext) {
+  const length = Math.round(context.sampleRate);
+
+  const buffer = context.createBuffer(1, length, context.sampleRate);
+
+  const samples = buffer.getChannelData(0);
+
+  for (let i = 0; i < length; i++) {
+    samples[i] = Math.random() * 2 - 1;
+  }
+
+  return buffer;
+}
+
+function applyVolume() {
+  if (!graph) {
+    return;
+  }
+
+  const { volume, muted } = useAudioStore.getState();
+
+  const target = muted ? 0 : volume / 100;
+
+  graph.master.gain.setTargetAtTime(target, graph.context.currentTime, 0.055);
+}
+
+function createAudioGraph(): AudioGraph {
+  const context = new AudioContext();
+
+  const master = context.createGain();
+
+  const music = context.createGain();
+
+  const effects = context.createGain();
+
+  master.gain.value = 0;
+
+  music.gain.value = 0;
+
+  effects.gain.value = 0.65;
+
+  music.connect(master);
+
+  effects.connect(master);
+
+  master.connect(context.destination);
+
+  const musicSource = context.createBufferSource();
+
+  musicSource.buffer = createBackgroundMusic(context);
+
+  musicSource.loop = true;
+
+  musicSource.connect(music);
+
+  musicSource.start();
+
+  music.gain.setTargetAtTime(0.32, context.currentTime, 0.85);
+
+  return {
+    context,
+    master,
+    music,
+    effects,
+    musicSource,
+    noiseBuffer: createNoiseBuffer(context),
+  };
+}
+
+/*
+ * Called only after intentional
+ * browser interaction.
+ */
+
+export function unlockAudio() {
+  try {
+    if (!graph) {
+      graph = createAudioGraph();
+
+      applyVolume();
+    }
+
+    const context = graph.context;
+
+    if (context.state === "running") {
+      if (!useAudioStore.getState().ready) {
+        useAudioStore.setState({
+          ready: true,
+        });
+      }
+
+      return;
+    }
+
+    void context
+      .resume()
+      .then(() => {
+        useAudioStore.setState({
+          ready: context.state === "running",
+        });
+      })
+      .catch(() => {
+        /*
+         * Browser autoplay restrictions
+         * must never block the experience.
+         *
+         * A later user interaction can
+         * retry the audio unlock.
+         */
+      });
+  } catch {
+    /*
+     * Audio is an enhancement.
+     * The birthday experience remains
+     * functional if audio is unavailable.
+     */
+  }
+}
+
+export function setAudioVolume(volume: number) {
+  useAudioStore.setState({
+    volume: Math.max(0, Math.min(100, volume)),
+
+    muted: false,
+  });
+
+  applyVolume();
+}
+
+export function toggleAudioMute() {
+  useAudioStore.setState((state) => ({
+    muted: !state.muted,
+  }));
+
+  applyVolume();
+}
+
+/*
+ * Soft tonal effects.
+ */
+
+function tone(
+  frequency: number,
+  duration: number,
+  volume: number,
+  delay = 0,
+  type: OscillatorType = "sine",
+) {
+  if (!graph) {
+    return;
+  }
+
+  const { context, effects } = graph;
+
+  const start = context.currentTime + delay;
+
+  const oscillator = context.createOscillator();
+
+  const envelope = context.createGain();
+
+  oscillator.type = type;
+
+  oscillator.frequency.setValueAtTime(frequency, start);
+
+  envelope.gain.setValueAtTime(0.0001, start);
+
+  envelope.gain.exponentialRampToValueAtTime(volume, start + 0.012);
+
+  envelope.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+  oscillator.connect(envelope);
+
+  envelope.connect(effects);
+
+  oscillator.start(start);
+
+  oscillator.stop(start + duration + 0.02);
+
+  oscillator.onended = () => {
+    oscillator.disconnect();
+
+    envelope.disconnect();
+  };
+}
+
+/*
+ * Filtered noise for tactile sounds.
+ */
+
+function noise(
+  duration: number,
+  volume: number,
+  frequency: number,
+  delay = 0,
+  filterType: BiquadFilterType = "bandpass",
+) {
+  if (!graph) {
+    return;
+  }
+
+  const { context, effects, noiseBuffer } = graph;
+
+  const start = context.currentTime + delay;
+
+  const source = context.createBufferSource();
+
+  const filter = context.createBiquadFilter();
+
+  const envelope = context.createGain();
+
+  source.buffer = noiseBuffer;
+
+  source.loop = true;
+
+  filter.type = filterType;
+
+  filter.frequency.value = frequency;
+
+  filter.Q.value = 0.7;
+
+  envelope.gain.setValueAtTime(0.0001, start);
+
+  envelope.gain.exponentialRampToValueAtTime(volume, start + 0.008);
+
+  envelope.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+  source.connect(filter);
+
+  filter.connect(envelope);
+
+  envelope.connect(effects);
+
+  source.start(start);
+
+  source.stop(start + duration + 0.02);
+
+  source.onended = () => {
+    source.disconnect();
+
+    filter.disconnect();
+
+    envelope.disconnect();
+  };
+}
+
+function collectionChime() {
+  tone(659.25, 0.28, 0.065);
+
+  tone(880, 0.32, 0.045, 0.09);
+}
+
+function celebration() {
+  noise(0.2, 0.13, 1800);
+
+  noise(0.35, 0.08, 900, 0.07);
+
+  tone(523.25, 0.42, 0.055, 0.04);
+
+  tone(659.25, 0.45, 0.05, 0.12);
+
+  tone(783.99, 0.48, 0.045, 0.2);
+}
+
+/*
+ * Public sound interface.
+ *
+ * Future scenes only need to import
+ * playSound and select an effect.
+ */
+
+export function playSound(effect: SoundEffect) {
+  if (!graph) {
+    return;
+  }
+
+  const { muted, volume } = useAudioStore.getState();
+
+  if (muted || volume === 0) {
+    return;
+  }
+
+  const now = performance.now();
+
+  const minimumInterval = effectIntervals[effect] ?? 60;
+
+  const previous = lastPlayed.get(effect) ?? -Infinity;
+
+  if (now - previous < minimumInterval) {
+    return;
+  }
+
+  lastPlayed.set(effect, now);
+
+  switch (effect) {
+    case "select":
+      tone(740, 0.075, 0.032);
+      break;
+
+    case "gift-open":
+      celebration();
+      break;
+
+    case "paper-tear":
+      noise(0.16, 0.15, 2100);
+      noise(0.09, 0.07, 1300, 0.055);
+      break;
+
+    case "collect":
+      collectionChime();
+      break;
+
+    case "scratch":
+      noise(0.105, 0.055, 1900);
+      break;
+
+    case "reveal":
+      tone(523.25, 0.35, 0.055);
+      tone(783.99, 0.4, 0.04, 0.08);
+      break;
+
+    case "box-close":
+      noise(0.065, 0.1, 700);
+      tone(170, 0.09, 0.055);
+      break;
+
+    case "camera":
+      noise(0.07, 0.13, 1600);
+      noise(0.1, 0.07, 1000, 0.075);
+      break;
+
+    case "paper":
+      noise(0.18, 0.09, 1600);
+      break;
+
+    case "bead":
+      tone(1046.5, 0.075, 0.035);
+      noise(0.045, 0.045, 2500);
+      break;
+
+    case "pour":
+      noise(0.8, 0.065, 650);
+      break;
+
+    case "pop":
+      tone(420, 0.09, 0.045);
+      noise(0.04, 0.04, 800);
+      break;
+
+    case "star":
+      tone(987.77, 0.42, 0.045);
+      break;
+
+    case "unlock":
+      noise(0.065, 0.11, 1400);
+      tone(220, 0.11, 0.06, 0.07);
+      break;
+
+    case "candle":
+      noise(0.2, 0.065, 2200);
+      break;
+
+    case "celebrate":
+      celebration();
+      break;
+  }
+}
+
+/*
+ * Clean up the old audio graph if Vite
+ * replaces this module during development.
+ */
+
+if (import.meta.hot) {
+  import.meta.hot.dispose(() => {
+    const previous = graph;
+
+    graph = null;
+
+    lastPlayed.clear();
+
+    if (previous) {
+      void previous.context.close().catch(() => {});
+    }
+  });
+}

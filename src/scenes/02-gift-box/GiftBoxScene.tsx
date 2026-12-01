@@ -8,6 +8,8 @@ import GiftBox from "./GiftBox";
 
 import "./gift-box.css";
 
+import { playSound } from "../../components/audio/audioEngine";
+
 interface GiftBoxSceneProps {
   onComplete: () => void;
 }
@@ -42,6 +44,8 @@ export default function GiftBoxScene({ onComplete }: GiftBoxSceneProps) {
     }
 
     hasOpened.current = true;
+
+    playSound("gift-open");
 
     setPhase("opening");
   }

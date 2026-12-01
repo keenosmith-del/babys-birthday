@@ -24,6 +24,8 @@ import RingBox from "./RingBox";
 
 import "./ring-designer.css";
 
+import { playSound } from "../../components/audio/audioEngine";
+
 const ringIntroduction = [
   {
     id: "ring-help",
@@ -379,7 +381,11 @@ export default function RingDesignerScene() {
                 style={{
                   visibility: boxHidden ? "hidden" : "visible",
                 }}
-                onClick={() => setPhase("closing")}
+                onClick={() => {
+                  playSound("box-close");
+
+                  setPhase("closing");
+                }}
               >
                 Collect
               </button>

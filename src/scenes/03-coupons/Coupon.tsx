@@ -6,6 +6,8 @@ import { motion, useReducedMotion } from "motion/react";
 
 import type { CouponDefinition } from "../../content/coupons";
 
+import { playSound } from "../../components/audio/audioEngine";
+
 interface CouponPaperProps {
   coupon: CouponDefinition;
   torn?: boolean;
@@ -87,6 +89,8 @@ export default function Coupon({ coupon, disabled, onTear }: CouponProps) {
     const source = paperRef.current.getBoundingClientRect();
 
     hasTorn.current = true;
+
+    playSound("paper-tear");
 
     setDragging(false);
 

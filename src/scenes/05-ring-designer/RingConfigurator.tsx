@@ -8,6 +8,8 @@ import { metals, stones, shapes } from "../../content/ringOptions";
 
 import type { RingDesign, RingMeasurement } from "../../content/ringOptions";
 
+import { playSound } from "../../components/audio/audioEngine";
+
 import {
   MetalSwatch,
   GemstoneIllustration,
@@ -168,6 +170,10 @@ export default function RingConfigurator({
   const reducedMotion = Boolean(useReducedMotion());
 
   function selectOption<K extends SelectionStep>(key: K, value: RingDesign[K]) {
+    if (!chosen[key] || design[key] !== value) {
+      playSound("select");
+    }
+
     onChange({
       ...design,
       [key]: value,
