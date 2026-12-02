@@ -21,16 +21,15 @@ export default function AudioControls() {
 
   const muted = useAudioStore((state) => state.muted);
 
-  const ready = useAudioStore((state) => state.ready);
-
   const effectiveVolume = muted ? 0 : volume;
 
   /*
-   * Unlock playback following the
-   * first intentional interaction.
+   * Attempt playback as soon as
+   * the application mounts.
    *
-   * Subsequent interactions can retry
-   * if the browser suspends audio.
+   * A trusted interaction retries
+   * playback if the browser blocks
+   * automatic audio startup.
    */
 
   useEffect(() => {
@@ -54,6 +53,8 @@ export default function AudioControls() {
 
     window.addEventListener("keydown", handleKeyDown, true);
 
+    unlockAudio();
+
     return () => {
       window.removeEventListener("pointerdown", handlePointerDown, true);
 
@@ -62,11 +63,11 @@ export default function AudioControls() {
   }, []);
 
   /*
-   * Play the collection chime whenever
-   * a new gift reaches the inventory.
+   * Preserve the existing collection
+   * chime behaviour.
    *
-   * This applies automatically to every
-   * existing and future gift.
+   * The cake remains a silent
+   * collection during her wish.
    */
 
   useEffect(() => {
@@ -92,7 +93,7 @@ export default function AudioControls() {
   function handleMute() {
     unlockAudio();
 
-    if (!muted && volume === 0) {
+    if (volume === 0) {
       setAudioVolume(35);
 
       return;
@@ -106,47 +107,48 @@ export default function AudioControls() {
 
   return (
     <aside className="birthday-audio-controls" aria-label="Audio controls">
+      {/* Permanently visible speaker */}
+
       <button
         type="button"
         className="birthday-audio-mute"
         aria-label={effectiveVolume === 0 ? "Unmute sound" : "Mute sound"}
         aria-pressed={effectiveVolume === 0}
-        title={
-          !ready
-            ? "Music begins with your first interaction"
-            : effectiveVolume === 0
-              ? "Unmute"
-              : "Mute"
-        }
         onClick={handleMute}
       >
-        <VolumeIcon size={19} strokeWidth={1.7} />
+        <VolumeIcon size={21} strokeWidth={1.65} />
       </button>
 
-      <input
-        type="range"
-        className="birthday-audio-slider"
-        min={0}
-        max={100}
-        step={1}
-        value={effectiveVolume}
-        aria-label="Audio volume"
-        aria-valuetext={`${effectiveVolume}%`}
-        onChange={(event) => {
-          unlockAudio();
+      {/* Reveal on hover or keyboard focus */}
 
-          setAudioVolume(Number(event.target.value));
-        }}
-        style={{
-          background: `linear-gradient(
-              to right,
-              #86868B 0%,
-              #86868B ${effectiveVolume}%,
-              #D1D1D6 ${effectiveVolume}%,
-              #D1D1D6 100%
-            )`,
-        }}
-      />
+      <div className="birthday-audio-slider-panel">
+        <input
+          type="range"
+          className="birthday-audio-slider"
+          min={0}
+          max={100}
+          step={1}
+          value={effectiveVolume}
+          aria-label="Application volume"
+          aria-valuetext={`${effectiveVolume}%`}
+          onChange={(event) => {
+            unlockAudio();
+
+            setAudioVolume(Number(event.target.value));
+          }}
+          style={{
+            background: `
+              linear-gradient(
+                to right,
+                var(--audio-track-fill) 0%,
+                var(--audio-track-fill) ${effectiveVolume}%,
+                var(--audio-track-empty) ${effectiveVolume}%,
+                var(--audio-track-empty) 100%
+              )
+            `,
+          }}
+        />
+      </div>
     </aside>
   );
 }

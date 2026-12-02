@@ -91,7 +91,6 @@
 
 /* Collection and audio controls */
 
-.birthday-app--night .birthday-audio-controls,
 .birthday-app--night .gift-collection-trigger {
   background: #2c2c2e;
 
@@ -177,7 +176,6 @@
  * subordinate during the reveal.
  */
 
-.birthday-app--wish-dark .birthday-audio-controls,
 .birthday-app--wish-dark .gift-collection-trigger {
   background: #272729;
 

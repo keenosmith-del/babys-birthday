@@ -1,4 +1,7 @@
 .birthday-audio-controls {
+  --audio-track-fill: #86868b;
+  --audio-track-empty: #d8d8dc;
+
   position: fixed;
 
   top: var(--space-8);
@@ -8,18 +11,16 @@
   align-items: center;
   justify-content: center;
 
-  gap: var(--space-3);
+  width: 36px;
+  height: 36px;
 
-  height: 44px;
+  padding: 0;
 
-  padding: 0 15px 0 9px;
+  border: 0;
 
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
+  background: transparent;
 
-  background: var(--color-surface);
-
-  box-shadow: var(--shadow-subtle);
+  box-shadow: none;
 
   z-index: 100;
 
@@ -27,17 +28,18 @@
   -webkit-user-select: none;
 }
 
-/* Mute and unmute */
+/* -------------------------
+   Permanent speaker icon
+   ------------------------- */
 
 .birthday-audio-mute {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
 
   flex-shrink: 0;
 
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
 
   padding: 0;
 
@@ -46,20 +48,95 @@
 
   background: transparent;
 
-  color: var(--color-primary);
+  color: var(--color-secondary);
 
-  transition: background var(--duration-fast) var(--ease-standard);
+  transition:
+    color 0.18s ease-in-out,
+    background-color 0.18s ease-in-out;
 }
 
 .birthday-audio-mute:hover {
-  background: var(--color-surface-hover);
+  color: var(--color-primary);
+
+  background: var(--color-surface);
+}
+
+.birthday-audio-mute:active {
+  transform: scale(0.96);
 }
 
 .birthday-audio-mute:focus-visible {
+  color: var(--color-primary);
+
   outline-offset: 2px;
 }
 
-/* Compact native-style volume slider */
+/* -------------------------
+   Collapsible slider
+   ------------------------- */
+
+.birthday-audio-slider-panel {
+  position: absolute;
+
+  top: 0;
+  right: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 128px;
+  height: 36px;
+
+  padding: 0 12px 0 5px;
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transform: translateX(6px);
+
+  transition:
+    opacity 0.2s ease-in-out,
+    transform 0.2s var(--ease-smooth),
+    visibility 0s linear 0.2s;
+}
+
+/*
+ * The slider remains open while
+ * the pointer is over either the
+ * icon or its slider panel.
+ *
+ * Keyboard focus also reveals it,
+ * allowing normal Tab navigation.
+ */
+
+.birthday-audio-controls:hover .birthday-audio-slider-panel,
+.birthday-audio-controls:has(.birthday-audio-mute:focus-visible)
+  .birthday-audio-slider-panel,
+.birthday-audio-controls:has(.birthday-audio-slider:focus-visible)
+  .birthday-audio-slider-panel,
+.birthday-audio-controls:has(.birthday-audio-slider:active)
+  .birthday-audio-slider-panel {
+  opacity: 1;
+
+  visibility: visible;
+
+  pointer-events: auto;
+
+  transform: translateX(0);
+
+  transition:
+    opacity 0.2s ease-in-out,
+    transform 0.2s var(--ease-smooth),
+    visibility 0s;
+}
+
+/* -------------------------
+   Native-style slider
+   ------------------------- */
 
 .birthday-audio-slider {
   appearance: none;
@@ -67,7 +144,7 @@
 
   display: block;
 
-  width: 76px;
+  width: 100%;
   height: 3px;
 
   margin: 0;
@@ -85,35 +162,85 @@
   width: 13px;
   height: 13px;
 
-  border: 1px solid rgba(0, 0, 0, 0.07);
+  border: 1px solid #0000000c;
   border-radius: 50%;
 
-  background: var(--color-white);
+  background: #ffffff;
 
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 1px 4px #00000020;
+
+  cursor: grab;
 }
 
 .birthday-audio-slider::-moz-range-thumb {
   width: 13px;
   height: 13px;
 
-  border: 1px solid rgba(0, 0, 0, 0.07);
+  border: 1px solid #0000000c;
   border-radius: 50%;
 
-  background: var(--color-white);
+  background: #ffffff;
 
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 1px 4px #00000020;
+
+  cursor: grab;
+}
+
+.birthday-audio-slider:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+
+.birthday-audio-slider:active::-moz-range-thumb {
+  cursor: grabbing;
 }
 
 .birthday-audio-slider:focus-visible {
   outline-offset: 7px;
 }
 
-/* Smaller browser windows */
+/* -------------------------
+   Dark appearance
+   ------------------------- */
+
+.birthday-app--night .birthday-audio-controls {
+  --audio-track-fill: #b9b9bd;
+  --audio-track-empty: #48484a;
+
+  background: transparent;
+
+  border: 0;
+
+  box-shadow: none;
+}
+
+.birthday-app--night .birthday-audio-mute {
+  color: #a1a1a6;
+}
+
+.birthday-app--night .birthday-audio-mute:hover {
+  color: #f5f5f7;
+
+  background: #303032;
+}
+
+/* Compact MacBook windows */
 
 @media (max-width: 900px) {
   .birthday-audio-controls {
     top: var(--space-6);
     right: var(--space-6);
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-audio-mute,
+  .birthday-audio-slider-panel {
+    transition: none;
+  }
+
+  .birthday-audio-mute:active {
+    transform: none;
   }
 }

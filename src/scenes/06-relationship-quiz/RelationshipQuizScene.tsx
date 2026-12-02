@@ -26,7 +26,7 @@ const quizIntroduction = [
   {
     id: "quiz-introduction",
 
-    text: "Let's see how well you know me.",
+    text: "Let's see how many you can get right.",
 
     animation: "stream",
 
@@ -47,18 +47,6 @@ const quizIntroduction = [
     holdMs: 1200,
     fadeOutMs: 500,
     gapAfterMs: 200,
-  },
-  {
-    id: "quiz-playful-pressure",
-
-    text: "Actually, a little pressure. 🤭",
-
-    animation: "fade",
-
-    fadeInMs: 500,
-    holdMs: 1500,
-    fadeOutMs: 550,
-    gapAfterMs: 250,
   },
 ] as const satisfies readonly NarrativeMessage[];
 

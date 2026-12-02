@@ -200,3 +200,124 @@ input:focus-visible {
 .button--icon:hover:not(:disabled) {
   background: var(--color-surface-hover);
 }
+
+/* -------------------------
+   Permanent birthday metadata
+   ------------------------- */
+
+.birthday-date {
+  position: fixed;
+
+  bottom: var(--space-8);
+  left: 50%;
+
+  display: block;
+
+  margin: 0;
+  padding: 0;
+
+  transform: translateX(-50%);
+
+  font-family: var(--font-family);
+
+  font-size: 11px;
+
+  font-weight: 400;
+
+  font-variant-numeric: tabular-nums;
+
+  letter-spacing: 0.12em;
+
+  line-height: 1.4;
+
+  white-space: nowrap;
+
+  color: var(--color-secondary);
+
+  pointer-events: none;
+
+  user-select: none;
+  -webkit-user-select: none;
+
+  z-index: 10;
+
+  transition: color 0.6s ease-in-out;
+}
+
+/* -------------------------
+   Audio startup fallback
+   ------------------------- */
+
+.birthday-start-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+}
+
+.birthday-start-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 112px;
+  min-height: 44px;
+
+  padding: 12px 26px;
+
+  border: 0;
+  border-radius: var(--radius-full);
+
+  background: var(--color-primary);
+
+  color: var(--color-white);
+
+  font-size: var(--font-size-small);
+
+  font-weight: var(--font-weight-medium);
+
+  animation: birthday-start-appear 0.6s ease-in-out both;
+
+  transition:
+    background-color 0.2s ease-in-out,
+    transform 0.15s ease-in-out;
+}
+
+.birthday-start-button:hover {
+  background: var(--color-black);
+}
+
+.birthday-start-button:active {
+  transform: scale(0.97);
+}
+
+@keyframes birthday-start-appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Compact MacBook browser windows */
+
+@media (max-height: 650px) {
+  .birthday-date {
+    bottom: var(--space-5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-start-button {
+    animation: none;
+
+    transition: none;
+  }
+
+  .birthday-date {
+    transition: none;
+  }
+}

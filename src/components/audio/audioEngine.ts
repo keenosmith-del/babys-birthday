@@ -132,19 +132,52 @@ function createAudioGraph(): AudioGraph {
 }
 
 /*
- * Called only after intentional
- * browser interaction.
+ * Attempt audio playback immediately.
+ *
+ * If browser autoplay restrictions
+ * suspend the AudioContext, a trusted
+ * pointer or keyboard interaction
+ * can retry the same audio graph.
+ *
+ * Only one background music source
+ * is created for the application.
  */
 
 export function unlockAudio() {
   try {
+    if (graph && graph.context.state === "closed") {
+      graph = null;
+    }
+
     if (!graph) {
       graph = createAudioGraph();
 
       applyVolume();
+
+      const activeGraph = graph;
+
+      const syncState = () => {
+        if (graph !== activeGraph) {
+          return;
+        }
+
+        const ready = activeGraph.context.state === "running";
+
+        if (useAudioStore.getState().ready !== ready) {
+          useAudioStore.setState({
+            ready,
+          });
+        }
+      };
+
+      activeGraph.context.addEventListener("statechange", syncState);
+
+      syncState();
     }
 
-    const context = graph.context;
+    const activeGraph = graph;
+
+    const context = activeGraph.context;
 
     if (context.state === "running") {
       if (!useAudioStore.getState().ready) {
@@ -159,25 +192,27 @@ export function unlockAudio() {
     void context
       .resume()
       .then(() => {
+        if (graph !== activeGraph) {
+          return;
+        }
+
         useAudioStore.setState({
           ready: context.state === "running",
         });
       })
       .catch(() => {
-        /*
-         * Browser autoplay restrictions
-         * must never block the experience.
-         *
-         * A later user interaction can
-         * retry the audio unlock.
-         */
+        if (graph !== activeGraph) {
+          return;
+        }
+
+        useAudioStore.setState({
+          ready: context.state === "running",
+        });
       });
   } catch {
-    /*
-     * Audio is an enhancement.
-     * The birthday experience remains
-     * functional if audio is unavailable.
-     */
+    useAudioStore.setState({
+      ready: false,
+    });
   }
 }
 

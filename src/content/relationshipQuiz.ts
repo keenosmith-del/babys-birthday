@@ -63,12 +63,12 @@ export const relationshipQuiz: readonly QuizQuestion[] = [
     options: [
       {
         text: "Me",
-        reaction: "Excuse me? Look what I built for you.",
+        reaction: "Excuse me?!",
         tone: "playful",
       },
       {
         text: "You",
-        reaction: "Exactly. Look what I built for you.",
+        reaction: "Exactly ♥️",
         tone: "positive",
       },
       {
@@ -86,7 +86,7 @@ export const relationshipQuiz: readonly QuizQuestion[] = [
 
     placeholder: "What do you think, baby?",
 
-    reaction: "That's a lovely answer, baby.\nBut there's so much more.",
+    reaction: "The correct answer was 'That ass 🍑' but you know I love everything about you.",
 
     expectedAnswer: "everything about you",
   },

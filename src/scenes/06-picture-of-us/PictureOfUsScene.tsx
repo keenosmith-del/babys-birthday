@@ -71,7 +71,7 @@ const pictureConclusion = [
   {
     id: "picture-better",
 
-    text: "That's a little better.",
+    text: "Our first polaroid together ♥️",
 
     animation: "fade",
 
