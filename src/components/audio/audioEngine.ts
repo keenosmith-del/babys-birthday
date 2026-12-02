@@ -20,7 +20,10 @@ export type SoundEffect =
   | "candle"
   | "celebrate"
   | "braai-tongs"
-  | "bottle-open";
+  | "bottle-open"
+  | "wish-countdown"
+  | "wish-go"
+  | "candle-blow";
 
 interface AudioState {
   volume: number;
@@ -578,6 +581,45 @@ export function playSound(effect: SoundEffect) {
       noise(0.32, 0.13, 4100, 0.035, "highpass");
 
       noise(0.68, 0.055, 2400, 0.12, "highpass");
+
+      break;
+
+    case "wish-countdown":
+      /*
+       * A soft audible count.
+       *
+       * She can follow the countdown
+       * with her eyes closed.
+       */
+
+      tone(523.25, 0.18, 0.045);
+
+      break;
+
+    case "wish-go":
+      /*
+       * Slightly higher cue indicating
+       * that it is time to blow.
+       */
+
+      tone(659.25, 0.24, 0.055);
+
+      tone(783.99, 0.2, 0.035, 0.08);
+
+      break;
+
+    case "candle-blow":
+      /*
+       * Soft simulated breath.
+       *
+       * No microphone input.
+       */
+
+      noise(0.55, 0.085, 850, 0, "lowpass");
+
+      noise(0.32, 0.045, 1700, 0.12);
+
+      noise(0.2, 0.025, 2600, 0.25);
 
       break;
 

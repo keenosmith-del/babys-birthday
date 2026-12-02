@@ -18,6 +18,7 @@ import {
   Film,
   Mail,
   Utensils,
+  Cake,
 } from "lucide-react";
 
 import { useExperienceStore } from "../../store/experienceStore";
@@ -31,6 +32,8 @@ import { loveLetterGiftId } from "../../content/loveLetter";
 import LetterReader from "./LetterReader";
 
 import { braaiGiftId } from "../../content/braai";
+
+import { cakeGiftId } from "../../content/cake";
 
 import "./gift-collection.css";
 
@@ -192,7 +195,9 @@ export default function GiftCollection() {
                                                 ? KeyRound
                                                 : gift.id === loveLetterGiftId
                                                   ? Mail
-                                                  : Gift;
+                                                  : gift.id === cakeGiftId
+                                                    ? Cake
+                                                    : Gift;
 
                       return (
                         <div key={gift.id} className="collection-item">
@@ -318,7 +323,7 @@ export default function GiftCollection() {
               scale: 1,
             }}
             animate={
-              count > 0 && !reducedMotion
+              count > 0 && !reducedMotion && currentScene !== "birthday-wish"
                 ? {
                     scale: [1, 1.18, 0.96, 1],
                   }

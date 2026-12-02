@@ -148,3 +148,38 @@
     animation: none;
   }
 }
+
+/* -------------------------
+   Birthday candles blown out
+   ------------------------- */
+
+.birthday-app--wish-dark .birthday-night-sky {
+  opacity: 0;
+}
+
+.birthday-app--wish-dark .birthday-background-star {
+  animation: none;
+}
+
+/*
+ * Retain a neutral charcoal
+ * appearance without the earlier
+ * constellation star field.
+ */
+
+.birthday-app--wish-dark {
+  --color-background: #1d1d1f;
+}
+
+/*
+ * The collection and audio controls
+ * remain usable but visually
+ * subordinate during the reveal.
+ */
+
+.birthday-app--wish-dark .birthday-audio-controls,
+.birthday-app--wish-dark .gift-collection-trigger {
+  background: #272729;
+
+  border-color: #38383a;
+}

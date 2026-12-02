@@ -2,6 +2,8 @@ import { create } from "zustand";
 
 import type { LoveLetterContent } from "../content/loveLetter";
 
+import type { CakeConfiguration } from "../content/cake";
+
 export type SceneId =
   | "introduction"
   | "gift-box"
@@ -20,7 +22,10 @@ export type SceneId =
   | "constellation"
   | "treasure-hunt"
   | "love-letter"
-  | "birthday-requests";
+  | "birthday-requests"
+  | "cake-builder"
+  | "birthday-wish"
+  | "finale";
 
 export type GiftKind = "coupon" | "keepsake";
 
@@ -55,6 +60,14 @@ interface ExperienceState {
 
   collectionOpen: boolean;
 
+  activeCake: CakeConfiguration | null;
+
+  wishDark: boolean;
+
+  setActiveCake: (cake: CakeConfiguration | null) => void;
+
+  setWishDark: (dark: boolean) => void;
+
   advanceScene: (from: SceneId, to: SceneId) => void;
 
   collectGift: (gift: GiftItem) => void;
@@ -70,6 +83,26 @@ export const useExperienceStore = create<ExperienceState>((set) => ({
   gifts: [],
 
   collectionOpen: false,
+
+  activeCake: null,
+
+  wishDark: false,
+
+  setActiveCake: (cake) =>
+    set({
+      activeCake: cake
+        ? {
+            ...cake,
+
+            decorations: [...cake.decorations],
+          }
+        : null,
+    }),
+
+  setWishDark: (dark) =>
+    set({
+      wishDark: dark,
+    }),
 
   advanceScene: (from, to) =>
     set((state) => {
@@ -109,7 +142,13 @@ export const useExperienceStore = create<ExperienceState>((set) => ({
   resetExperience: () =>
     set({
       currentScene: "introduction",
+
       gifts: [],
+
       collectionOpen: false,
+
+      activeCake: null,
+
+      wishDark: false,
     }),
 }));

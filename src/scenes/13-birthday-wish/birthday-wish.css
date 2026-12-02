@@ -1,0 +1,329 @@
+.birthday-wish-transition {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+}
+
+.birthday-wish-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-5);
+
+  width: 100%;
+  max-width: 1080px;
+
+  text-align: center;
+}
+
+/* Stable title and countdown position */
+
+.birthday-wish-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  min-height: 80px;
+}
+
+.birthday-wish-heading .birthday-message {
+  font-size: 44px;
+}
+
+.birthday-wish-heading .birthday-wish-count {
+  font-size: 68px;
+  font-weight: var(--font-weight-medium);
+
+  font-variant-numeric: tabular-nums;
+
+  line-height: 1;
+}
+
+/* Cake remains in the same position */
+
+.birthday-wish-artwork {
+  position: relative;
+
+  flex-shrink: 0;
+
+  width: 440px;
+  max-width: 100%;
+
+  aspect-ratio: 420 / 320;
+
+  opacity: 1;
+
+  transition:
+    opacity 1.25s ease-in-out,
+    filter 1.25s ease-in-out;
+}
+
+/*
+ * The room becomes dark after
+ * the second successful blow.
+ *
+ * The cake disappears slightly
+ * after the background begins
+ * darkening.
+ */
+
+.birthday-wish-artwork--dark {
+  opacity: 0;
+
+  filter: brightness(0.12);
+
+  transition:
+    opacity 1.55s 0.25s ease-in-out,
+    filter 1.2s ease-in-out;
+}
+
+/* Individual candle click targets */
+
+.birthday-candle-target {
+  position: absolute;
+
+  width: 5.3%;
+  height: 18%;
+
+  padding: 0;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+
+  background: transparent;
+
+  transform: translate(-50%, -50%);
+
+  cursor: pointer;
+}
+
+.birthday-candle-target:hover:not(:disabled) {
+  background: #e7d2ac16;
+
+  border-color: #c9ad7e60;
+}
+
+.birthday-candle-target:focus-visible {
+  outline: 1px solid #a18b68;
+
+  outline-offset: 3px;
+}
+
+.birthday-candle-target:disabled {
+  pointer-events: none;
+}
+
+/* -------------------------
+   Gentle candle flames
+   ------------------------- */
+
+.cake-flame {
+  transform-origin: 0 0;
+
+  animation: cake-flame-flicker 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes cake-flame-flicker {
+  0% {
+    transform: rotate(-4deg) scale(0.95, 1.02);
+  }
+
+  35% {
+    transform: rotate(3deg) scale(1.02, 0.94);
+  }
+
+  70% {
+    transform: rotate(-2deg) scale(0.97, 1.05);
+  }
+
+  100% {
+    transform: rotate(4deg) scale(1, 0.98);
+  }
+}
+
+/* -------------------------
+   First and second blows
+   ------------------------- */
+
+.cake-flame--blowing {
+  transform-origin: 0 0;
+
+  animation: cake-flame-bend 0.9s ease-in-out both;
+}
+
+@keyframes cake-flame-bend {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  25% {
+    transform: rotate(55deg) scale(0.8, 0.65);
+  }
+
+  50% {
+    transform: rotate(75deg) scale(0.65, 0.35);
+  }
+
+  75% {
+    transform: rotate(35deg) scale(0.8, 0.7);
+  }
+
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+/* -------------------------
+   Extinguished candle smoke
+   ------------------------- */
+
+.cake-candle-smoke {
+  opacity: 0;
+
+  animation: cake-smoke-rise 1.9s ease-out both;
+}
+
+.cake-candle-smoke--secondary {
+  animation-delay: 0.12s;
+}
+
+@keyframes cake-smoke-rise {
+  0% {
+    opacity: 0;
+
+    transform: translateY(5px);
+  }
+
+  22% {
+    opacity: 0.48;
+  }
+
+  65% {
+    opacity: 0.24;
+  }
+
+  100% {
+    opacity: 0;
+
+    transform: translateY(-26px);
+  }
+}
+
+/* -------------------------
+   Lighting and blow controls
+   ------------------------- */
+
+.birthday-wish-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 12px;
+
+  width: 100%;
+
+  min-height: 122px;
+}
+
+.birthday-wish-hint {
+  margin: 0;
+
+  font-size: var(--font-size-small);
+
+  line-height: 1.5;
+
+  color: var(--color-secondary);
+}
+
+.birthday-wish-actions .button--primary {
+  min-width: 140px;
+}
+
+.birthday-blow-button {
+  min-width: 145px;
+
+  min-height: 46px;
+}
+
+/* Static keepsake rendering source */
+
+.birthday-wish-keepsake-source {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  overflow: hidden;
+
+  clip-path: inset(50%);
+
+  pointer-events: none;
+}
+
+/* -------------------------
+   Compact browser layouts
+   ------------------------- */
+
+@media (max-height: 760px) {
+  .birthday-wish-scene {
+    gap: var(--space-3);
+  }
+
+  .birthday-wish-heading {
+    min-height: 65px;
+  }
+
+  .birthday-wish-heading .birthday-message {
+    font-size: 38px;
+  }
+
+  .birthday-wish-heading .birthday-wish-count {
+    font-size: 58px;
+  }
+
+  .birthday-wish-artwork {
+    width: 390px;
+  }
+
+  .birthday-wish-actions {
+    min-height: 112px;
+  }
+}
+
+@media (max-height: 650px) {
+  .birthday-wish-artwork {
+    width: 325px;
+  }
+
+  .birthday-wish-heading .birthday-message {
+    font-size: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cake-flame,
+  .cake-flame--blowing,
+  .cake-candle-smoke {
+    animation: none;
+  }
+
+  .cake-flame--blowing {
+    transform: rotate(35deg) scale(0.8, 0.65);
+  }
+
+  .cake-candle-smoke {
+    opacity: 0.28;
+  }
+
+  .birthday-wish-artwork,
+  .birthday-wish-artwork--dark {
+    transition: none;
+  }
+}

@@ -13,11 +13,28 @@ import "../styles/night-theme.css";
 export default function App() {
   const currentScene = useExperienceStore((state) => state.currentScene);
 
-  const night =
+  const wishDark = useExperienceStore((state) => state.wishDark);
+
+  const nightSky =
     currentScene === "constellation" || currentScene === "treasure-hunt";
 
+  const darkWish =
+    (currentScene === "birthday-wish" && wishDark) || currentScene === "finale";
+
+  const night = nightSky || darkWish;
+
+  const className = [
+    "birthday-app",
+
+    night ? "birthday-app--night" : "",
+
+    darkWish ? "birthday-app--wish-dark" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <div className={`birthday-app${night ? " birthday-app--night" : ""}`}>
+    <div className={className}>
       {/* Persistent atmospheric background */}
 
       <div className="birthday-night-sky" aria-hidden="true">

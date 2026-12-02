@@ -1,0 +1,435 @@
+.cake-scene-transition {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+}
+
+/* Main builder */
+
+.cake-builder-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-10);
+
+  width: 100%;
+  max-width: 1060px;
+}
+
+.cake-builder-scene > .birthday-message {
+  font-size: 44px;
+}
+
+.cake-builder-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.1fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 44px;
+
+  width: 100%;
+}
+
+/* Cake illustration */
+
+.cake-builder-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  width: 100%;
+
+  text-align: center;
+}
+
+.cake-builder-artwork {
+  width: min(460px, 100%);
+
+  aspect-ratio: 420 / 320;
+}
+
+.birthday-cake-svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+}
+
+.cake-builder-guidance {
+  min-height: 20px;
+
+  margin: 0;
+
+  font-size: var(--font-size-small);
+
+  color: var(--color-secondary);
+}
+
+/* Compact configuration sections */
+
+.cake-builder-controls {
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+
+  min-width: 0;
+}
+
+.cake-control-section {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  padding-bottom: 18px;
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cake-control-section h2 {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+
+  color: var(--color-primary);
+}
+
+.cake-option-row {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 7px;
+}
+
+/* Muted option pills */
+
+.cake-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  min-height: 34px;
+
+  padding: 7px 11px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+
+  background: transparent;
+
+  color: var(--color-secondary);
+
+  font-size: 12px;
+
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.cake-option:hover:not(:disabled) {
+  background: #f5f3f0;
+
+  color: var(--color-primary);
+}
+
+.cake-option[aria-pressed="true"] {
+  background: #f3efeb;
+
+  border-color: #d8cfc5;
+
+  color: var(--color-primary);
+}
+
+.cake-option:disabled {
+  opacity: 0.4;
+
+  cursor: default;
+}
+
+.cake-option-swatch {
+  display: block;
+
+  flex-shrink: 0;
+
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+
+  box-shadow: inset 0 0 0 1px #00000008;
+}
+
+/* Add or remove layers and candles */
+
+.cake-quantity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  font-size: 12px;
+
+  color: var(--color-secondary);
+}
+
+.cake-quantity {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.cake-quantity-button {
+  display: grid;
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+
+  padding: 0;
+
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+
+  background: #f5f5f7;
+
+  color: var(--color-primary);
+
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+
+.cake-quantity-button:hover:not(:disabled) {
+  background: #ededf0;
+}
+
+.cake-quantity-button:disabled {
+  opacity: 0.35;
+
+  cursor: default;
+}
+
+.cake-quantity-value {
+  min-width: 15px;
+
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+
+  font-variant-numeric: tabular-nums;
+
+  text-align: center;
+
+  color: var(--color-primary);
+}
+
+/* Builder navigation */
+
+.cake-builder-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: var(--space-4);
+}
+
+.cake-builder-actions .button--primary {
+  min-width: 145px;
+}
+
+.cake-text-button {
+  padding: 8px 12px;
+
+  border: 0;
+  border-radius: var(--radius-full);
+
+  background: transparent;
+
+  color: var(--color-secondary);
+
+  font-size: var(--font-size-small);
+}
+
+.cake-text-button:hover {
+  color: var(--color-primary);
+}
+
+/* -------------------------
+   Cake assembly animations
+   ------------------------- */
+
+.cake-layer-placement {
+  animation: cake-layer-lower 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cake-layer-lower {
+  from {
+    opacity: 0;
+
+    transform: translateY(-25px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+/* Frosting spreads over the sponge */
+
+.cake-frosting-application {
+  transform-box: fill-box;
+
+  transform-origin: center top;
+
+  animation: cake-frosting-spread 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cake-frosting-spread {
+  from {
+    opacity: 0;
+
+    transform: scaleY(0.65);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: scaleY(1);
+  }
+}
+
+/* Individually placed decorations */
+
+.cake-decoration-appearance {
+  animation: cake-decoration-place 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cake-decoration-place {
+  from {
+    opacity: 0;
+
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+/* Individual candle placement */
+
+.cake-candle-placement {
+  animation: cake-candle-lower 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cake-candle-lower {
+  from {
+    opacity: 0;
+
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+/* -------------------------
+   MacBook window adjustments
+   ------------------------- */
+
+@media (max-width: 1000px) {
+  .cake-builder-layout {
+    gap: 24px;
+  }
+
+  .cake-builder-scene {
+    gap: var(--space-6);
+  }
+
+  .cake-builder-scene > .birthday-message {
+    font-size: 38px;
+  }
+
+  .cake-builder-controls {
+    gap: 15px;
+  }
+
+  .cake-option {
+    font-size: 11px;
+
+    padding: 7px 9px;
+  }
+}
+
+@media (max-height: 760px) {
+  .cake-builder-scene {
+    gap: var(--space-5);
+  }
+
+  .cake-builder-controls {
+    gap: 13px;
+  }
+
+  .cake-control-section {
+    gap: 9px;
+
+    padding-bottom: 12px;
+  }
+
+  .cake-builder-artwork {
+    max-width: 410px;
+  }
+}
+
+@media (max-width: 850px) {
+  .cake-builder-layout {
+    grid-template-columns:
+      minmax(0, 0.9fr)
+      minmax(0, 1fr);
+
+    gap: 18px;
+  }
+
+  .cake-builder-scene > .birthday-message {
+    font-size: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cake-layer-placement,
+  .cake-frosting-application,
+  .cake-decoration-appearance,
+  .cake-candle-placement {
+    animation: none;
+  }
+
+  .cake-option,
+  .cake-quantity-button {
+    transition: none;
+  }
+}

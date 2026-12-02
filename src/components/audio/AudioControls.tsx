@@ -12,6 +12,8 @@ import {
 
 import { useExperienceStore } from "../../store/experienceStore";
 
+import { cakeGiftId } from "../../content/cake";
+
 import "./audio-controls.css";
 
 export default function AudioControls() {
@@ -69,7 +71,17 @@ export default function AudioControls() {
 
   useEffect(() => {
     const unsubscribe = useExperienceStore.subscribe((state, previousState) => {
-      if (state.gifts.length > previousState.gifts.length) {
+      if (state.gifts.length <= previousState.gifts.length) {
+        return;
+      }
+
+      const previousIds = new Set(previousState.gifts.map((gift) => gift.id));
+
+      const newGifts = state.gifts.filter((gift) => !previousIds.has(gift.id));
+
+      const shouldPlayChime = newGifts.some((gift) => gift.id !== cakeGiftId);
+
+      if (shouldPlayChime) {
         playSound("collect");
       }
     });

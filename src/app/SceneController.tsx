@@ -38,6 +38,12 @@ import BirthdayRequestsScene from "../scenes/11-birthday-requests/BirthdayReques
 
 import BraaiScene from "../scenes/08-braai/BraaiScene";
 
+import CakeBuilderScene from "../scenes/12-cake-builder/CakeBuilderScene";
+
+import BirthdayWishScene from "../scenes/13-birthday-wish/BirthdayWishScene";
+
+import FinaleScene from "../scenes/14-finale/FinaleScene";
+
 export default function SceneController() {
   const currentScene = useExperienceStore((state) => state.currentScene);
 
@@ -111,6 +117,18 @@ export default function SceneController() {
     advanceScene("love-letter", "birthday-requests");
   }, [advanceScene]);
 
+  const completeBirthdayRequests = useCallback(() => {
+    advanceScene("birthday-requests", "cake-builder");
+  }, [advanceScene]);
+
+  const completeCakeBuilder = useCallback(() => {
+    advanceScene("cake-builder", "birthday-wish");
+  }, [advanceScene]);
+
+  const completeBirthdayWish = useCallback(() => {
+    advanceScene("birthday-wish", "finale");
+  }, [advanceScene]);
+
   switch (currentScene) {
     case "introduction":
       return <Introduction onComplete={completeIntroduction} />;
@@ -164,7 +182,16 @@ export default function SceneController() {
       return <LoveLetterScene onComplete={completeLoveLetter} />;
 
     case "birthday-requests":
-      return <BirthdayRequestsScene />;
+      return <BirthdayRequestsScene onComplete={completeBirthdayRequests} />;
+
+    case "cake-builder":
+      return <CakeBuilderScene onComplete={completeCakeBuilder} />;
+
+    case "birthday-wish":
+      return <BirthdayWishScene onComplete={completeBirthdayWish} />;
+
+    case "finale":
+      return <FinaleScene />;
 
     default:
       return null;
