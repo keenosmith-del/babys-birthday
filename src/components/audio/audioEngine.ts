@@ -25,7 +25,9 @@ export type SoundEffect =
   | "wish-go"
   | "candle-blow"
   | "flight"
-  | "arrival";
+  | "arrival"
+  | "paper-unfold"
+  | "paper-crumple";
 
 interface AudioState {
   volume: number;
@@ -851,6 +853,40 @@ export function playSound(effect: SoundEffect) {
 
     case "paper":
       noise(0.18, 0.09, 1600);
+      break;
+
+    case "paper-unfold":
+      /*
+       * A loose succession of dry
+       * paper creases opening.
+       */
+
+      noise(0.18, 0.055, 1600);
+
+      noise(0.12, 0.065, 2800, 0.08);
+
+      noise(0.16, 0.045, 2100, 0.19);
+
+      noise(0.11, 0.035, 3400, 0.3);
+
+      noise(0.18, 0.025, 1250, 0.4);
+
+      break;
+
+    case "paper-crumple":
+      /*
+       * Shorter and sharper folds as
+       * the paper compresses again.
+       */
+
+      noise(0.09, 0.065, 2300);
+
+      noise(0.11, 0.055, 3100, 0.06);
+
+      noise(0.09, 0.075, 1900, 0.13);
+
+      noise(0.15, 0.04, 2700, 0.2);
+
       break;
 
     case "bead":

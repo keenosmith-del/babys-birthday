@@ -284,26 +284,25 @@ export function createKeepsakeDocument(
     }
 
     .love-note {
-      padding: 20px;
-      border-radius: 10px;
-      background: #F3E7EA;
-    }
+  padding: 20px;
 
-    .love-note:nth-child(5n + 2) {
-      background: #E5EDE4;
-    }
+  border: 1px solid #DED2BE;
 
-    .love-note:nth-child(5n + 3) {
-      background: #F4EAD9;
-    }
+  border-radius: 3px;
 
-    .love-note:nth-child(5n + 4) {
-      background: #E8EDF4;
-    }
+  background:
+    linear-gradient(
+      135deg,
+      #FAF3E6,
+      #F1E6D1 52%,
+      #EDE1CC
+    );
 
-    .love-note:nth-child(5n + 5) {
-      background: #F1EDE7;
-    }
+  color: #343432;
+
+  box-shadow:
+    0 3px 10px #00000006;
+}
 
     .note-number {
       font-size: 10px;
@@ -418,7 +417,7 @@ export function createKeepsakeDocument(
   </main>
 
   <footer>
-    I love you. ♥️
+    I love you ♥️
   </footer>
 </body>
 </html>`;

@@ -409,3 +409,54 @@
 .collection-letter-read:active {
   transform: scale(0.98);
 }
+
+/* Consistent cream paper in the collected jar */
+
+.collected-love-note-paper {
+  position: relative;
+
+  overflow: hidden;
+
+  border: 1px solid #ded2be;
+  border-radius: 3px;
+
+  background: linear-gradient(135deg, #faf3e6, #f1e6d1 52%, #ede1cc);
+}
+
+.collected-love-note-paper::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      87deg,
+      transparent 49.7%,
+      #c5b69e30 50%,
+      #ffffff50 50.3%,
+      transparent 50.6%
+    ),
+    linear-gradient(
+      3deg,
+      transparent 49.7%,
+      #c5b69e30 50%,
+      #ffffff50 50.3%,
+      transparent 50.6%
+    );
+
+  pointer-events: none;
+}
+
+.collected-love-note-paper p {
+  position: relative;
+
+  color: #343432;
+}
+
+.collected-love-note-paper > span {
+  position: relative;
+
+  color: #a18b68;
+}

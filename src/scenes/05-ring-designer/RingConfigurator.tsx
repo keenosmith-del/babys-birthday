@@ -148,7 +148,7 @@ function ChoiceGroup<T extends string>({
 const selectionHeadings: Record<SelectionStep, string> = {
   metal: "Gold or silver?",
 
-  stone: "What catches your eye?",
+  stone: "Which stone?",
 
   shape: "And the shape?",
 };

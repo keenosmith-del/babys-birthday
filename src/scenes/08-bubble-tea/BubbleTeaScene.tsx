@@ -20,7 +20,6 @@ import {
   teaFlavours,
   teaToppings,
   iceLevels,
-  sugarLevels,
   teaColors,
 } from "../../content/bubbleTea";
 
@@ -28,7 +27,6 @@ import type {
   TeaFlavour,
   TeaTopping,
   IceLevel,
-  SugarLevel,
   BubbleTeaResponse,
 } from "../../content/bubbleTea";
 
@@ -52,12 +50,16 @@ const conclusion = [
 ] as const satisfies readonly NarrativeMessage[];
 
 const headings = [
-  "I know you love bubble tea 🧋",
+  "Your usual? 🧋",
+
   "Something extra?",
-  "How much ice?",
-  "How sweet?",
-  "Made just for you.",
+
+  "Ice?",
+
+  "I know you love bubble tea 🤍",
 ] as const;
+
+const FINAL_TEA_STEP = headings.length - 1;
 
 type Phase = "building" | "flying" | "collected" | "outro";
 
@@ -112,8 +114,6 @@ export default function BubbleTeaScene({ onComplete }: BubbleTeaSceneProps) {
 
   const [ice, setIce] = useState<IceLevel | null>(null);
 
-  const [sugar, setSugar] = useState<SugarLevel | null>(null);
-
   const [sealed, setSealed] = useState(false);
 
   const [flight, setFlight] = useState<Flight | null>(null);
@@ -132,9 +132,11 @@ export default function BubbleTeaScene({ onComplete }: BubbleTeaSceneProps) {
 
   const canContinue = [
     flavour !== null,
+
     topping !== null,
+
     ice !== null,
-    sugar !== null,
+
     sealed,
   ][step];
 
@@ -146,11 +148,15 @@ export default function BubbleTeaScene({ onComplete }: BubbleTeaSceneProps) {
    */
 
   useEffect(() => {
-    if (step !== 4) {
+    if (step !== FINAL_TEA_STEP) {
       return;
     }
 
-    const timer = window.setTimeout(() => setSealed(true), reduced ? 0 : 850);
+    const timer = window.setTimeout(
+      () => setSealed(true),
+
+      reduced ? 0 : 850,
+    );
 
     return () => {
       window.clearTimeout(timer);
@@ -158,17 +164,19 @@ export default function BubbleTeaScene({ onComplete }: BubbleTeaSceneProps) {
   }, [step, reduced]);
 
   function next() {
-    if (!canContinue || phase !== "building" || step >= 4) {
+    if (!canContinue || phase !== "building" || step >= FINAL_TEA_STEP) {
       return;
     }
 
-    playSound(step === 3 ? "box-close" : "select");
+    const completingDrink = step === FINAL_TEA_STEP - 1;
 
-    if (step === 3) {
+    playSound(completingDrink ? "box-close" : "select");
+
+    if (completingDrink) {
       setSealed(false);
     }
 
-    setStep((current) => Math.min(4, current + 1));
+    setStep((current) => Math.min(FINAL_TEA_STEP, current + 1));
   }
 
   function back() {
@@ -188,8 +196,8 @@ export default function BubbleTeaScene({ onComplete }: BubbleTeaSceneProps) {
       !flavour ||
       !topping ||
       !ice ||
-      !sugar ||
       !sealed ||
+      step !== FINAL_TEA_STEP ||
       !artwork.current ||
       collected.current
     ) {
@@ -198,9 +206,10 @@ export default function BubbleTeaScene({ onComplete }: BubbleTeaSceneProps) {
 
     const response: BubbleTeaResponse = {
       flavour,
+
       topping,
+
       ice,
-      sugar,
     };
 
     const image = serializeArtwork(artwork.current);
@@ -236,12 +245,9 @@ export default function BubbleTeaScene({ onComplete }: BubbleTeaSceneProps) {
 
       title: "Your bubble tea",
 
-      description: [
-        response.flavour,
-        response.topping,
-        response.ice,
-        `${response.sugar} sugar`,
-      ].join("\n"),
+      description: [response.flavour, response.topping, response.ice].join(
+        "\n",
+      ),
 
       color: teaColors[response.flavour],
 
@@ -318,7 +324,7 @@ export default function BubbleTeaScene({ onComplete }: BubbleTeaSceneProps) {
                   flavour={flavour}
                   topping={step >= 1 ? topping : null}
                   ice={step >= 2 ? ice : null}
-                  finished={step === 4}
+                  finished={step === FINAL_TEA_STEP}
                   animated={!reduced}
                 />
               </div>
@@ -414,26 +420,9 @@ export default function BubbleTeaScene({ onComplete }: BubbleTeaSceneProps) {
                       />
                     )}
 
-                    {/* Sweetness preference */}
-
-                    {step === 3 && (
-                      <Options
-                        values={sugarLevels}
-                        selected={sugar}
-                        label="Choose sweetness"
-                        onSelect={(value) => {
-                          if (sugar !== value) {
-                            playSound("select");
-                          }
-
-                          setSugar(value);
-                        }}
-                      />
-                    )}
-
                     {/* Completed drink */}
 
-                    {step === 4 && (
+                    {step === FINAL_TEA_STEP && (
                       <div className="tea-summary">
                         <p>{flavour}</p>
 
@@ -441,8 +430,6 @@ export default function BubbleTeaScene({ onComplete }: BubbleTeaSceneProps) {
                           {topping}
                           {" · "}
                           {ice}
-                          {" · "}
-                          {sugar} sugar
                         </p>
                       </div>
                     )}
@@ -466,9 +453,9 @@ export default function BubbleTeaScene({ onComplete }: BubbleTeaSceneProps) {
                     type="button"
                     className="button button--primary"
                     disabled={!canContinue || phase !== "building"}
-                    onClick={step === 4 ? keep : next}
+                    onClick={step === FINAL_TEA_STEP ? keep : next}
                   >
-                    {step === 4 ? "Collect" : "Continue"}
+                    {step === FINAL_TEA_STEP ? "Collect" : "Continue"}
                   </button>
                 </div>
               </div>

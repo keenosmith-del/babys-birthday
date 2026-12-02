@@ -132,17 +132,19 @@ export const useResponseStore = create<ResponseState>()(
 
       saveBubbleTea: (bubbleTea) =>
         set({
-          bubbleTea,
+          bubbleTea: {
+            flavour: bubbleTea.flavour,
+
+            topping: bubbleTea.topping,
+
+            ice: bubbleTea.ice,
+          },
         }),
 
       saveBracelet: (bracelet) =>
         set({
           bracelet: {
             beads: [...bracelet.beads],
-
-            charm: {
-              ...bracelet.charm,
-            },
           },
         }),
 
@@ -199,7 +201,65 @@ export const useResponseStore = create<ResponseState>()(
     {
       name: "babys-birthday-responses",
 
-      version: 1,
+      version: 2,
+
+      /*
+       * Preserve previously saved responses
+       * while removing obsolete sweetness
+       * and bracelet charm preferences.
+       */
+
+      migrate: (persistedState) => {
+        type SavedResponses = Pick<
+          ResponseState,
+          | "ring"
+          | "quizAnswers"
+          | "picture"
+          | "flower"
+          | "dessert"
+          | "bubbleTea"
+          | "bracelet"
+          | "dateNight"
+          | "braai"
+          | "cake"
+        >;
+
+        const saved = (persistedState ?? {}) as Partial<SavedResponses>;
+
+        return {
+          ring: saved.ring ?? null,
+
+          quizAnswers: saved.quizAnswers ?? [],
+
+          picture: saved.picture ?? null,
+
+          flower: saved.flower ?? null,
+
+          dessert: saved.dessert ?? null,
+
+          bubbleTea: saved.bubbleTea
+            ? {
+                flavour: saved.bubbleTea.flavour,
+
+                topping: saved.bubbleTea.topping,
+
+                ice: saved.bubbleTea.ice,
+              }
+            : null,
+
+          bracelet: saved.bracelet
+            ? {
+                beads: [...saved.bracelet.beads],
+              }
+            : null,
+
+          dateNight: saved.dateNight ?? null,
+
+          braai: saved.braai ?? null,
+
+          cake: saved.cake ?? null,
+        };
+      },
 
       partialize: (state) => ({
         ring: state.ring,

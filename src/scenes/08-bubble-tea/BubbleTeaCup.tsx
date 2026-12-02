@@ -277,18 +277,19 @@ export default function BubbleTeaCup({
         fontFamily="Helvetica, Arial, sans-serif"
         fill="#59473C"
       >
-        BOBA
+        for
       </text>
 
       <text
         x="110"
         y="168"
         textAnchor="middle"
-        fontSize="9"
+        fontSize="10"
+        letterSpacing="2"
         fontFamily="Helvetica, Arial, sans-serif"
         fill="#59473C"
       >
-        for you ♥
+        Jillian♥
       </text>
     </svg>
   );

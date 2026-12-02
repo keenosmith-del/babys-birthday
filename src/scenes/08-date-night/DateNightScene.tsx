@@ -717,7 +717,7 @@ export default function DateNightScene({ onComplete }: DateNightSceneProps) {
           {phase === "socks" && (
             <section className="date-scene">
               <h1 className="birthday-message">
-                And something for your little feet.
+                Something to keep your pigs warm.
               </h1>
 
               <div
@@ -776,7 +776,7 @@ export default function DateNightScene({ onComplete }: DateNightSceneProps) {
 
           {finishedPhase && response && (
             <section className="date-scene date-finished-scene">
-              <h1 className="birthday-message">Our little movie night.</h1>
+              <h1 className="birthday-message">Movie night bundle.</h1>
 
               <motion.div
                 ref={artworkRef}

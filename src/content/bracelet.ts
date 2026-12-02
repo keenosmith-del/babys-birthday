@@ -141,7 +141,6 @@ export type BraceletCharm =
 
 export interface BraceletResponse {
   beads: CrystalType[];
-  charm: BraceletCharm;
 }
 
 export function createEmptyBracelet(): BeadSlot[] {

@@ -5,6 +5,7 @@
   justify-content: center;
 
   gap: var(--space-8);
+
   width: 100%;
 
   text-align: center;
@@ -18,12 +19,18 @@
   justify-content: center;
 
   gap: var(--space-6);
+
   width: 100%;
 }
 
+/* -------------------------
+   Glass jar
+   ------------------------- */
+
 .love-jar-stage {
-  width: 270px;
-  height: 288px;
+  width: 300px;
+
+  aspect-ratio: 300 / 320;
 }
 
 .love-jar-button {
@@ -33,17 +40,29 @@
   height: 100%;
 
   padding: 0;
+
   border: 0;
+  border-radius: var(--radius-large);
 
   background: transparent;
 }
 
+.love-jar-button:focus-visible {
+  outline: 1px solid #d1d1d6;
+
+  outline-offset: 5px;
+}
+
 .love-jar-svg {
   display: block;
+
   width: 100%;
   height: 100%;
 
   overflow: visible;
+
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .love-jar-actions {
@@ -53,6 +72,7 @@
   justify-content: flex-start;
 
   gap: var(--space-4);
+
   min-height: 90px;
 }
 
@@ -60,44 +80,85 @@
   font-size: var(--font-size-small);
 }
 
+/* -------------------------
+   Opening the paper
+   ------------------------- */
+
 .love-note-experience {
   min-height: 402px;
 }
 
-.love-note-paper {
+.love-note-opening-stage {
+  position: relative;
+
   display: flex;
   align-items: center;
   justify-content: center;
 
-  width: 390px;
-  max-width: 100%;
-  min-height: 225px;
+  width: min(410px, 100%);
+
+  min-height: 240px;
+}
+
+.love-note-crumpled {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 100px;
+  height: 100px;
+
+  margin-top: -50px;
+  margin-left: -50px;
+
+  overflow: visible;
+
+  filter: drop-shadow(0 4px 4px #0000000d);
+
+  pointer-events: none;
+}
+
+/* -------------------------
+   Flattened cream note
+   ------------------------- */
+
+.love-note-paper {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  min-height: 240px;
 
   padding: 38px;
 
-  border-radius: 4px;
+  background: linear-gradient(135deg, #faf3e6, #f1e6d1 52%, #ede1cc);
 
-  box-shadow: 0 5px 24px rgba(0, 0, 0, 0.06);
-
-  position: relative;
+  color: #343432;
 }
 
-.love-note-paper::after {
-  content: "";
-
+.love-note-creases {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
 
-  height: 1px;
+  inset: 0;
 
-  background: rgba(0, 0, 0, 0.025);
+  display: block;
+
+  width: 100%;
+  height: 100%;
 
   pointer-events: none;
 }
 
 .love-note-message {
+  position: relative;
+
+  z-index: 1;
+
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -114,25 +175,62 @@
   line-height: 1.5;
   letter-spacing: -0.025em;
 
-  color: var(--color-primary);
+  color: #343432;
 }
 
 .love-note-heart {
   font-size: 17px;
-  color: #91636d;
+
+  color: #a18b68;
 }
 
-@media (max-height: 720px) {
+/* Collected jar animation */
+
+.love-jar-flight-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+/* Compact MacBook windows */
+
+@media (max-height: 760px) {
   .love-jar-scene {
     gap: var(--space-5);
   }
 
   .love-jar-stage {
-    width: 235px;
-    height: 251px;
+    width: 265px;
   }
 
   .love-note-experience {
     min-height: 350px;
+  }
+
+  .love-note-paper {
+    min-height: 220px;
+
+    padding: 30px;
+  }
+}
+
+@media (max-height: 650px) {
+  .love-jar-stage {
+    width: 235px;
+  }
+
+  .love-note-opening-stage {
+    min-height: 210px;
+  }
+
+  .love-note-paper {
+    min-height: 210px;
+  }
+
+  .love-note-message p {
+    font-size: 21px;
   }
 }

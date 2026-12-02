@@ -26,7 +26,7 @@ const quizIntroduction = [
   {
     id: "quiz-introduction",
 
-    text: "Right, time to interrogate you.",
+    text: "Time to interrogate you.",
 
     animation: "fade",
 

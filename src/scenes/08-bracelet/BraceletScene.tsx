@@ -21,19 +21,15 @@ import {
   isCompleteBracelet,
   crystalTypes,
   crystalDetails,
-  describeCharm,
 } from "../../content/bracelet";
 
 import type {
   BeadSlot,
   CrystalType,
-  BraceletCharm,
   BraceletResponse,
 } from "../../content/bracelet";
 
 import BraceletBuilder from "./BraceletBuilder";
-
-import BraceletCharmPicker from "./BraceletCharmPicker";
 
 import BraceletIllustration from "./BraceletIllustration";
 
@@ -41,38 +37,14 @@ import "./bracelet.css";
 
 const braceletIntroduction = [
   {
-    id: "bracelet-love",
-
-    text: "I know you love beaded bracelets ♥️",
-
-    animation: "fade",
-
-    fadeInMs: 600,
-    holdMs: 2000,
-    fadeOutMs: 600,
-    gapAfterMs: 250,
-  },
-  {
     id: "bracelet-make",
 
-    text: "Let's make you one.",
+    text: "Let's make you a bracelet ♥️",
 
     animation: "stream",
 
     initialDelayMs: 150,
     characterDelayMs: 55,
-    holdMs: 1600,
-    fadeOutMs: 550,
-    gapAfterMs: 250,
-  },
-  {
-    id: "bracelet-yours",
-
-    text: "Something that's entirely yours.",
-
-    animation: "fade",
-
-    fadeInMs: 550,
     holdMs: 1600,
     fadeOutMs: 550,
     gapAfterMs: 250,
@@ -92,18 +64,6 @@ const braceletConclusion = [
     fadeOutMs: 650,
     gapAfterMs: 300,
   },
-  {
-    id: "bracelet-good-energy",
-
-    text: "Can't have my baby running out of good energy.",
-
-    animation: "fade",
-
-    fadeInMs: 600,
-    holdMs: 2400,
-    fadeOutMs: 600,
-    gapAfterMs: 300,
-  },
 ] as const satisfies readonly NarrativeMessage[];
 
 interface BraceletSceneProps {
@@ -113,7 +73,6 @@ interface BraceletSceneProps {
 type BraceletPhase =
   | "introduction"
   | "building"
-  | "charm"
   | "finished"
   | "flying"
   | "collected"
@@ -133,8 +92,6 @@ export default function BraceletScene({ onComplete }: BraceletSceneProps) {
   const [slots, setSlots] = useState<BeadSlot[]>(createEmptyBracelet);
 
   const [history, setHistory] = useState<BeadSlot[][]>([]);
-
-  const [charm, setCharm] = useState<BraceletCharm | null>(null);
 
   const [flight, setFlight] = useState<BraceletFlight | null>(null);
 
@@ -192,22 +149,8 @@ export default function BraceletScene({ onComplete }: BraceletSceneProps) {
     updateBracelet(createEmptyBracelet());
   }
 
-  function chooseCharm() {
-    if (!isCompleteBracelet(slots)) {
-      return;
-    }
-
-    playSound("select");
-
-    setPhase("charm");
-  }
-
   function confirmBracelet() {
-    if (
-      !charm ||
-      !isCompleteBracelet(slots) ||
-      (charm.type === "Initial" && !/^[A-Z]$/.test(charm.initial))
-    ) {
+    if (phase !== "building" || !isCompleteBracelet(slots)) {
       return;
     }
 
@@ -217,15 +160,13 @@ export default function BraceletScene({ onComplete }: BraceletSceneProps) {
   }
 
   function returnToBuilder() {
+    if (phase !== "finished") {
+      return;
+    }
+
     playSound("select");
 
     setPhase("building");
-  }
-
-  function returnToCharm() {
-    playSound("select");
-
-    setPhase("charm");
   }
 
   /*
@@ -236,7 +177,6 @@ export default function BraceletScene({ onComplete }: BraceletSceneProps) {
   function keepBracelet() {
     if (
       phase !== "finished" ||
-      !charm ||
       !artworkRef.current ||
       !isCompleteBracelet(slots) ||
       collectionStarted.current
@@ -248,8 +188,6 @@ export default function BraceletScene({ onComplete }: BraceletSceneProps) {
 
     const response: BraceletResponse = {
       beads,
-
-      charm: { ...charm },
     };
 
     const image = serializeArtwork(artworkRef.current);
@@ -262,7 +200,9 @@ export default function BraceletScene({ onComplete }: BraceletSceneProps) {
 
     setFlight({
       source,
+
       image,
+
       response,
     });
 
@@ -296,15 +236,11 @@ export default function BraceletScene({ onComplete }: BraceletSceneProps) {
       .map((item) => `${item.crystal} × ${item.count}`);
 
     const description = [
-      "Made by you. For you.",
+      "Your own combination of crystals.",
 
       "",
 
       ...crystalSummary,
-
-      "",
-
-      `Charm: ${describeCharm(response.charm)}`,
     ].join("\n");
 
     collectGift({
@@ -390,21 +326,11 @@ export default function BraceletScene({ onComplete }: BraceletSceneProps) {
               onChange={updateBracelet}
               onUndo={undoBracelet}
               onReset={resetBracelet}
-              onContinue={chooseCharm}
+              onContinue={confirmBracelet}
             />
           )}
 
-          {phase === "charm" && (
-            <BraceletCharmPicker
-              slots={slots}
-              charm={charm}
-              onChange={setCharm}
-              onBack={returnToBuilder}
-              onConfirm={confirmBracelet}
-            />
-          )}
-
-          {finishedPhase && charm && (
+          {finishedPhase && (
             <section className="bracelet-finished-scene">
               <motion.h1
                 className="birthday-message"
@@ -418,7 +344,7 @@ export default function BraceletScene({ onComplete }: BraceletSceneProps) {
                   duration: reduced ? 0 : 0.55,
                 }}
               >
-                Made by you. For you.
+                Check out your new arm candy 😎
               </motion.h1>
 
               {/* Finished design */}
@@ -449,7 +375,7 @@ export default function BraceletScene({ onComplete }: BraceletSceneProps) {
                   visibility: hidden ? "hidden" : "visible",
                 }}
               >
-                <BraceletIllustration slots={slots} charm={charm} />
+                <BraceletIllustration slots={slots} />
               </motion.div>
 
               <div
@@ -475,18 +401,12 @@ export default function BraceletScene({ onComplete }: BraceletSceneProps) {
                     ))}
                 </p>
 
-                <p className="scene-description">
-                  {charm.type === "None"
-                    ? "Beautiful as it is."
-                    : `${describeCharm(charm)} charm`}
-                </p>
-
                 <div className="bracelet-navigation">
                   <button
                     type="button"
                     className="bracelet-text-action"
                     disabled={phase !== "finished"}
-                    onClick={returnToCharm}
+                    onClick={returnToBuilder}
                   >
                     Back
                   </button>

@@ -149,12 +149,6 @@ export default function App() {
 
       <AudioControls />
 
-      {/* Permanent birthday metadata */}
-
-      <time className="birthday-date" dateTime="2026-12-02">
-        02.12.2026
-      </time>
-
       {/* Global gift inventory */}
 
       <GiftCollection />

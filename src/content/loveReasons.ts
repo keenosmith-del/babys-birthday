@@ -40,10 +40,14 @@ export const loveReasons = [
   "And most importantly, I love you simply because you're you. ♥",
 ] as const;
 
-export const loveNoteColors = [
-  "#EBD7DC",
-  "#DCE6DD",
-  "#F1E6D1",
-  "#DEE6F0",
-  "#EEE8DF",
-] as const;
+export const loveNotePaper = {
+  base: "#F1E6D1",
+
+  highlight: "#FAF3E6",
+
+  shadow: "#D9C9AF",
+
+  crease: "#C5B69E",
+
+  border: "#CFC1A7",
+} as const;

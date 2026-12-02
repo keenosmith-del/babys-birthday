@@ -469,7 +469,7 @@ export default function SweetsScene({ onComplete }: SweetsSceneProps) {
                     </div>
 
                     <p className="scene-description" aria-live="polite">
-                      {ready ? "Enjoy, baby." : "As many as you like."}
+                      {ready ? "You can save some of the cream for the bedroom.." : "As many as you like."}
                     </p>
                   </>
                 )}

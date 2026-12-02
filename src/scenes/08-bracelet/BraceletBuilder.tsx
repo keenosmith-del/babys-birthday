@@ -366,7 +366,7 @@ export default function BraceletBuilder({
   return (
     <section className="bracelet-builder">
       <header className="bracelet-builder-header">
-        <h1 className="birthday-message">Make yourself something pretty.</h1>
+        <h1 className="birthday-message">Something for the good vibes.</h1>
       </header>
 
       {/* Interactive bracelet string */}
@@ -544,7 +544,7 @@ export default function BraceletBuilder({
         disabled={!complete}
         onClick={onContinue}
       >
-        Continue
+        Finish
       </button>
     </section>
   );

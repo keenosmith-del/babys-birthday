@@ -4,6 +4,8 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import CollectAnimation from "../../components/animation/CollectAnimation";
 
+import { serializeArtwork } from "../../components/animation/serializeArtwork";
+
 import { playSound } from "../../components/audio/audioEngine";
 
 import { useExperienceStore } from "../../store/experienceStore";
@@ -11,6 +13,7 @@ import { useExperienceStore } from "../../store/experienceStore";
 import { loveReasons } from "../../content/loveReasons";
 
 import LoveJar from "./LoveJar";
+
 import LoveNote from "./LoveNote";
 
 import "./love-jar.css";
@@ -19,7 +22,22 @@ interface LoveJarSceneProps {
   onComplete: () => void;
 }
 
-type JarPhase = "jar" | "note" | "closing" | "flying" | "collected" | "exiting";
+type JarPhase =
+  | "jar"
+  | "extracting"
+  | "note"
+  | "returning-note"
+  | "returning-jar"
+  | "closing"
+  | "flying"
+  | "collected"
+  | "exiting";
+
+interface JarFlight {
+  source: DOMRect;
+
+  image: string;
+}
 
 export default function LoveJarScene({ onComplete }: LoveJarSceneProps) {
   const [phase, setPhase] = useState<JarPhase>("jar");
@@ -28,9 +46,13 @@ export default function LoveJarScene({ onComplete }: LoveJarSceneProps) {
 
   const [readCount, setReadCount] = useState(0);
 
-  const [source, setSource] = useState<DOMRect | null>(null);
+  const [flight, setFlight] = useState<JarFlight | null>(null);
 
   const jarRef = useRef<HTMLDivElement>(null);
+
+  const interactionLocked = useRef(false);
+
+  const collectionCompleted = useRef(false);
 
   const reduced = Boolean(useReducedMotion());
 
@@ -40,33 +62,43 @@ export default function LoveJarScene({ onComplete }: LoveJarSceneProps) {
 
   const isJarAvailable = phase === "jar";
 
+  const noteVisible = phase === "note" || phase === "returning-note";
+
+  const transferring = phase === "extracting" || phase === "returning-jar";
+
+  const jarOpen = phase === "jar" || transferring;
+
   const hidden =
     phase === "flying" || phase === "collected" || phase === "exiting";
 
   function openNote() {
-    if (!isJarAvailable) {
+    if (!isJarAvailable || interactionLocked.current) {
       return;
     }
 
+    interactionLocked.current = true;
+
     playSound("paper");
 
-    setPhase("note");
+    setPhase("extracting");
   }
 
   function returnNote() {
-    playSound("paper");
+    if (phase !== "note") {
+      return;
+    }
 
-    setReadCount((current) => current + 1);
+    playSound("paper-crumple");
 
-    setNoteIndex((current) => (current + 1) % loveReasons.length);
-
-    setPhase("jar");
+    setPhase("returning-note");
   }
 
   function keepJar() {
-    if (!isJarAvailable || readCount === 0) {
+    if (!isJarAvailable || readCount === 0 || interactionLocked.current) {
       return;
     }
+
+    interactionLocked.current = true;
 
     playSound("box-close");
 
@@ -74,8 +106,74 @@ export default function LoveJarScene({ onComplete }: LoveJarSceneProps) {
   }
 
   /*
-   * Close the lid before the jar flies
-   * into the collection.
+   * Paper transfer and opening.
+   *
+   * Returning the paper restores the
+   * full contents of the jar.
+   */
+
+  useEffect(() => {
+    let timer: number | undefined;
+
+    switch (phase) {
+      case "extracting":
+        timer = window.setTimeout(
+          () => setPhase("note"),
+
+          reduced ? 0 : 550,
+        );
+
+        break;
+
+      case "note":
+        timer = window.setTimeout(
+          () => playSound("paper-unfold"),
+
+          reduced ? 0 : 340,
+        );
+
+        break;
+
+      case "returning-note":
+        timer = window.setTimeout(
+          () => setPhase("returning-jar"),
+
+          reduced ? 0 : 670,
+        );
+
+        break;
+
+      case "returning-jar":
+        timer = window.setTimeout(
+          () => {
+            setReadCount((current) => current + 1);
+
+            setNoteIndex((current) => (current + 1) % loveReasons.length);
+
+            interactionLocked.current = false;
+
+            setPhase("jar");
+          },
+          reduced ? 0 : 900,
+        );
+
+        break;
+
+      default:
+        break;
+    }
+
+    return () => {
+      if (timer !== undefined) {
+        window.clearTimeout(timer);
+      }
+    };
+  }, [phase, reduced]);
+
+  /*
+   * Close the oak lid, then capture
+   * the complete jar as an offline
+   * SVG keepsake.
    */
 
   useEffect(() => {
@@ -85,17 +183,38 @@ export default function LoveJarScene({ onComplete }: LoveJarSceneProps) {
 
     const timer = window.setTimeout(
       () => {
-        const rect = jarRef.current?.getBoundingClientRect();
+        const artwork = jarRef.current;
 
-        if (!rect) {
+        if (!artwork) {
+          interactionLocked.current = false;
+
+          setPhase("jar");
+
           return;
         }
 
-        setSource(rect);
+        try {
+          const image = serializeArtwork(artwork);
 
-        setPhase("flying");
+          setFlight({
+            source: artwork.getBoundingClientRect(),
+
+            image,
+          });
+
+          setPhase("flying");
+        } catch {
+          /*
+           * Preserve the ability to
+           * collect if SVG capture fails.
+           */
+
+          interactionLocked.current = false;
+
+          setPhase("jar");
+        }
       },
-      reduced ? 0 : 480,
+      reduced ? 50 : 520,
     );
 
     return () => {
@@ -104,6 +223,12 @@ export default function LoveJarScene({ onComplete }: LoveJarSceneProps) {
   }, [phase, reduced]);
 
   function finishCollection() {
+    if (!flight || collectionCompleted.current) {
+      return;
+    }
+
+    collectionCompleted.current = true;
+
     collectGift({
       id: "love-jar",
 
@@ -111,16 +236,18 @@ export default function LoveJarScene({ onComplete }: LoveJarSceneProps) {
 
       title: "Reasons why I love you",
 
-      description: "Twenty little reminders of how much I love you.",
+      description: `${loveReasons.length} little reminders of how much I love you.`,
 
-      color: "#EBD7DC",
+      color: "#F1E6D1",
 
-      accent: "#91636D",
+      accent: "#A18B68",
+
+      imageDataUrl: flight.image,
 
       notes: [...loveReasons],
     });
 
-    setSource(null);
+    setFlight(null);
 
     setPhase("collected");
   }
@@ -130,9 +257,11 @@ export default function LoveJarScene({ onComplete }: LoveJarSceneProps) {
       return;
     }
 
-    const timer = window.setTimeout(() => {
-      setPhase("exiting");
-    }, 700);
+    const timer = window.setTimeout(
+      () => setPhase("exiting"),
+
+      700,
+    );
 
     return () => {
       window.clearTimeout(timer);
@@ -144,7 +273,11 @@ export default function LoveJarScene({ onComplete }: LoveJarSceneProps) {
       return;
     }
 
-    const timer = window.setTimeout(onComplete, reduced ? 0 : 650);
+    const timer = window.setTimeout(
+      onComplete,
+
+      reduced ? 0 : 650,
+    );
 
     return () => {
       window.clearTimeout(timer);
@@ -155,7 +288,9 @@ export default function LoveJarScene({ onComplete }: LoveJarSceneProps) {
     <>
       <motion.section
         className="love-jar-scene"
-        initial={{ opacity: 0 }}
+        initial={{
+          opacity: 0,
+        }}
         animate={{
           opacity: phase === "exiting" ? 0 : 1,
         }}
@@ -166,22 +301,29 @@ export default function LoveJarScene({ onComplete }: LoveJarSceneProps) {
         <h1 className="birthday-message">Reasons why I love you.</h1>
 
         <AnimatePresence mode="wait">
-          {phase === "note" ? (
+          {noteVisible ? (
             <LoveNote
               key={`note-${noteIndex}`}
               message={loveReasons[noteIndex]}
               index={noteIndex}
+              returning={phase === "returning-note"}
               onReturn={returnNote}
             />
           ) : (
             <motion.div
               key="jar"
               className="love-jar-content"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
+              initial={{
+                opacity: 0,
+              }}
+              animate={{
+                opacity: 1,
+              }}
+              exit={{
+                opacity: 0,
+              }}
               transition={{
-                duration: reduced ? 0 : 0.35,
+                duration: reduced ? 0 : 0.3,
               }}
             >
               <div
@@ -197,16 +339,32 @@ export default function LoveJarScene({ onComplete }: LoveJarSceneProps) {
                   aria-label="Open a love note"
                   disabled={!isJarAvailable}
                   whileHover={
-                    reduced || !isJarAvailable ? undefined : { scale: 1.025 }
+                    reduced || !isJarAvailable
+                      ? undefined
+                      : {
+                          scale: 1.025,
+                        }
                   }
                   whileTap={
-                    reduced || !isJarAvailable ? undefined : { scale: 0.98 }
+                    reduced || !isJarAvailable
+                      ? undefined
+                      : {
+                          scale: 0.98,
+                        }
                   }
                   onClick={openNote}
                 >
                   <LoveJar
-                    open={phase === "jar"}
-                    noteCount={loveReasons.length}
+                    open={jarOpen}
+                    noteCount={loveReasons.length - (transferring ? 1 : 0)}
+                    transfer={
+                      phase === "extracting"
+                        ? "out"
+                        : phase === "returning-jar"
+                          ? "in"
+                          : undefined
+                    }
+                    noteVariant={noteIndex}
                   />
                 </motion.button>
               </div>
@@ -219,7 +377,7 @@ export default function LoveJarScene({ onComplete }: LoveJarSceneProps) {
               >
                 <p className="scene-description">
                   {readCount === 0
-                    ? "Pick a little note."
+                    ? "Pick a note."
                     : "Pick another whenever you like."}
                 </p>
 
@@ -228,8 +386,12 @@ export default function LoveJarScene({ onComplete }: LoveJarSceneProps) {
                     type="button"
                     className="button button--primary"
                     disabled={!isJarAvailable}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
+                    initial={{
+                      opacity: 0,
+                    }}
+                    animate={{
+                      opacity: 1,
+                    }}
                     transition={{
                       duration: reduced ? 0 : 0.3,
                     }}
@@ -244,9 +406,14 @@ export default function LoveJarScene({ onComplete }: LoveJarSceneProps) {
         </AnimatePresence>
       </motion.section>
 
-      {phase === "flying" && source && (
-        <CollectAnimation source={source} onComplete={finishCollection}>
-          <LoveJar open={false} noteCount={loveReasons.length} />
+      {phase === "flying" && flight && (
+        <CollectAnimation source={flight.source} onComplete={finishCollection}>
+          <img
+            className="love-jar-flight-image"
+            src={flight.image}
+            alt=""
+            draggable={false}
+          />
         </CollectAnimation>
       )}
     </>

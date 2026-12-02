@@ -6,7 +6,7 @@ export function createResponseExport() {
   const state = useResponseStore.getState();
 
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
 
     experience: "Baby's Birthday",
 
@@ -25,9 +25,21 @@ export function createResponseExport() {
 
       dessert: state.dessert,
 
-      bubbleTea: state.bubbleTea,
+      bubbleTea: state.bubbleTea
+        ? {
+            flavour: state.bubbleTea.flavour,
 
-      bracelet: state.bracelet,
+            topping: state.bubbleTea.topping,
+
+            ice: state.bubbleTea.ice,
+          }
+        : null,
+
+      bracelet: state.bracelet
+        ? {
+            beads: [...state.bracelet.beads],
+          }
+        : null,
 
       movieNight: state.dateNight,
 
