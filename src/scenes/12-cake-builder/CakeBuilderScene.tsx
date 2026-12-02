@@ -1,10 +1,6 @@
 import { useCallback, useState } from "react";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-
-import NarrativeSequence from "../../components/animation/NarrativeSequence";
-
-import type { NarrativeMessage } from "../../components/animation/NarrativeSequence";
+import { motion, useReducedMotion } from "motion/react";
 
 import { createCakeDraft, isCakeComplete } from "../../content/cake";
 
@@ -20,33 +16,6 @@ interface CakeBuilderSceneProps {
   onComplete: () => void;
 }
 
-const completionMessages = [
-  {
-    id: "cake-beautiful",
-
-    text: "Beautiful, baby.",
-
-    animation: "fade",
-
-    fadeInMs: 600,
-    holdMs: 1800,
-    fadeOutMs: 600,
-    gapAfterMs: 250,
-  },
-  {
-    id: "cake-candles-next",
-
-    text: "Now for the candles.",
-
-    animation: "fade",
-
-    fadeInMs: 600,
-    holdMs: 1800,
-    fadeOutMs: 600,
-    gapAfterMs: 300,
-  },
-] as const satisfies readonly NarrativeMessage[];
-
 export default function CakeBuilderScene({
   onComplete,
 }: CakeBuilderSceneProps) {
@@ -61,15 +30,19 @@ export default function CakeBuilderScene({
 
           decorations: [...existingCake.decorations],
         }
-      : createCakeDraft(),
+      : {
+          ...createCakeDraft(),
+
+          layers: 1,
+        },
   );
 
-  const [finished, setFinished] = useState(false);
+  const [finishing, setFinishing] = useState(false);
 
   const reduced = Boolean(useReducedMotion());
 
   const finishBuilding = useCallback(() => {
-    if (!isCakeComplete(cake)) {
+    if (finishing || !isCakeComplete(cake)) {
       return;
     }
 
@@ -79,36 +52,30 @@ export default function CakeBuilderScene({
       decorations: [...cake.decorations],
     });
 
-    setFinished(true);
-  }, [cake, setActiveCake]);
+    setFinishing(true);
+  }, [cake, finishing, setActiveCake]);
 
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={finished ? "cake-completion" : "cake-builder"}
-        className="cake-scene-transition"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{
-          duration: reduced ? 0 : 0.6,
+    <motion.div
+      className="cake-scene-transition"
+      initial={{
+        opacity: 0,
+      }}
+      animate={{
+        opacity: finishing ? 0 : 1,
+      }}
+      transition={{
+        duration: reduced ? 0 : 0.4,
 
-          ease: "easeInOut",
-        }}
-      >
-        {finished ? (
-          <NarrativeSequence
-            messages={completionMessages}
-            onComplete={onComplete}
-          />
-        ) : (
-          <CakeBuilder
-            cake={cake}
-            onChange={setCake}
-            onComplete={finishBuilding}
-          />
-        )}
-      </motion.div>
-    </AnimatePresence>
+        ease: "easeInOut",
+      }}
+      onAnimationComplete={() => {
+        if (finishing) {
+          onComplete();
+        }
+      }}
+    >
+      <CakeBuilder cake={cake} onChange={setCake} onComplete={finishBuilding} />
+    </motion.div>
   );
 }

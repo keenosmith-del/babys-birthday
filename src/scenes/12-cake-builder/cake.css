@@ -6,7 +6,7 @@
   width: 100%;
 }
 
-/* Main builder */
+/* Centred configuration scene */
 
 .cake-builder-scene {
   display: flex;
@@ -14,47 +14,73 @@
   align-items: center;
   justify-content: center;
 
-  gap: var(--space-10);
+  gap: var(--space-4);
 
   width: 100%;
-  max-width: 1060px;
-}
-
-.cake-builder-scene > .birthday-message {
-  font-size: 44px;
-}
-
-.cake-builder-layout {
-  display: grid;
-
-  grid-template-columns:
-    minmax(0, 1.1fr)
-    minmax(0, 1fr);
-
-  align-items: center;
-
-  gap: 44px;
-
-  width: 100%;
-}
-
-/* Cake illustration */
-
-.cake-builder-preview {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  gap: 12px;
-
-  width: 100%;
+  max-width: 900px;
 
   text-align: center;
 }
 
+/* Discreet progress indicator */
+
+.cake-step-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  height: 8px;
+}
+
+.cake-step-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: var(--radius-full);
+
+  background: var(--color-border);
+
+  transition:
+    width 0.2s ease-in-out,
+    background 0.2s ease-in-out;
+}
+
+.cake-step-dot--complete {
+  background: #b9b9bd;
+}
+
+.cake-step-dot--active {
+  width: 19px;
+
+  background: var(--color-primary);
+}
+
+/* Stable narrative position */
+
+.cake-step-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  min-height: 65px;
+}
+
+.cake-step-heading .birthday-message {
+  margin: 0;
+
+  font-size: 44px;
+}
+
+/* Persistent cake illustration */
+
 .cake-builder-artwork {
-  width: min(460px, 100%);
+  flex-shrink: 0;
+
+  width: min(400px, 100%);
 
   aspect-ratio: 420 / 320;
 }
@@ -68,9 +94,108 @@
   overflow: visible;
 }
 
-.cake-builder-guidance {
-  min-height: 20px;
+/* One selection group */
 
+.cake-step-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  min-height: 82px;
+}
+
+.cake-step-options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  width: 100%;
+}
+
+.cake-option-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 9px;
+}
+
+/* Muted pill-shaped options */
+
+.cake-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 40px;
+
+  padding: 10px 18px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+
+  background: var(--color-surface);
+
+  color: var(--color-primary);
+
+  font-size: var(--font-size-small);
+
+  transition:
+    background 0.18s ease-in-out,
+    border-color 0.18s ease-in-out,
+    color 0.18s ease-in-out;
+}
+
+.cake-option:hover {
+  background: var(--color-surface-hover);
+}
+
+.cake-option[aria-pressed="true"] {
+  background: #f0eae3;
+
+  border-color: #ccbdaa;
+
+  color: var(--color-primary);
+}
+
+.cake-option:focus-visible {
+  outline: 1px solid #a1a1a6;
+
+  outline-offset: 3px;
+}
+
+.cake-option-swatch {
+  flex-shrink: 0;
+
+  width: 11px;
+  height: 11px;
+
+  border-radius: 50%;
+
+  box-shadow: inset 0 0 0 1px #00000008;
+}
+
+.cake-number-option {
+  width: 42px;
+  height: 42px;
+
+  min-height: 42px;
+
+  padding: 0;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.cake-step-hint {
   margin: 0;
 
   font-size: var(--font-size-small);
@@ -78,177 +203,19 @@
   color: var(--color-secondary);
 }
 
-/* Compact configuration sections */
-
-.cake-builder-controls {
-  display: flex;
-  flex-direction: column;
-
-  gap: 20px;
-
-  min-width: 0;
-}
-
-.cake-control-section {
-  display: flex;
-  flex-direction: column;
-
-  gap: 12px;
-
-  padding-bottom: 18px;
-
-  border-bottom: 1px solid var(--color-border);
-}
-
-.cake-control-section h2 {
-  margin: 0;
-
-  font-size: 14px;
-  font-weight: var(--font-weight-medium);
-
-  color: var(--color-primary);
-}
-
-.cake-option-row {
-  display: flex;
-
-  flex-wrap: wrap;
-
-  gap: 7px;
-}
-
-/* Muted option pills */
-
-.cake-option {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 6px;
-
-  min-height: 34px;
-
-  padding: 7px 11px;
-
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
-
-  background: transparent;
-
-  color: var(--color-secondary);
-
-  font-size: 12px;
-
-  transition:
-    background var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
-}
-
-.cake-option:hover:not(:disabled) {
-  background: #f5f3f0;
-
-  color: var(--color-primary);
-}
-
-.cake-option[aria-pressed="true"] {
-  background: #f3efeb;
-
-  border-color: #d8cfc5;
-
-  color: var(--color-primary);
-}
-
-.cake-option:disabled {
-  opacity: 0.4;
-
-  cursor: default;
-}
-
-.cake-option-swatch {
-  display: block;
-
-  flex-shrink: 0;
-
-  width: 9px;
-  height: 9px;
-
-  border-radius: 50%;
-
-  box-shadow: inset 0 0 0 1px #00000008;
-}
-
-/* Add or remove layers and candles */
-
-.cake-quantity-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 12px;
-
-  font-size: 12px;
-
-  color: var(--color-secondary);
-}
-
-.cake-quantity {
-  display: inline-flex;
-  align-items: center;
-
-  gap: 10px;
-}
-
-.cake-quantity-button {
-  display: grid;
-  place-items: center;
-
-  width: 30px;
-  height: 30px;
-
-  padding: 0;
-
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-
-  background: #f5f5f7;
-
-  color: var(--color-primary);
-
-  transition: background var(--duration-fast) var(--ease-standard);
-}
-
-.cake-quantity-button:hover:not(:disabled) {
-  background: #ededf0;
-}
-
-.cake-quantity-button:disabled {
-  opacity: 0.35;
-
-  cursor: default;
-}
-
-.cake-quantity-value {
-  min-width: 15px;
-
-  font-size: 14px;
-  font-weight: var(--font-weight-medium);
-
-  font-variant-numeric: tabular-nums;
-
-  text-align: center;
-
-  color: var(--color-primary);
-}
-
-/* Builder navigation */
+/* Centred navigation */
 
 .cake-builder-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
+  display: grid;
 
-  gap: var(--space-4);
+  grid-template-columns:
+    76px
+    minmax(140px, auto)
+    76px;
+
+  align-items: center;
+
+  gap: 8px;
 }
 
 .cake-builder-actions .button--primary {
@@ -272,19 +239,23 @@
   color: var(--color-primary);
 }
 
-/* -------------------------
-   Cake assembly animations
-   ------------------------- */
+.cake-navigation-spacer {
+  display: block;
+
+  width: 76px;
+}
+
+/* Assembly animations */
 
 .cake-layer-placement {
-  animation: cake-layer-lower 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cake-layer-lower 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes cake-layer-lower {
   from {
     opacity: 0;
 
-    transform: translateY(-25px);
+    transform: translateY(-14px);
   }
 
   to {
@@ -294,37 +265,43 @@
   }
 }
 
-/* Frosting spreads over the sponge */
-
 .cake-frosting-application {
-  transform-box: fill-box;
-
-  transform-origin: center top;
-
-  animation: cake-frosting-spread 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cake-frosting-appear 0.32s ease-in-out both;
 }
 
-@keyframes cake-frosting-spread {
+@keyframes cake-frosting-appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.cake-decoration-appearance {
+  animation: cake-decoration-place 0.28s ease-out both;
+}
+
+@keyframes cake-decoration-place {
   from {
     opacity: 0;
 
-    transform: scaleY(0.65);
+    transform: translateY(-5px);
   }
 
   to {
     opacity: 1;
 
-    transform: scaleY(1);
+    transform: translateY(0);
   }
 }
 
-/* Individually placed decorations */
-
-.cake-decoration-appearance {
-  animation: cake-decoration-place 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+.cake-candle-placement {
+  animation: cake-candle-lower 0.25s ease-out both;
 }
 
-@keyframes cake-decoration-place {
+@keyframes cake-candle-lower {
   from {
     opacity: 0;
 
@@ -338,98 +315,52 @@
   }
 }
 
-/* Individual candle placement */
-
-.cake-candle-placement {
-  animation: cake-candle-lower 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes cake-candle-lower {
-  from {
-    opacity: 0;
-
-    transform: translateY(-20px);
-  }
-
-  to {
-    opacity: 1;
-
-    transform: translateY(0);
-  }
-}
-
-/* -------------------------
-   MacBook window adjustments
-   ------------------------- */
-
-@media (max-width: 1000px) {
-  .cake-builder-layout {
-    gap: 24px;
-  }
-
-  .cake-builder-scene {
-    gap: var(--space-6);
-  }
-
-  .cake-builder-scene > .birthday-message {
-    font-size: 38px;
-  }
-
-  .cake-builder-controls {
-    gap: 15px;
-  }
-
-  .cake-option {
-    font-size: 11px;
-
-    padding: 7px 9px;
-  }
-}
+/* MacBook window adjustments */
 
 @media (max-height: 760px) {
   .cake-builder-scene {
-    gap: var(--space-5);
-  }
-
-  .cake-builder-controls {
-    gap: 13px;
-  }
-
-  .cake-control-section {
-    gap: 9px;
-
-    padding-bottom: 12px;
+    gap: var(--space-3);
   }
 
   .cake-builder-artwork {
-    max-width: 410px;
+    width: 340px;
+  }
+
+  .cake-step-heading {
+    min-height: 52px;
+  }
+
+  .cake-step-heading .birthday-message {
+    font-size: 38px;
+  }
+
+  .cake-step-controls {
+    min-height: 68px;
   }
 }
 
-@media (max-width: 850px) {
-  .cake-builder-layout {
-    grid-template-columns:
-      minmax(0, 0.9fr)
-      minmax(0, 1fr);
-
-    gap: 18px;
+@media (max-height: 650px) {
+  .cake-builder-artwork {
+    width: 290px;
   }
 
-  .cake-builder-scene > .birthday-message {
+  .cake-step-heading .birthday-message {
     font-size: 34px;
   }
 }
 
+/* Reduced motion */
+
 @media (prefers-reduced-motion: reduce) {
+  .cake-step-dot,
+  .cake-option {
+    transition: none;
+  }
+
   .cake-layer-placement,
   .cake-frosting-application,
   .cake-decoration-appearance,
   .cake-candle-placement {
     animation: none;
-  }
-
-  .cake-option,
-  .cake-quantity-button {
-    transition: none;
   }
 }

@@ -24,7 +24,6 @@ type Phase =
   | "lighting"
   | "ready"
   | "wish"
-  | "count-intro"
   | "countdown"
   | "blow"
   | "first-blow"
@@ -124,12 +123,7 @@ export default function CandleSequence({
 
     switch (phase) {
       case "wish":
-        timer = window.setTimeout(() => setPhase("count-intro"), 2800);
-
-        break;
-
-      case "count-intro":
-        timer = window.setTimeout(() => setPhase("countdown"), 1900);
+        timer = window.setTimeout(() => setPhase("countdown"), 1800);
 
         break;
 
@@ -144,7 +138,7 @@ export default function CandleSequence({
 
             setPhase("blow");
           }
-        }, 1250);
+        }, 1000);
 
         break;
 
@@ -155,7 +149,8 @@ export default function CandleSequence({
 
             setPhase("retry");
           },
-          reduced ? 750 : 1250,
+
+          reduced ? 350 : 700,
         );
 
         break;
@@ -167,7 +162,8 @@ export default function CandleSequence({
 
             setPhase("dark");
           },
-          reduced ? 350 : 1000,
+
+          reduced ? 0 : 120,
         );
 
         break;
@@ -176,7 +172,7 @@ export default function CandleSequence({
         timer = window.setTimeout(
           onComplete,
 
-          reduced ? 500 : 2200,
+          reduced ? 100 : 350,
         );
 
         break;
@@ -201,38 +197,32 @@ export default function CandleSequence({
    * disappears.
    */
 
+  /*
+   * The successful blow extinguishes
+   * every candle almost simultaneously.
+   */
+
   useEffect(() => {
     if (phase !== "second-blow") {
       return;
     }
 
-    const timers: number[] = [];
+    const timer = window.setTimeout(
+      () => {
+        litRef.current.clear();
 
-    for (let index = 0; index < cake.candles; index++) {
-      const timer = window.setTimeout(
-        () => {
-          litRef.current.delete(index);
+        setLitCandles([]);
 
-          setLitCandles([...litRef.current]);
-        },
-        reduced ? 0 : 220 + index * 70,
-      );
+        setPhase("smoke");
+      },
 
-      timers.push(timer);
-    }
-
-    timers.push(
-      window.setTimeout(
-        () => setPhase("smoke"),
-
-        reduced ? 100 : 320 + cake.candles * 70,
-      ),
+      reduced ? 0 : 85,
     );
 
     return () => {
-      timers.forEach((timer) => window.clearTimeout(timer));
+      window.clearTimeout(timer);
     };
-  }, [phase, cake.candles, reduced]);
+  }, [phase, reduced]);
 
   /*
    * Make Space or Enter available
@@ -283,22 +273,18 @@ export default function CandleSequence({
 
   const heading =
     phase === "lighting"
-      ? allLit
-        ? "There we go, baby."
-        : "Light your candles."
+      ? "Light your candles."
       : phase === "ready"
-        ? "Okay baby, close your eyes."
+        ? "Close your eyes, baby."
         : phase === "wish"
           ? "Make a wish."
-          : phase === "count-intro"
-            ? "On the count of three..."
-            : phase === "countdown"
-              ? String(count)
-              : phase === "blow"
-                ? "Blow out your candles."
-                : phase === "retry"
-                  ? "Blow harder, baby."
-                  : "";
+          : phase === "countdown"
+            ? String(count)
+            : phase === "blow"
+              ? "Blow out your candles."
+              : phase === "retry"
+                ? "Blow harder, baby."
+                : "";
 
   return (
     <section
@@ -417,8 +403,6 @@ export default function CandleSequence({
 
         {phase === "ready" && (
           <>
-            <p className="birthday-wish-hint">Listen for the countdown.</p>
-
             <p className="birthday-wish-hint">
               Press Space or click to blow when it's time.
             </p>

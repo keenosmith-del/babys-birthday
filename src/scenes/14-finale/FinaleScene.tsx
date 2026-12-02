@@ -16,7 +16,7 @@ import { useExperienceStore } from "../../store/experienceStore";
 
 import {
   finalGift,
-  finaleIntroduction,
+  finaleSurprise,
   finaleConclusion,
   finaleClosingMessage,
 } from "../../content/finale";
@@ -30,10 +30,8 @@ import FinalCollection from "./FinalCollection";
 import "./finale.css";
 
 type Phase =
-  | "introduction"
   | "light"
   | "flight"
-  | "arrival"
   | "surprise"
   | "gift"
   | "flying"
@@ -48,13 +46,15 @@ interface GiftFlight {
 }
 
 export default function FinaleScene() {
-  const [phase, setPhase] = useState<Phase>("introduction");
+  const [phase, setPhase] = useState<Phase>("light");
 
   const [flight, setFlight] = useState<GiftFlight | null>(null);
 
   const artworkRef = useRef<HTMLDivElement>(null);
 
   const collectionStarted = useRef(false);
+
+  const collectionCompleted = useRef(false);
 
   const celebrationPlayed = useRef(false);
 
@@ -67,21 +67,10 @@ export default function FinaleScene() {
   const collectionOpen = useExperienceStore((state) => state.collectionOpen);
 
   /*
-   * The finale begins in darkness.
+   * Restore daylight immediately.
    *
-   * The earlier wish message has
-   * already completed.
-   */
-
-  const restoreLight = useCallback(() => {
-    setWishDark(false);
-
-    setPhase("light");
-  }, [setWishDark]);
-
-  /*
-   * Allow the full application
-   * background to return to white.
+   * No additional introductory
+   * narrative after the wish.
    */
 
   useEffect(() => {
@@ -89,72 +78,52 @@ export default function FinaleScene() {
       return;
     }
 
+    setWishDark(false);
+
     const timer = window.setTimeout(
       () => setPhase("flight"),
 
-      reduced ? 300 : 1600,
+      reduced ? 0 : 500,
     );
 
     return () => {
       window.clearTimeout(timer);
     };
-  }, [phase, reduced]);
+  }, [phase, reduced, setWishDark]);
 
-  const beginArrival = useCallback(() => {
-    setPhase("arrival");
+  /*
+   * The flight ends directly
+   * with the surprise message.
+   */
+
+  const revealSurprise = useCallback(() => {
+    setPhase("surprise");
+  }, []);
+
+  const revealGift = useCallback(() => {
+    setPhase("gift");
   }, []);
 
   /*
-   * The stick figure walks into
-   * the centre of the screen.
+   * Collect the final gift.
    */
-
-  useEffect(() => {
-    if (phase !== "arrival") {
-      return;
-    }
-
-    const timer = window.setTimeout(
-      () => setPhase("surprise"),
-
-      reduced ? 650 : 2900,
-    );
-
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, [phase, reduced]);
-
-  /*
-   * Reveal the final gift message
-   * after the initial surprise.
-   */
-
-  useEffect(() => {
-    if (phase !== "surprise") {
-      return;
-    }
-
-    const timer = window.setTimeout(() => setPhase("gift"), 1900);
-
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, [phase]);
 
   function keepHim() {
     if (phase !== "gift" || !artworkRef.current || collectionStarted.current) {
       return;
     }
 
+    const artwork = artworkRef.current;
+
+    const image = serializeArtwork(artwork);
+
+    const source = artwork.getBoundingClientRect();
+
     collectionStarted.current = true;
-
-    const image = serializeArtwork(artworkRef.current);
-
-    const source = artworkRef.current.getBoundingClientRect();
 
     setFlight({
       image,
+
       source,
     });
 
@@ -164,9 +133,11 @@ export default function FinaleScene() {
   }
 
   function finishCollection() {
-    if (!flight) {
+    if (!flight || collectionCompleted.current) {
       return;
     }
+
+    collectionCompleted.current = true;
 
     collectGift({
       ...finalGift,
@@ -180,9 +151,11 @@ export default function FinaleScene() {
   }
 
   /*
-   * If she immediately opens her
-   * gift collection, let her finish
-   * looking before continuing.
+   * Continue shortly after she
+   * has collected the final gift.
+   *
+   * Do not interrupt an open
+   * gift collection panel.
    */
 
   useEffect(() => {
@@ -190,7 +163,11 @@ export default function FinaleScene() {
       return;
     }
 
-    const timer = window.setTimeout(() => setPhase("outro"), 1100);
+    const timer = window.setTimeout(
+      () => setPhase("outro"),
+
+      400,
+    );
 
     return () => {
       window.clearTimeout(timer);
@@ -202,8 +179,8 @@ export default function FinaleScene() {
   }, []);
 
   /*
-   * One restrained celebration
-   * at the end of the experience.
+   * Keep the existing restrained
+   * birthday celebration.
    */
 
   useEffect(() => {
@@ -249,20 +226,9 @@ export default function FinaleScene() {
   }, [phase, reduced]);
 
   const characterPhase =
-    phase === "arrival" ||
-    phase === "surprise" ||
-    phase === "gift" ||
-    phase === "flying" ||
-    phase === "collected";
+    phase === "gift" || phase === "flying" || phase === "collected";
 
   const characterHidden = phase === "flying" || phase === "collected";
-
-  const characterHeading =
-    phase === "surprise"
-      ? "Surprise, baby."
-      : phase === "gift" || phase === "flying" || phase === "collected"
-        ? "It's me. ♥️"
-        : "";
 
   const sceneKey = characterPhase ? "birthday-character" : phase;
 
@@ -272,25 +238,22 @@ export default function FinaleScene() {
         <motion.div
           key={sceneKey}
           className="finale-transition"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          initial={{
+            opacity: 0,
+          }}
+          animate={{
+            opacity: 1,
+          }}
+          exit={{
+            opacity: 0,
+          }}
           transition={{
-            duration: reduced ? 0 : 0.6,
+            duration: reduced ? 0 : 0.35,
 
             ease: "easeInOut",
           }}
         >
-          {/* The last messages in darkness */}
-
-          {phase === "introduction" && (
-            <NarrativeSequence
-              messages={finaleIntroduction}
-              onComplete={restoreLight}
-            />
-          )}
-
-          {/* Quiet transition back to white */}
+          {/* Brief restoration of daylight */}
 
           {phase === "light" && (
             <div className="finale-empty-screen" aria-hidden="true" />
@@ -298,35 +261,38 @@ export default function FinaleScene() {
 
           {/* Flight from South Africa */}
 
-          {phase === "flight" && <FlightAnimation onComplete={beginArrival} />}
+          {phase === "flight" && (
+            <FlightAnimation onComplete={revealSurprise} />
+          )}
 
-          {/* The little birthday gift arrives */}
+          {/* Surprise message on its own */}
+
+          {phase === "surprise" && (
+            <NarrativeSequence
+              messages={finaleSurprise}
+              onComplete={revealGift}
+            />
+          )}
+
+          {/* Static, wrapped birthday gift */}
 
           {characterPhase && (
             <section className="finale-character-scene">
               <div className="finale-character-heading">
-                <AnimatePresence mode="wait">
-                  {characterHeading && (
-                    <motion.h1
-                      key={characterHeading}
-                      className="birthday-message"
-                      initial={{
-                        opacity: 0,
-                      }}
-                      animate={{
-                        opacity: 1,
-                      }}
-                      exit={{
-                        opacity: 0,
-                      }}
-                      transition={{
-                        duration: reduced ? 0 : 0.4,
-                      }}
-                    >
-                      {characterHeading}
-                    </motion.h1>
-                  )}
-                </AnimatePresence>
+                <motion.h1
+                  className="birthday-message"
+                  initial={{
+                    opacity: 0,
+                  }}
+                  animate={{
+                    opacity: 1,
+                  }}
+                  transition={{
+                    duration: reduced ? 0 : 0.45,
+                  }}
+                >
+                  It's me ♥️
+                </motion.h1>
               </div>
 
               <div className="finale-character-stage">
@@ -334,33 +300,21 @@ export default function FinaleScene() {
                   ref={artworkRef}
                   className="finale-character-artwork"
                   initial={{
-                    x: reduced ? 0 : -300,
-
                     opacity: 0,
                   }}
                   animate={{
-                    x: 0,
-
                     opacity: 1,
                   }}
                   transition={{
-                    x: {
-                      duration: reduced ? 0 : 2.15,
+                    duration: reduced ? 0 : 0.5,
 
-                      ease: "easeOut",
-                    },
-
-                    opacity: {
-                      duration: reduced ? 0 : 0.45,
-                    },
+                    delay: reduced ? 0 : 0.15,
                   }}
                   style={{
                     visibility: characterHidden ? "hidden" : "visible",
                   }}
                 >
-                  <BirthdayGiftIllustration
-                    walking={phase === "arrival" && !reduced}
-                  />
+                  <BirthdayGiftIllustration walking={false} />
                 </motion.div>
               </div>
 
@@ -376,9 +330,9 @@ export default function FinaleScene() {
                       opacity: 1,
                     }}
                     transition={{
-                      delay: reduced ? 0 : 0.6,
+                      delay: reduced ? 0 : 0.35,
 
-                      duration: reduced ? 0 : 0.45,
+                      duration: reduced ? 0 : 0.35,
                     }}
                     onClick={keepHim}
                   >
@@ -389,7 +343,7 @@ export default function FinaleScene() {
             </section>
           )}
 
-          {/* The final personal messages */}
+          {/* One final birthday message */}
 
           {phase === "outro" && (
             <NarrativeSequence
@@ -398,7 +352,7 @@ export default function FinaleScene() {
             />
           )}
 
-          {/* Permanent birthday ending */}
+          {/* Permanent final screen */}
 
           {phase === "finished" && (
             <section className="finale-ending">
@@ -411,7 +365,7 @@ export default function FinaleScene() {
                   opacity: 1,
                 }}
                 transition={{
-                  duration: reduced ? 0 : 1,
+                  duration: reduced ? 0 : 0.65,
                 }}
               >
                 {finaleClosingMessage}
@@ -421,18 +375,14 @@ export default function FinaleScene() {
                 className="finale-ending-actions"
                 initial={{
                   opacity: 0,
-
-                  y: reduced ? 0 : 8,
                 }}
                 animate={{
                   opacity: 1,
-
-                  y: 0,
                 }}
                 transition={{
-                  delay: reduced ? 0 : 1.5,
+                  delay: reduced ? 0 : 0.4,
 
-                  duration: reduced ? 0 : 0.65,
+                  duration: reduced ? 0 : 0.45,
                 }}
               >
                 <FinalCollection />
@@ -442,7 +392,7 @@ export default function FinaleScene() {
         </motion.div>
       </AnimatePresence>
 
-      {/* Collect the final gift */}
+      {/* Collect the wrapped character */}
 
       {phase === "flying" && flight && (
         <CollectAnimation source={flight.source} onComplete={finishCollection}>

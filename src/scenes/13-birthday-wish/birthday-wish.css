@@ -52,7 +52,7 @@
 
   flex-shrink: 0;
 
-  width: 440px;
+  width: 400px;
   max-width: 100%;
 
   aspect-ratio: 420 / 320;
@@ -60,18 +60,9 @@
   opacity: 1;
 
   transition:
-    opacity 1.25s ease-in-out,
-    filter 1.25s ease-in-out;
+    opacity 0.25s ease-out,
+    filter 0.25s ease-out;
 }
-
-/*
- * The room becomes dark after
- * the second successful blow.
- *
- * The cake disappears slightly
- * after the background begins
- * darkening.
- */
 
 .birthday-wish-artwork--dark {
   opacity: 0;
@@ -79,8 +70,8 @@
   filter: brightness(0.12);
 
   transition:
-    opacity 1.55s 0.25s ease-in-out,
-    filter 1.2s ease-in-out;
+    opacity 0.25s ease-out,
+    filter 0.25s ease-out;
 }
 
 /* Individual candle click targets */
@@ -154,7 +145,7 @@
 .cake-flame--blowing {
   transform-origin: 0 0;
 
-  animation: cake-flame-bend 0.9s ease-in-out both;
+  animation: cake-flame-bend .55s ease-in-out both;
 }
 
 @keyframes cake-flame-bend {
@@ -186,7 +177,7 @@
 .cake-candle-smoke {
   opacity: 0;
 
-  animation: cake-smoke-rise 1.9s ease-out both;
+  animation: cake-smoke-rise 0.32s ease-out both;
 }
 
 .cake-candle-smoke--secondary {

@@ -1,4 +1,6 @@
-import { Minus, Plus } from "lucide-react";
+import { useState } from "react";
+
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import {
   cakeFlavours,
@@ -8,7 +10,6 @@ import {
   frostingPalettes,
   MAX_CAKE_LAYERS,
   MAX_CANDLES,
-  createCakeDraft,
   isCakeComplete,
 } from "../../content/cake";
 
@@ -26,70 +27,60 @@ interface CakeBuilderProps {
   onComplete: () => void;
 }
 
-interface QuantityControlProps {
-  label: string;
+const headings = [
+  "What flavour?",
+  "How many layers?",
+  "Frosting?",
+  "Decorate it.",
+  "How many candles?",
+] as const;
 
-  value: number;
-
-  max: number;
-
-  disabled?: boolean;
-
-  onIncrease: () => void;
-
-  onDecrease: () => void;
-}
-
-function QuantityControl({
-  label,
-  value,
-  max,
-  disabled = false,
-  onIncrease,
-  onDecrease,
-}: QuantityControlProps) {
-  return (
-    <div className="cake-quantity" role="group" aria-label={label}>
-      <button
-        type="button"
-        className="cake-quantity-button"
-        aria-label={`Remove ${label.toLowerCase()}`}
-        disabled={disabled || value === 0}
-        onClick={onDecrease}
-      >
-        <Minus size={15} strokeWidth={1.7} />
-      </button>
-
-      <span className="cake-quantity-value" aria-live="polite">
-        {value}
-      </span>
-
-      <button
-        type="button"
-        className="cake-quantity-button"
-        aria-label={`Add ${label.toLowerCase()}`}
-        disabled={disabled || value >= max}
-        onClick={onIncrease}
-      >
-        <Plus size={15} strokeWidth={1.7} />
-      </button>
-    </div>
-  );
-}
+const FINAL_STEP = headings.length - 1;
 
 export default function CakeBuilder({
   cake,
   onChange,
   onComplete,
 }: CakeBuilderProps) {
-  const hasCake = cake.layers > 0;
+  const [step, setStep] = useState(0);
 
-  const hasFrosting = cake.frosting !== null;
+  const reduced = Boolean(useReducedMotion());
 
-  const ready = isCakeComplete(cake);
+  const canContinue = [
+    true,
+
+    cake.layers >= 1 && cake.layers <= MAX_CAKE_LAYERS,
+
+    cake.frosting !== null,
+
+    true,
+
+    isCakeComplete(cake),
+  ][step];
+
+  /*
+   * Display only the configuration
+   * relevant to the current step.
+   *
+   * Later selections are preserved
+   * when navigating backwards.
+   */
+
+  const preview: CakeConfiguration = {
+    ...cake,
+
+    layers: step === 0 ? 1 : cake.layers,
+
+    frosting: step >= 2 ? cake.frosting : null,
+
+    decorations: step >= 3 ? cake.decorations : [],
+
+    candles: step >= 4 ? cake.candles : 0,
+  };
 
   function update(
     next: CakeConfiguration,
+
     sound: "select" | "pop" | "bead" = "select",
   ) {
     playSound(sound);
@@ -97,48 +88,33 @@ export default function CakeBuilder({
     onChange(next);
   }
 
-  function addLayer() {
-    if (cake.layers >= MAX_CAKE_LAYERS) {
+  function next() {
+    if (!canContinue) {
       return;
     }
 
-    update(
-      {
-        ...cake,
+    playSound("select");
 
-        layers: cake.layers + 1,
-      },
-      "pop",
-    );
+    if (step === FINAL_STEP) {
+      onComplete();
+
+      return;
+    }
+
+    setStep((current) => Math.min(FINAL_STEP, current + 1));
   }
 
-  function removeLayer() {
-    if (cake.layers === 0) {
+  function back() {
+    if (step === 0) {
       return;
     }
 
-    if (cake.layers === 1) {
-      update({
-        ...createCakeDraft(),
+    playSound("select");
 
-        flavour: cake.flavour,
-      });
-
-      return;
-    }
-
-    update({
-      ...cake,
-
-      layers: cake.layers - 1,
-    });
+    setStep((current) => Math.max(0, current - 1));
   }
 
   function toggleDecoration(decoration: CakeDecoration) {
-    if (!hasCake || !hasFrosting) {
-      return;
-    }
-
     const selected = cake.decorations.includes(decoration);
 
     update(
@@ -149,205 +125,283 @@ export default function CakeBuilder({
           ? cake.decorations.filter((item) => item !== decoration)
           : [...cake.decorations, decoration],
       },
+
       "bead",
     );
   }
 
-  function changeCandles(direction: -1 | 1) {
-    if (!hasCake || !hasFrosting) {
-      return;
-    }
-
-    const next = Math.max(
-      0,
-
-      Math.min(MAX_CANDLES, cake.candles + direction),
-    );
-
-    if (next === cake.candles) {
-      return;
-    }
-
-    update(
-      {
-        ...cake,
-
-        candles: next,
-      },
-      direction === 1 ? "bead" : "select",
-    );
-  }
-
-  const guidance = !hasCake
-    ? "Start with your sponge."
-    : !hasFrosting
-      ? "A little frosting next."
-      : cake.candles === 0
-        ? "Don't forget your candles."
-        : "Beautiful, baby.";
-
   return (
     <section className="cake-builder-scene">
-      <h1 className="birthday-message">Let's make your birthday cake.</h1>
+      {/* Discreet step indicator */}
 
-      <div className="cake-builder-layout">
-        {/* Live cake artwork */}
+      <div
+        className="cake-step-progress"
+        aria-label={`Step ${step + 1} of ${headings.length}`}
+      >
+        {headings.map((_, index) => (
+          <span
+            key={index}
+            className={[
+              "cake-step-dot",
 
-        <div className="cake-builder-preview">
-          <div className="cake-builder-artwork">
-            <CakeIllustration cake={cake} animated />
-          </div>
+              index === step ? "cake-step-dot--active" : "",
 
-          <p className="cake-builder-guidance" aria-live="polite">
-            {guidance}
-          </p>
-        </div>
+              index < step ? "cake-step-dot--complete" : "",
+            ]
+              .filter(Boolean)
+              .join(" ")}
+          />
+        ))}
+      </div>
 
-        {/* Cake assembly controls */}
+      {/* Changing heading */}
 
-        <div className="cake-builder-controls">
-          <section className="cake-control-section">
-            <h2>Choose your sponge</h2>
+      <div className="cake-step-heading">
+        <AnimatePresence mode="wait">
+          <motion.h1
+            key={step}
+            className="birthday-message"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{
+              duration: reduced ? 0 : 0.22,
+            }}
+          >
+            {headings[step]}
+          </motion.h1>
+        </AnimatePresence>
+      </div>
 
-            <div className="cake-option-row">
-              {cakeFlavours.map((flavour) => (
-                <button
-                  key={flavour}
-                  type="button"
-                  className="cake-option"
-                  aria-pressed={cake.flavour === flavour}
-                  onClick={() => {
-                    if (cake.flavour !== flavour) {
-                      update({
-                        ...cake,
-                        flavour,
-                      });
-                    }
-                  }}
-                >
-                  <span
-                    className="cake-option-swatch"
-                    style={{
-                      background: spongePalettes[flavour].base,
+      {/* Persistent, centred cake */}
+
+      <div className="cake-builder-artwork">
+        <CakeIllustration cake={preview} animated={!reduced} />
+      </div>
+
+      {/* One configuration step at a time */}
+
+      <div className="cake-step-controls">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={step}
+            className="cake-step-options"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{
+              duration: reduced ? 0 : 0.22,
+            }}
+          >
+            {/* Flavour */}
+
+            {step === 0 && (
+              <div
+                className="cake-option-row"
+                role="group"
+                aria-label="Choose sponge flavour"
+              >
+                {cakeFlavours.map((flavour) => (
+                  <button
+                    key={flavour}
+                    type="button"
+                    className="cake-option"
+                    aria-pressed={cake.flavour === flavour}
+                    onClick={() => {
+                      if (cake.flavour !== flavour) {
+                        update({
+                          ...cake,
+                          flavour,
+                        });
+                      }
                     }}
-                    aria-hidden="true"
-                  />
+                  >
+                    <span
+                      className="cake-option-swatch"
+                      style={{
+                        background: spongePalettes[flavour].base,
+                      }}
+                      aria-hidden="true"
+                    />
 
-                  {flavour}
-                </button>
-              ))}
-            </div>
+                    {flavour}
+                  </button>
+                ))}
+              </div>
+            )}
 
-            <div className="cake-quantity-row">
-              <span>Sponge layers</span>
+            {/* Number of sponge layers */}
 
-              <QuantityControl
-                label="Sponge layer"
-                value={cake.layers}
-                max={MAX_CAKE_LAYERS}
-                onIncrease={addLayer}
-                onDecrease={removeLayer}
-              />
-            </div>
-          </section>
+            {step === 1 && (
+              <div
+                className="cake-option-row"
+                role="group"
+                aria-label="Choose number of sponge layers"
+              >
+                {Array.from(
+                  {
+                    length: MAX_CAKE_LAYERS,
+                  },
 
-          <section className="cake-control-section">
-            <h2>Add your frosting</h2>
+                  (_, index) => index + 1,
+                ).map((layers) => (
+                  <button
+                    key={layers}
+                    type="button"
+                    className="cake-option"
+                    aria-pressed={cake.layers === layers}
+                    onClick={() => {
+                      if (cake.layers !== layers) {
+                        update(
+                          {
+                            ...cake,
+                            layers,
+                          },
 
-            <div className="cake-option-row">
-              {cakeFrostings.map((frosting) => (
-                <button
-                  key={frosting}
-                  type="button"
-                  className="cake-option"
-                  disabled={!hasCake}
-                  aria-pressed={cake.frosting === frosting}
-                  onClick={() => {
-                    if (cake.frosting !== frosting) {
-                      update({
-                        ...cake,
-                        frosting,
-                      });
-                    }
-                  }}
-                >
-                  <span
-                    className="cake-option-swatch"
-                    style={{
-                      background: frostingPalettes[frosting].base,
+                          layers > cake.layers ? "pop" : "select",
+                        );
+                      }
                     }}
-                    aria-hidden="true"
-                  />
+                  >
+                    {layers} {layers === 1 ? "layer" : "layers"}
+                  </button>
+                ))}
+              </div>
+            )}
 
-                  {frosting}
-                </button>
-              ))}
-            </div>
-          </section>
+            {/* Frosting */}
 
-          <section className="cake-control-section">
-            <h2>Make it pretty</h2>
+            {step === 2 && (
+              <div
+                className="cake-option-row"
+                role="group"
+                aria-label="Choose frosting"
+              >
+                {cakeFrostings.map((frosting) => (
+                  <button
+                    key={frosting}
+                    type="button"
+                    className="cake-option"
+                    aria-pressed={cake.frosting === frosting}
+                    onClick={() => {
+                      if (cake.frosting !== frosting) {
+                        update({
+                          ...cake,
+                          frosting,
+                        });
+                      }
+                    }}
+                  >
+                    <span
+                      className="cake-option-swatch"
+                      style={{
+                        background: frostingPalettes[frosting].base,
+                      }}
+                      aria-hidden="true"
+                    />
 
-            <div className="cake-option-row">
-              {cakeDecorations.map((decoration) => (
-                <button
-                  key={decoration}
-                  type="button"
-                  className="cake-option"
-                  aria-pressed={cake.decorations.includes(decoration)}
-                  disabled={!hasCake || !hasFrosting}
-                  onClick={() => toggleDecoration(decoration)}
+                    {frosting}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Optional decorations */}
+
+            {step === 3 && (
+              <>
+                <div
+                  className="cake-option-row"
+                  role="group"
+                  aria-label="Choose cake decorations"
                 >
-                  {decoration}
-                </button>
-              ))}
-            </div>
-          </section>
+                  {cakeDecorations.map((decoration) => (
+                    <button
+                      key={decoration}
+                      type="button"
+                      className="cake-option"
+                      aria-pressed={cake.decorations.includes(decoration)}
+                      onClick={() => toggleDecoration(decoration)}
+                    >
+                      {decoration}
+                    </button>
+                  ))}
+                </div>
 
-          <section className="cake-control-section">
-            <h2>Your birthday candles</h2>
+                <p className="cake-step-hint">As many or as few as you like.</p>
+              </>
+            )}
 
-            <div className="cake-quantity-row">
-              <span>As many as you like</span>
+            {/* Birthday candles */}
 
-              <QuantityControl
-                label="Candle"
-                value={cake.candles}
-                max={MAX_CANDLES}
-                disabled={!hasCake || !hasFrosting}
-                onIncrease={() => changeCandles(1)}
-                onDecrease={() => changeCandles(-1)}
-              />
-            </div>
-          </section>
+            {step === 4 && (
+              <div
+                className="cake-option-row"
+                role="group"
+                aria-label="Choose number of candles"
+              >
+                {Array.from(
+                  {
+                    length: MAX_CANDLES,
+                  },
 
-          <div className="cake-builder-actions">
-            <button
-              type="button"
-              className="cake-text-button"
-              onClick={() => update(createCakeDraft())}
-            >
-              Start again
-            </button>
+                  (_, index) => index + 1,
+                ).map((candles) => (
+                  <button
+                    key={candles}
+                    type="button"
+                    className="cake-option cake-number-option"
+                    aria-label={`${candles} ${
+                      candles === 1 ? "candle" : "candles"
+                    }`}
+                    aria-pressed={cake.candles === candles}
+                    onClick={() => {
+                      if (cake.candles !== candles) {
+                        update(
+                          {
+                            ...cake,
+                            candles,
+                          },
 
-            <button
-              type="button"
-              className="button button--primary"
-              disabled={!ready}
-              onClick={() => {
-                if (!ready) {
-                  return;
-                }
+                          candles > cake.candles ? "bead" : "select",
+                        );
+                      }
+                    }}
+                  >
+                    {candles}
+                  </button>
+                ))}
+              </div>
+            )}
+          </motion.div>
+        </AnimatePresence>
+      </div>
 
-                playSound("select");
+      {/* Stable navigation */}
 
-                onComplete();
-              }}
-            >
-              That's my cake
-            </button>
-          </div>
-        </div>
+      <div className="cake-builder-actions">
+        <button
+          type="button"
+          className="cake-text-button"
+          disabled={step === 0}
+          style={{
+            visibility: step === 0 ? "hidden" : "visible",
+          }}
+          onClick={back}
+        >
+          Back
+        </button>
+
+        <button
+          type="button"
+          className="button button--primary"
+          disabled={!canContinue}
+          onClick={next}
+        >
+          {step === FINAL_STEP ? "That's my cake" : "Continue"}
+        </button>
+
+        <span className="cake-navigation-spacer" aria-hidden="true" />
       </div>
     </section>
   );

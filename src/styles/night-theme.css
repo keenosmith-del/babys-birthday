@@ -181,3 +181,26 @@
 
   border-color: #38383a;
 }
+
+/* Faster birthday-wish blackout */
+
+.birthday-app--wish-dark {
+  transition:
+    background-color 0.25s ease-out,
+    color 0.25s ease-out;
+}
+
+/* Restore daylight quickly for the final flight */
+
+.birthday-app:has(.finale-transition) {
+  transition:
+    background-color 0.45s ease-in-out,
+    color 0.35s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-app--wish-dark,
+  .birthday-app:has(.finale-transition) {
+    transition: none;
+  }
+}

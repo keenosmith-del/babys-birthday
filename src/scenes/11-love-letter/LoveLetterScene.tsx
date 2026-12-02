@@ -2,10 +2,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-import NarrativeSequence from "../../components/animation/NarrativeSequence";
-
-import type { NarrativeMessage } from "../../components/animation/NarrativeSequence";
-
 import CollectAnimation from "../../components/animation/CollectAnimation";
 
 import { serializeArtwork } from "../../components/animation/serializeArtwork";
@@ -33,8 +29,7 @@ type Phase =
   | "closing"
   | "closed"
   | "flying"
-  | "collected"
-  | "outro";
+  | "collected";
 
 interface LoveLetterSceneProps {
   onComplete: () => void;
@@ -45,34 +40,6 @@ interface LetterFlight {
 
   image: string;
 }
-
-const conclusion = [
-  {
-    id: "letter-almost-done",
-
-    text: "Okay baby, almost done.",
-
-    animation: "fade",
-
-    fadeInMs: 600,
-    holdMs: 1800,
-    fadeOutMs: 600,
-    gapAfterMs: 300,
-  },
-  {
-    id: "letter-more-gifts",
-
-    text: "Besides all these gifts stuffed into a tiny application just for you...",
-
-    animation: "stream",
-
-    initialDelayMs: 150,
-    characterDelayMs: 45,
-    holdMs: 2200,
-    fadeOutMs: 650,
-    gapAfterMs: 300,
-  },
-] as const satisfies readonly NarrativeMessage[];
 
 export default function LoveLetterScene({ onComplete }: LoveLetterSceneProps) {
   const [phase, setPhase] = useState<Phase>("sealed");
@@ -217,12 +184,12 @@ export default function LoveLetterScene({ onComplete }: LoveLetterSceneProps) {
       return;
     }
 
-    const timer = window.setTimeout(() => setPhase("outro"), 900);
+    const timer = window.setTimeout(onComplete, 350);
 
     return () => {
       window.clearTimeout(timer);
     };
-  }, [phase, collectionOpen]);
+  }, [phase, collectionOpen, onComplete]);
 
   const openingPhase = phase === "sealed" || phase === "opening";
 
@@ -382,22 +349,7 @@ export default function LoveLetterScene({ onComplete }: LoveLetterSceneProps) {
 
           {closingPhase && (
             <section className="private-letter-scene">
-              <div className="private-letter-heading">
-                <motion.h1
-                  className="birthday-message"
-                  initial={{
-                    opacity: 0,
-                  }}
-                  animate={{
-                    opacity: phase === "closing" ? 0 : 1,
-                  }}
-                  transition={{
-                    duration: reduced ? 0 : 0.5,
-                  }}
-                >
-                  Something to keep forever.
-                </motion.h1>
-              </div>
+              <div className="private-letter-heading" aria-hidden="true" />
 
               <div className="private-letter-stage">
                 <div className="private-letter-stage-content">
@@ -426,11 +378,6 @@ export default function LoveLetterScene({ onComplete }: LoveLetterSceneProps) {
             </section>
           )}
 
-          {/* Return to the playful narrative */}
-
-          {phase === "outro" && (
-            <NarrativeSequence messages={conclusion} onComplete={onComplete} />
-          )}
         </motion.div>
       </AnimatePresence>
 

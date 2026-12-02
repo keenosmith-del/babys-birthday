@@ -32,11 +32,15 @@ const finalMessage = [
 
     animation: "stream",
 
-    initialDelayMs: 350,
-    characterDelayMs: 75,
-    holdMs: 3200,
-    fadeOutMs: 750,
-    gapAfterMs: 650,
+    initialDelayMs: 150,
+
+    characterDelayMs: 55,
+
+    holdMs: 1800,
+
+    fadeOutMs: 500,
+
+    gapAfterMs: 150,
   },
 ] as const satisfies readonly NarrativeMessage[];
 
@@ -164,7 +168,7 @@ function CompletedWish({ cake, onComplete }: CompletedWishProps) {
             opacity: 0,
           }}
           transition={{
-            duration: reduced ? 0 : 0.55,
+            duration: reduced ? 0 : 0.25,
 
             ease: "easeInOut",
           }}

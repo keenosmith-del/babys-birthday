@@ -9,7 +9,7 @@ interface FlightAnimationProps {
 }
 
 const FLIGHT_DURATION = 6200;
-const ARRIVAL_HOLD = 1200;
+const ARRIVAL_HOLD = 250;
 
 const points = [
   { x: -55, y: 190 },
@@ -299,7 +299,7 @@ export default function FlightAnimation({ onComplete }: FlightAnimationProps) {
       </svg>
 
       <p className="finale-flight-caption" aria-live="polite">
-        {arrived ? "Arrived." : ""}
+        {""}
       </p>
     </section>
   );
