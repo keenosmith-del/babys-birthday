@@ -16,7 +16,7 @@ import type { BraceletResponse } from "../content/bracelet";
 
 import type { DateNightResponse } from "../content/dateNight";
 
-import type { BraaiResponse } from "../content/braai";
+import type { CiderResponse } from "../content/braai";
 
 import type { CakeResponse } from "../content/cake";
 
@@ -47,7 +47,7 @@ interface ResponseState {
 
   dateNight: DateNightResponse | null;
 
-  braai: BraaiResponse | null;
+  cider: CiderResponse | null;
 
   cake: CakeResponse | null;
 
@@ -67,7 +67,7 @@ interface ResponseState {
 
   saveDateNight: (dateNight: DateNightResponse) => void;
 
-  saveBraai: (braai: BraaiResponse) => void;
+  saveCider: (cider: CiderResponse) => void;
 
   saveCake: (cake: CakeResponse) => void;
 
@@ -93,7 +93,7 @@ export const useResponseStore = create<ResponseState>()(
 
       dateNight: null,
 
-      braai: null,
+      cider: null,
 
       cake: null,
 
@@ -157,12 +157,12 @@ export const useResponseStore = create<ResponseState>()(
           },
         }),
 
-      saveBraai: (braai) =>
+      saveCider: (cider) =>
         set({
-          braai: {
-            ...braai,
+          cider: {
+            drink: cider.drink,
 
-            foods: [...braai.foods],
+            drinkOpened: cider.drinkOpened,
           },
         }),
 
@@ -193,7 +193,7 @@ export const useResponseStore = create<ResponseState>()(
 
           dateNight: null,
 
-          braai: null,
+          cider: null,
 
           cake: null,
         }),
@@ -201,12 +201,17 @@ export const useResponseStore = create<ResponseState>()(
     {
       name: "babys-birthday-responses",
 
-      version: 2,
+      version: 3,
 
       /*
-       * Preserve previously saved responses
-       * while removing obsolete sweetness
+       * Migrate older birthday responses
+       * without retaining removed choices.
+       *
+       * Version 2 removed sweetness
        * and bracelet charm preferences.
+       *
+       * Version 3 replaces the braai
+       * response with the standalone cider.
        */
 
       migrate: (persistedState) => {
@@ -220,11 +225,19 @@ export const useResponseStore = create<ResponseState>()(
           | "bubbleTea"
           | "bracelet"
           | "dateNight"
-          | "braai"
+          | "cider"
           | "cake"
         >;
 
-        const saved = (persistedState ?? {}) as Partial<SavedResponses>;
+        type LegacyBraaiResponse = {
+          drink?: string;
+
+          drinkOpened?: boolean;
+        };
+
+        const saved = (persistedState ?? {}) as Partial<SavedResponses> & {
+          braai?: LegacyBraaiResponse | null;
+        };
 
         return {
           ring: saved.ring ?? null,
@@ -255,7 +268,15 @@ export const useResponseStore = create<ResponseState>()(
 
           dateNight: saved.dateNight ?? null,
 
-          braai: saved.braai ?? null,
+          cider:
+            saved.cider ??
+            (saved.braai?.drinkOpened
+              ? {
+                  drink: "Hunter's Gold" as const,
+
+                  drinkOpened: true,
+                }
+              : null),
 
           cake: saved.cake ?? null,
         };
@@ -278,7 +299,7 @@ export const useResponseStore = create<ResponseState>()(
 
         dateNight: state.dateNight,
 
-        braai: state.braai,
+        cider: state.cider,
 
         cake: state.cake,
       }),

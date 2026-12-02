@@ -564,3 +564,34 @@
     transition: none;
   }
 }
+
+/* Date-night heading and subtitle */
+
+.date-heading-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  width: 100%;
+
+  text-align: center;
+}
+
+.date-heading-group .birthday-message {
+  margin: 0;
+}
+
+.date-heading-subtitle {
+  margin: 0;
+
+  font-size: var(--font-size-small);
+
+  font-weight: var(--font-weight-regular);
+
+  line-height: 1.5;
+
+  color: var(--color-secondary);
+}

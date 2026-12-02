@@ -90,7 +90,7 @@ export default function MovieSpinner({ onAccept, onBack }: MovieSpinnerProps) {
 
   return (
     <section className="date-spinner-scene">
-      <h1 className="birthday-message">Leave it to fate.</h1>
+      <h1 className="birthday-message">I know you can never make up your mind 😤</h1>
 
       <div className="date-spinner">
         {/* Rotating wheel */}

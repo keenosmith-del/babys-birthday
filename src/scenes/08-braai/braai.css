@@ -1,3 +1,7 @@
+/* -------------------------
+   Scene transition
+   ------------------------- */
+
 .braai-transition {
   display: flex;
   align-items: center;
@@ -6,46 +10,63 @@
   width: 100%;
 }
 
-.braai-builder,
-.braai-drink-scene,
-.braai-finished-scene {
+/* -------------------------
+   Hunter's Gold scene
+   ------------------------- */
+
+.braai-drink-scene {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 
+  gap: var(--space-5);
+
   width: 100%;
-  max-width: 1100px;
+
+  max-width: 900px;
 
   text-align: center;
 }
 
-/* ---------------------------------
- * Traditional braai layout
- * --------------------------------- */
+/* Heading and supporting line */
 
-.braai-builder {
-  gap: var(--space-3);
+.cider-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 12px;
+
+  width: 100%;
 }
 
-.braai-builder .birthday-message {
-  font-size: 42px;
+.cider-heading .birthday-message {
+  margin: 0;
 }
 
-.braai-instruction {
+.cider-subtitle {
   margin: 0;
 
   font-size: var(--font-size-small);
 
+  font-weight: var(--font-weight-regular);
+
+  line-height: 1.5;
+
   color: var(--color-secondary);
 }
 
-.braai-board {
-  position: relative;
+/* -------------------------
+   Bottle artwork
+   ------------------------- */
 
-  width: min(840px, 100%);
+.cider-artwork {
+  display: block;
 
-  aspect-ratio: 840 / 420;
+  width: 180px;
+
+  aspect-ratio: 160 / 280;
 
   flex-shrink: 0;
 
@@ -53,244 +74,11 @@
   -webkit-user-select: none;
 }
 
-.braai-board-svg {
+.braai-bottle-button {
   display: block;
 
   width: 100%;
   height: 100%;
-
-  overflow: visible;
-
-  pointer-events: none;
-}
-
-/* ---------------------------------
- * Direct food interaction
- * --------------------------------- */
-
-.braai-food-target {
-  position: absolute;
-
-  display: block;
-
-  aspect-ratio: 1;
-
-  padding: 0;
-
-  border: 1px solid transparent;
-  border-radius: 50%;
-
-  background: transparent;
-
-  transform: translate(-50%, -50%);
-
-  cursor: pointer;
-
-  transition:
-    background var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard);
-}
-
-.braai-food-target:hover:not(:disabled) {
-  border-color: #a18a7055;
-
-  background: #e8ded012;
-}
-
-.braai-food-target:focus-visible {
-  outline: 1px solid #a18a70;
-
-  outline-offset: 2px;
-}
-
-.braai-food-target:disabled {
-  cursor: default;
-}
-
-/* ---------------------------------
- * Gently glowing charcoal embers
- * --------------------------------- */
-
-.braai-ember {
-  animation: braai-ember-glow 2.4s ease-in-out infinite alternate;
-}
-
-@keyframes braai-ember-glow {
-  0% {
-    opacity: 0.38;
-  }
-
-  55% {
-    opacity: 0.95;
-  }
-
-  100% {
-    opacity: 0.58;
-  }
-}
-
-/* ---------------------------------
- * Heat and rising steam
- * --------------------------------- */
-
-.braai-steam {
-  transform-box: fill-box;
-
-  transform-origin: center bottom;
-
-  animation: braai-steam-rise 3.8s ease-in-out infinite;
-}
-
-@keyframes braai-steam-rise {
-  0% {
-    opacity: 0;
-
-    transform: translateY(8px) scaleX(0.8);
-  }
-
-  30% {
-    opacity: 0.21;
-  }
-
-  70% {
-    opacity: 0.14;
-  }
-
-  100% {
-    opacity: 0;
-
-    transform: translateY(-20px) scaleX(1.3);
-  }
-}
-
-/* ---------------------------------
- * Food selection controls
- * --------------------------------- */
-
-.braai-food-options {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  flex-wrap: wrap;
-
-  gap: 10px;
-
-  width: 100%;
-}
-
-.braai-food-option {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 7px;
-
-  min-height: 36px;
-
-  padding: 7px 12px;
-
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
-
-  background: transparent;
-
-  color: var(--color-secondary);
-
-  font-size: var(--font-size-caption);
-
-  transition:
-    background var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
-}
-
-.braai-food-option:hover:not(:disabled) {
-  background: #f5f1eb;
-
-  color: var(--color-primary);
-}
-
-.braai-food-option[aria-pressed="true"] {
-  background: #f5f1eb;
-
-  border-color: #d9cfc0;
-
-  color: var(--color-primary);
-}
-
-.braai-food-option:disabled {
-  cursor: default;
-}
-
-.braai-food-dot {
-  display: block;
-
-  width: 8px;
-  height: 8px;
-
-  border-radius: 50%;
-
-  flex-shrink: 0;
-}
-
-.braai-food-indicator {
-  display: grid;
-  place-items: center;
-
-  width: 11px;
-  height: 11px;
-
-  margin-left: 1px;
-
-  border: 1px solid #d1d1d6;
-  border-radius: 50%;
-}
-
-.braai-food-option[aria-pressed="true"] .braai-food-indicator {
-  border-color: #927760;
-}
-
-.braai-food-option[aria-pressed="true"] .braai-food-indicator::after {
-  content: "";
-
-  width: 5px;
-  height: 5px;
-
-  border-radius: 50%;
-
-  background: #927760;
-}
-
-.braai-food-description {
-  min-height: 18px;
-
-  margin: 0;
-
-  font-size: var(--font-size-caption);
-
-  color: var(--color-secondary);
-}
-
-.braai-builder > .button--primary {
-  min-width: 150px;
-
-  margin-top: var(--space-2);
-}
-
-/* ---------------------------------
- * Hunter's Gold opening
- * --------------------------------- */
-
-.braai-drink-scene {
-  gap: var(--space-5);
-}
-
-.braai-bottle-button {
-  display: block;
-
-  width: 180px;
-
-  aspect-ratio: 160 / 280;
 
   padding: 0;
 
@@ -312,6 +100,12 @@
   transform: scale(0.985);
 }
 
+.braai-bottle-button:focus-visible {
+  outline: 1px solid #d1d1d6;
+
+  outline-offset: 4px;
+}
+
 .braai-bottle-button:disabled {
   opacity: 1;
 
@@ -327,115 +121,35 @@
   overflow: visible;
 }
 
-.braai-drink-message {
+/* -------------------------
+   Bottle interaction
+   ------------------------- */
+
+.cider-actions {
   display: flex;
   align-items: center;
   justify-content: center;
 
-  min-height: 26px;
+  width: 100%;
+
+  min-height: 48px;
 }
 
-.braai-drink-message .scene-description {
+.cider-instruction {
   margin: 0;
 
   font-size: var(--font-size-small);
-}
-
-/* ---------------------------------
- * Navigation controls
- * --------------------------------- */
-
-.braai-navigation {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: var(--space-4);
-}
-
-.braai-navigation .button--primary {
-  min-width: 125px;
-}
-
-.braai-text-button {
-  padding: 8px 12px;
-
-  border: 0;
-  border-radius: var(--radius-full);
-
-  background: transparent;
 
   color: var(--color-secondary);
-
-  font-size: var(--font-size-small);
-
-  transition: color var(--duration-fast) var(--ease-standard);
 }
 
-.braai-text-button:hover:not(:disabled) {
-  color: var(--color-primary);
+.cider-actions .button--primary {
+  min-width: 116px;
 }
 
-.braai-text-button:disabled {
-  opacity: 0.4;
-}
-
-/* ---------------------------------
- * Completed braai keepsake
- * --------------------------------- */
-
-.braai-finished-scene {
-  gap: var(--space-6);
-}
-
-.braai-finished-scene .birthday-message {
-  max-width: 960px;
-
-  font-size: 44px;
-}
-
-.braai-package-artwork {
-  width: 420px;
-
-  aspect-ratio: 400 / 300;
-}
-
-.braai-package-svg {
-  display: block;
-
-  width: 100%;
-  height: 100%;
-}
-
-.braai-package-details {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  gap: var(--space-4);
-
-  width: 100%;
-  max-width: 760px;
-}
-
-.braai-meal-summary {
-  margin: 0;
-
-  font-size: var(--font-size-body);
-  font-weight: var(--font-weight-medium);
-
-  line-height: 1.6;
-
-  color: var(--color-primary);
-}
-
-.braai-package-details .scene-description {
-  font-size: var(--font-size-small);
-}
-
-/* ---------------------------------
- * Gift collection flight
- * --------------------------------- */
+/* -------------------------
+   Collection animation
+   ------------------------- */
 
 .braai-flight-image {
   display: block;
@@ -446,84 +160,37 @@
   object-fit: contain;
 }
 
-/* ---------------------------------
- * Compact MacBook browser windows
- * --------------------------------- */
-
-@media (max-width: 1000px) {
-  .braai-board {
-    width: min(740px, 100%);
-  }
-
-  .braai-builder .birthday-message {
-    font-size: 38px;
-  }
-
-  .braai-food-options {
-    gap: 6px;
-  }
-
-  .braai-food-option {
-    padding: 7px 9px;
-
-    font-size: 11px;
-  }
-}
+/* Compact MacBook windows */
 
 @media (max-height: 760px) {
-  .braai-builder {
-    gap: var(--space-2);
+  .braai-drink-scene {
+    gap: var(--space-4);
   }
 
-  .braai-builder .birthday-message {
-    font-size: 36px;
-  }
-
-  .braai-board {
-    width: min(730px, 100%);
-  }
-
-  .braai-drink-scene,
-  .braai-finished-scene {
-    gap: var(--space-3);
-  }
-
-  .braai-bottle-button {
-    width: 145px;
-  }
-
-  .braai-package-artwork {
-    width: 350px;
-  }
-
-  .braai-finished-scene .birthday-message {
-    font-size: 38px;
+  .cider-artwork {
+    width: 160px;
   }
 }
 
 @media (max-height: 650px) {
-  .braai-board {
-    width: min(630px, 100%);
+  .cider-artwork {
+    width: 140px;
   }
 
-  .braai-builder .birthday-message {
-    font-size: 32px;
-  }
-
-  .braai-food-description {
-    font-size: 11px;
+  .cider-heading {
+    gap: 8px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .braai-steam,
-  .braai-ember {
-    animation: none;
-  }
+/* Reduced motion */
 
-  .braai-food-target,
-  .braai-food-option,
+@media (prefers-reduced-motion: reduce) {
   .braai-bottle-button {
     transition: none;
+  }
+
+  .braai-bottle-button:hover:not(:disabled),
+  .braai-bottle-button:active:not(:disabled) {
+    transform: none;
   }
 }

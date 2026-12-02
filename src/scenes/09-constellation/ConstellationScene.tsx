@@ -27,27 +27,18 @@ import "./constellation.css";
 
 const introduction = [
   {
-    id: "constellation-look-up",
-
-    text: "Look up, baby.",
-
-    animation: "fade",
-
-    fadeInMs: 900,
-    holdMs: 2000,
-    fadeOutMs: 650,
-    gapAfterMs: 300,
-  },
-  {
     id: "constellation-distance",
 
     text: "No matter where we are...",
 
     animation: "fade",
 
-    fadeInMs: 650,
+    fadeInMs: 900,
+
     holdMs: 2200,
+
     fadeOutMs: 650,
+
     gapAfterMs: 300,
   },
   {
@@ -58,9 +49,13 @@ const introduction = [
     animation: "stream",
 
     initialDelayMs: 100,
+
     characterDelayMs: 65,
+
     holdMs: 2300,
+
     fadeOutMs: 650,
+
     gapAfterMs: 300,
   },
 ] as const satisfies readonly NarrativeMessage[];

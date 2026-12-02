@@ -17,7 +17,7 @@ import {
   CircleDot,
   Film,
   Mail,
-  Utensils,
+  BottleWine,
   Cake,
 } from "lucide-react";
 
@@ -31,7 +31,7 @@ import { loveLetterGiftId } from "../../content/loveLetter";
 
 import LetterReader from "./LetterReader";
 
-import { braaiGiftId } from "../../content/braai";
+import { ciderGiftId } from "../../content/braai";
 
 import { cakeGiftId } from "../../content/cake";
 
@@ -191,8 +191,8 @@ export default function GiftCollection() {
                                           ? CircleDot
                                           : gift.id === "birthday-movie-night"
                                             ? Film
-                                            : gift.id === braaiGiftId
-                                              ? Utensils
+                                            : gift.id === ciderGiftId
+                                              ? BottleWine
                                               : gift.id === constellationKeyId
                                                 ? KeyRound
                                                 : gift.id === loveLetterGiftId

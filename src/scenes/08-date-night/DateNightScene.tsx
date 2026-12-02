@@ -47,6 +47,8 @@ import MovieSpinner from "./MovieSpinner";
 
 import DateNightPackage from "./DateNightPackage";
 
+import InterruptedMessage from "./InterruptedMessage";
+
 import "./date-night.css";
 
 interface DateNightSceneProps {
@@ -78,43 +80,37 @@ interface DateNightFlight {
 
 const dinnerReaction = [
   {
-    id: "date-wrong-answer",
+    id: "date-dinner-reaction",
 
-    text: "Wrong answer, baby.",
+    text: "In this economy? 😭",
 
     animation: "fade",
 
     fadeInMs: 500,
-    holdMs: 1400,
+
+    holdMs: 2000,
+
     fadeOutMs: 550,
+
     gapAfterMs: 200,
-  },
-  {
-    id: "date-staying-in",
-
-    text: "We're staying in tonight. Try again.",
-
-    animation: "fade",
-
-    fadeInMs: 500,
-    holdMs: 1800,
-    fadeOutMs: 550,
-    gapAfterMs: 250,
   },
 ] as const satisfies readonly NarrativeMessage[];
 
 const movieReaction = [
   {
-    id: "date-right-answer",
+    id: "date-movie-reaction",
 
-    text: "That's more like it.",
+    text: "Good girl 😌",
 
     animation: "fade",
 
     fadeInMs: 500,
+
     holdMs: 1500,
+
     fadeOutMs: 550,
-    gapAfterMs: 250,
+
+    gapAfterMs: 200,
   },
 ] as const satisfies readonly NarrativeMessage[];
 
@@ -129,21 +125,6 @@ const comfortIntroduction = [
     fadeInMs: 550,
     holdMs: 1800,
     fadeOutMs: 550,
-    gapAfterMs: 250,
-  },
-] as const satisfies readonly NarrativeMessage[];
-
-const dateConclusion = [
-  {
-    id: "date-cuddle",
-
-    text: "Wish I could be there to cuddle you.",
-
-    animation: "fade",
-
-    fadeInMs: 650,
-    holdMs: 2300,
-    fadeOutMs: 650,
     gapAfterMs: 250,
   },
 ] as const satisfies readonly NarrativeMessage[];
@@ -429,7 +410,13 @@ export default function DateNightScene({ onComplete }: DateNightSceneProps) {
 
           {phase === "choosing" && (
             <section className="date-scene">
-              <h1 className="birthday-message">How should we spend tonight?</h1>
+              <div className="date-heading-group">
+                <h1 className="birthday-message">Date night?</h1>
+
+                <p className="date-heading-subtitle">
+                  Doesn't have to be tonight
+                </p>
+              </div>
 
               <div
                 className="date-evening-options"
@@ -839,14 +826,9 @@ export default function DateNightScene({ onComplete }: DateNightSceneProps) {
             </section>
           )}
 
-          {/* Constellation transition */}
+          {/* Interrupted message before the surprise from home */}
 
-          {phase === "outro" && (
-            <NarrativeSequence
-              messages={dateConclusion}
-              onComplete={onComplete}
-            />
-          )}
+          {phase === "outro" && <InterruptedMessage onComplete={onComplete} />}
         </motion.div>
       </AnimatePresence>
 
