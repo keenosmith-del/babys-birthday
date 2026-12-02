@@ -242,103 +242,161 @@ export default function PictureEditor({ onCollect }: PictureEditorProps) {
 
     onCollect(
       imageDataUrl,
-      caption.trim() || "Us. ♥",
+      caption.trim() || "Us ♥",
       svg.getBoundingClientRect(),
     );
   }
 
   return (
     <div className="picture-editor">
-      <svg
-        ref={svgRef}
-        className={[
-          "picture-artwork",
+      <div className="picture-annotation-anchor">
+        <svg
+          ref={svgRef}
+          className={[
+            "picture-artwork",
 
-          drawingEnabled ? "picture-artwork--drawing" : "",
-        ]
-          .filter(Boolean)
-          .join(" ")}
-        viewBox="0 0 320 330"
-        xmlns="http://www.w3.org/2000/svg"
-        role="img"
-        aria-label="Our illustrated picture"
-        onPointerDown={beginStroke}
-        onPointerMove={extendStroke}
-        onPointerUp={endStroke}
-        onPointerCancel={endStroke}
-        onLostPointerCapture={resetPointer}
-      >
-        {/* White photographic paper */}
+            drawingEnabled ? "picture-artwork--drawing" : "",
+          ]
+            .filter(Boolean)
+            .join(" ")}
+          viewBox="0 0 320 330"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="Our illustrated picture"
+          onPointerDown={beginStroke}
+          onPointerMove={extendStroke}
+          onPointerUp={endStroke}
+          onPointerCancel={endStroke}
+          onLostPointerCapture={resetPointer}
+        >
+          {/* White photographic paper */}
 
-        <rect
-          x="0.5"
-          y="0.5"
-          width="319"
-          height="329"
-          fill="#FFFFFF"
-          stroke="#E8E8ED"
-        />
+          <rect
+            x="0.5"
+            y="0.5"
+            width="319"
+            height="329"
+            fill="#FFFFFF"
+            stroke="#E8E8ED"
+          />
 
-        {/* Photograph area */}
+          {/* Photograph area */}
 
-        <rect x="13" y="13" width="294" height="242" fill="#FAFAFA" />
+          <rect x="13" y="13" width="294" height="242" fill="#FAFAFA" />
 
-        <g transform="translate(16 8) scale(0.9)">
-          <CoupleDrawing together />
-        </g>
+          <g transform="translate(16 8) scale(0.9)">
+            <CoupleDrawing together />
+          </g>
 
-        {/* Her hand-drawn additions */}
+          {/* Her hand-drawn additions */}
 
-        {strokes.map((stroke) => {
-          if (stroke.points.length === 1) {
-            const point = stroke.points[0];
+          {strokes.map((stroke) => {
+            if (stroke.points.length === 1) {
+              const point = stroke.points[0];
+
+              return (
+                <circle
+                  key={stroke.id}
+                  cx={point.x}
+                  cy={point.y}
+                  r="1.1"
+                  fill={stroke.color}
+                />
+              );
+            }
 
             return (
-              <circle
+              <polyline
                 key={stroke.id}
-                cx={point.x}
-                cy={point.y}
-                r="1.1"
-                fill={stroke.color}
+                points={stroke.points
+                  .map((point) => `${point.x},${point.y}`)
+                  .join(" ")}
+                stroke={stroke.color}
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                fill="none"
               />
             );
-          }
+          })}
 
-          return (
-            <polyline
-              key={stroke.id}
-              points={stroke.points
-                .map((point) => `${point.x},${point.y}`)
-                .join(" ")}
-              stroke={stroke.color}
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              fill="none"
-            />
-          );
-        })}
+          {/* Optional personal caption */}
 
-        {/* Optional personal caption */}
+          <text
+            x="160"
+            y="295"
+            textAnchor="middle"
+            fontFamily='-apple-system, "Helvetica Neue", Arial, sans-serif'
+            fontSize="14"
+            fontStyle="italic"
+            fill="#1D1D1F"
+            textLength={caption.length > 28 ? 265 : undefined}
+            lengthAdjust="spacingAndGlyphs"
+          >
+            {caption.trim() || "Our first polaroid ♥"}
+          </text>
+        </svg>
 
-        <text
-          x="160"
-          y="295"
-          textAnchor="middle"
-          fontFamily='-apple-system, "Helvetica Neue", Arial, sans-serif'
-          fontSize="14"
-          fontStyle="italic"
-          fill="#1D1D1F"
-          textLength={caption.length > 28 ? 265 : undefined}
-          lengthAdjust="spacingAndGlyphs"
+        {/* Handwritten annotation outside the photograph */}
+
+        <svg
+          className="picture-annotation"
+          viewBox="0 0 180 100"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="We're cute, with an arrow pointing to our picture"
         >
-          {caption.trim() || "Us. ♥"}
-        </text>
-      </svg>
+          {/* Hand-drawn curved arrow */}
 
-      <p className="picture-editor-hint">
-        Leave a little something on our picture.
-      </p>
+          <path
+            className="picture-annotation-arrow"
+            d="
+          M136 35
+          C144 57
+          101 77
+          7 70
+        "
+            pathLength={1}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.65"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+
+          {/* Arrowhead draws in separately */}
+
+          <path
+            className="picture-annotation-arrowhead"
+            d="
+          M20 61
+          L7 70
+          L21 78
+        "
+            pathLength={1}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.65"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+
+          {/* Personal handwritten note */}
+
+          <text
+            className="picture-annotation-text"
+            x="99"
+            y="25"
+            textAnchor="middle"
+            transform="rotate(5 99 25)"
+            fill="currentColor"
+          >
+            We're cute 😌
+          </text>
+        </svg>
+      </div>
+
+      <p className="picture-editor-hint">You can draw on it if you want..</p>
 
       <div className="picture-tools" aria-label="Drawing tools">
         <button
@@ -427,7 +485,7 @@ export default function PictureEditor({ onCollect }: PictureEditorProps) {
 
       <input
         type="text"
-        className="picture-caption-input"
+        className="picture-caption-input birthday-text-input"
         aria-label="Picture caption"
         placeholder="Write something..."
         maxLength={36}

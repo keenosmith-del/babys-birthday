@@ -343,6 +343,299 @@ function noise(
 }
 
 /*
+ * Movement-sensitive scratch-card friction.
+ *
+ * Combines filtered abrasive noise,
+ * lower-frequency surface friction
+ * and irregular granular modulation.
+ *
+ * A single audio source is maintained
+ * throughout each scratching gesture.
+ */
+
+export function createScratchFriction() {
+  let idleTimer: number | null = null;
+
+  function createPlayback(activeGraph: AudioGraph) {
+    const { context, effects, noiseBuffer } = activeGraph;
+
+    const source = context.createBufferSource();
+
+    const textureSource = context.createBufferSource();
+
+    const highPass = context.createBiquadFilter();
+
+    const lowPass = context.createBiquadFilter();
+
+    const bodyFilter = context.createBiquadFilter();
+
+    const bodyGain = context.createGain();
+
+    const granularGain = context.createGain();
+
+    const movementGain = context.createGain();
+
+    /*
+     * Higher-frequency abrasive texture.
+     */
+
+    highPass.type = "highpass";
+
+    highPass.frequency.value = 850;
+
+    highPass.Q.value = 0.55;
+
+    lowPass.type = "lowpass";
+
+    lowPass.frequency.value = 5200;
+
+    lowPass.Q.value = 0.6;
+
+    /*
+     * Lower-frequency friction gives
+     * the scraping sound some body.
+     */
+
+    bodyFilter.type = "bandpass";
+
+    bodyFilter.frequency.value = 1100;
+
+    bodyFilter.Q.value = 0.85;
+
+    bodyGain.gain.value = 0.38;
+
+    /*
+     * Irregular granular amplitude.
+     *
+     * Generate tiny variations in
+     * pressure and surface texture.
+     */
+
+    const sampleRate = context.sampleRate;
+
+    const textureLength = Math.round(sampleRate * 0.85);
+
+    const textureBuffer = context.createBuffer(1, textureLength, sampleRate);
+
+    const texture = textureBuffer.getChannelData(0);
+
+    let current = 0.55;
+
+    let target = current;
+
+    let nextChange = 0;
+
+    for (let index = 0; index < texture.length; index++) {
+      if (index >= nextChange) {
+        target = 0.18 + Math.random() * 0.82;
+
+        nextChange =
+          index +
+          Math.max(
+            1,
+            Math.round(sampleRate * (0.0015 + Math.random() * 0.008)),
+          );
+      }
+
+      current += (target - current) * 0.12;
+
+      texture[index] = current;
+    }
+
+    source.buffer = noiseBuffer;
+
+    source.loop = true;
+
+    textureSource.buffer = textureBuffer;
+
+    textureSource.loop = true;
+
+    granularGain.gain.value = 0;
+
+    movementGain.gain.value = 0;
+
+    /*
+     * Layer the abrasive and body
+     * frequencies before modulation.
+     */
+
+    source.connect(highPass);
+
+    highPass.connect(lowPass);
+
+    lowPass.connect(granularGain);
+
+    source.connect(bodyFilter);
+
+    bodyFilter.connect(bodyGain);
+
+    bodyGain.connect(granularGain);
+
+    textureSource.connect(granularGain.gain);
+
+    granularGain.connect(movementGain);
+
+    movementGain.connect(effects);
+
+    const now = context.currentTime;
+
+    source.start(
+      now,
+
+      Math.random() * noiseBuffer.duration,
+    );
+
+    textureSource.start(
+      now,
+
+      Math.random() * textureBuffer.duration,
+    );
+
+    let released = false;
+
+    function release() {
+      if (released) {
+        return;
+      }
+
+      released = true;
+
+      function disconnect() {
+        source.disconnect();
+
+        textureSource.disconnect();
+
+        highPass.disconnect();
+
+        lowPass.disconnect();
+
+        bodyFilter.disconnect();
+
+        bodyGain.disconnect();
+
+        granularGain.disconnect();
+
+        movementGain.disconnect();
+      }
+
+      if (context.state === "closed") {
+        disconnect();
+
+        return;
+      }
+
+      const time = context.currentTime;
+
+      movementGain.gain.cancelScheduledValues(time);
+
+      movementGain.gain.setTargetAtTime(0, time, 0.012);
+
+      source.onended = disconnect;
+
+      source.stop(time + 0.065);
+
+      textureSource.stop(time + 0.065);
+    }
+
+    return {
+      activeGraph,
+
+      context,
+
+      movementGain,
+
+      highPass,
+
+      lowPass,
+
+      release,
+    };
+  }
+
+  let playback: ReturnType<typeof createPlayback> | null = null;
+
+  /*
+   * Stop immediately when scratching
+   * ends, with a tiny audio fade to
+   * prevent audible clicking.
+   */
+
+  function stop() {
+    if (idleTimer !== null) {
+      window.clearTimeout(idleTimer);
+
+      idleTimer = null;
+    }
+
+    const currentPlayback = playback;
+
+    playback = null;
+
+    currentPlayback?.release();
+  }
+
+  /*
+   * Movement controls the intensity
+   * and roughness of the friction.
+   */
+
+  function move(distance: number, elapsedMs: number) {
+    if (!graph || graph.context.state !== "running" || distance < 0.3) {
+      return;
+    }
+
+    if (playback && playback.activeGraph !== graph) {
+      stop();
+    }
+
+    if (!playback) {
+      playback = createPlayback(graph);
+    }
+
+    const { context, movementGain, highPass, lowPass } = playback;
+
+    const speed = distance / Math.max(4, elapsedMs);
+
+    const intensity = Math.min(1, Math.max(0.08, speed / 1.3));
+
+    const now = context.currentTime;
+
+    /*
+     * Slow movement sounds soft.
+     * Fast movement becomes rougher
+     * and slightly brighter.
+     */
+
+    const gain = 0.045 + intensity * 0.18;
+
+    movementGain.gain.cancelScheduledValues(now);
+
+    movementGain.gain.setTargetAtTime(gain, now, 0.018);
+
+    highPass.frequency.setTargetAtTime(650 + intensity * 650, now, 0.045);
+
+    lowPass.frequency.setTargetAtTime(3400 + intensity * 2400, now, 0.045);
+
+    /*
+     * If the cursor stops moving,
+     * stop the friction even while
+     * the mouse is still held down.
+     */
+
+    if (idleTimer !== null) {
+      window.clearTimeout(idleTimer);
+    }
+
+    idleTimer = window.setTimeout(stop, 95);
+  }
+
+  return {
+    move,
+    stop,
+  };
+}
+
+/*
  * Continuous charcoal braai ambience.
  *
  * Filtered noise produces the gentle

@@ -321,3 +321,89 @@ input:focus-visible {
     transition: none;
   }
 }
+
+/* -------------------------
+   Refined text inputs
+   ------------------------- */
+
+input.birthday-text-input {
+  display: block;
+
+  min-width: 0;
+
+  padding: 0 22px;
+
+  border: 1px solid var(--color-border);
+
+  border-radius: var(--radius-full);
+
+  background: var(--color-surface);
+
+  color: var(--color-primary);
+
+  font-family: var(--font-family);
+
+  font-size: var(--font-size-small);
+
+  font-weight: var(--font-weight-regular);
+
+  text-align: center;
+
+  caret-color: var(--color-primary);
+
+  transition:
+    background-color var(--duration-normal) var(--ease-standard),
+    border-color var(--duration-normal) var(--ease-standard);
+}
+
+input.birthday-text-input::placeholder {
+  color: var(--color-secondary);
+
+  opacity: 1;
+}
+
+/*
+ * Subtle focus indication without
+ * an additional outer outline.
+ *
+ * Applies equally to pointer
+ * interaction and keyboard focus.
+ */
+
+input.birthday-text-input:focus,
+input.birthday-text-input:focus-visible {
+  outline: none;
+
+  outline-offset: 0;
+
+  box-shadow: none;
+
+  border-color: #d1d1d6;
+
+  background: var(--color-white);
+}
+
+/*
+ * Hide the placeholder as soon
+ * as the field receives focus.
+ */
+
+input.birthday-text-input:focus::placeholder {
+  color: transparent;
+
+  opacity: 0;
+}
+
+input.birthday-text-input[readonly] {
+  border-color: var(--color-border);
+
+  background: var(--color-off-white);
+
+  color: var(--color-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  input.birthday-text-input {
+    transition: none;
+  }
+}

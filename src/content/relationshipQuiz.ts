@@ -84,11 +84,11 @@ export const relationshipQuiz: readonly QuizQuestion[] = [
 
     question: "What do you think I love most about you?",
 
-    placeholder: "What do you think, baby?",
+    placeholder: "What do you think?",
 
     reaction: "The correct answer was 'That ass 🍑' but you know I love everything about you.",
 
-    expectedAnswer: "everything about you",
+    expectedAnswer: "That ass 🍑",
   },
   {
     id: "rather-be-doing",

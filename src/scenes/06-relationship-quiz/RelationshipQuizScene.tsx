@@ -26,26 +26,16 @@ const quizIntroduction = [
   {
     id: "quiz-introduction",
 
-    text: "Let's see how many you can get right.",
-
-    animation: "stream",
-
-    initialDelayMs: 150,
-    characterDelayMs: 55,
-    holdMs: 1500,
-    fadeOutMs: 550,
-    gapAfterMs: 200,
-  },
-  {
-    id: "quiz-pressure",
-
-    text: "No pressure, baby.",
+    text: "Right, time to interrogate you.",
 
     animation: "fade",
 
     fadeInMs: 500,
-    holdMs: 1200,
+
+    holdMs: 1800,
+
     fadeOutMs: 500,
+
     gapAfterMs: 200,
   },
 ] as const satisfies readonly NarrativeMessage[];
@@ -308,7 +298,7 @@ export default function RelationshipQuizScene({
             <div className="quiz-written">
               <input
                 type="text"
-                className="quiz-written-input"
+                className="quiz-written-input birthday-text-input"
                 aria-label={question.question}
                 placeholder={question.placeholder}
                 maxLength={80}

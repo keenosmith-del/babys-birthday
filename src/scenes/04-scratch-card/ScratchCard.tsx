@@ -4,7 +4,10 @@ import type { PointerEvent as ReactPointerEvent, ReactNode } from "react";
 
 import { scratchCardSecrets } from "../../content/scratchCard";
 
-import { playSound } from "../../components/audio/audioEngine";
+import {
+  playSound,
+  createScratchFriction,
+} from "../../components/audio/audioEngine";
 
 const CANVAS_WIDTH = 520;
 const CANVAS_HEIGHT = 280;
@@ -102,6 +105,10 @@ export default function ScratchCard({
 
   const previousPoint = useRef<Point | null>(null);
 
+  const scratchFriction = useRef(createScratchFriction());
+
+  const lastScratchTime = useRef(0);
+
   const completed = useRef(false);
 
   const lastProgressCheck = useRef(0);
@@ -156,36 +163,19 @@ export default function ScratchCard({
     }
 
     /*
-     * Draw the decorative star.
+     * Question mark on the
+     * unscratched coating.
      */
-
-    const centerX = CANVAS_WIDTH / 2;
-
-    const centerY = CANVAS_HEIGHT / 2 - 24;
 
     context.fillStyle = "#8D7B5C";
 
-    context.beginPath();
+    context.textAlign = "center";
 
-    context.moveTo(centerX, centerY - 21);
+    context.textBaseline = "middle";
 
-    context.lineTo(centerX + 5, centerY - 5);
+    context.font = '500 56px -apple-system, "Helvetica Neue", sans-serif';
 
-    context.lineTo(centerX + 21, centerY);
-
-    context.lineTo(centerX + 5, centerY + 5);
-
-    context.lineTo(centerX, centerY + 21);
-
-    context.lineTo(centerX - 5, centerY + 5);
-
-    context.lineTo(centerX - 21, centerY);
-
-    context.lineTo(centerX - 5, centerY - 5);
-
-    context.closePath();
-
-    context.fill();
+    context.fillText("?", CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 - 25);
 
     /*
      * Coating instructions.
@@ -217,12 +207,18 @@ export default function ScratchCard({
 
     lastProgressCheck.current = 0;
 
+    lastScratchTime.current = 0;
+
     return () => {
+      scratchFriction.current.stop();
+
       contextRef.current = null;
 
       activePointer.current = null;
 
       previousPoint.current = null;
+
+      lastScratchTime.current = 0;
     };
   }, []);
 
@@ -242,6 +238,10 @@ export default function ScratchCard({
     }
 
     completed.current = true;
+
+    scratchFriction.current.stop();
+
+    lastScratchTime.current = 0;
 
     activePointer.current = null;
 
@@ -317,19 +317,44 @@ export default function ScratchCard({
     const context = contextRef.current;
 
     if (!context || completed.current) {
+      scratchFriction.current.stop();
+
       return;
     }
 
     const previous = previousPoint.current;
 
-    if (
+    const now = performance.now();
+
+    const elapsed =
+      lastScratchTime.current > 0 ? now - lastScratchTime.current : 16;
+
+    lastScratchTime.current = now;
+
+    /*
+     * Only produce friction when the
+     * cursor actually moves across
+     * the scratchable surface.
+     */
+
+    const insideCard =
       point.x >= 0 &&
       point.x <= CANVAS_WIDTH &&
       point.y >= 0 &&
-      point.y <= CANVAS_HEIGHT
-    ) {
-      playSound("scratch");
+      point.y <= CANVAS_HEIGHT;
+
+    if (insideCard && previous) {
+      const distance = Math.hypot(point.x - previous.x, point.y - previous.y);
+
+      scratchFriction.current.move(distance, elapsed);
+    } else {
+      scratchFriction.current.stop();
     }
+
+    /*
+     * Preserve the existing continuous
+     * canvas erasing behaviour.
+     */
 
     context.globalCompositeOperation = "destination-out";
 
@@ -376,6 +401,8 @@ export default function ScratchCard({
 
     previousPoint.current = null;
 
+    lastScratchTime.current = 0;
+
     scratch(getPoint(event));
 
     checkProgress(true);
@@ -392,9 +419,13 @@ export default function ScratchCard({
   }
 
   function finishScratch(event: ReactPointerEvent<HTMLCanvasElement>) {
+    scratchFriction.current.stop();
+
     activePointer.current = null;
 
     previousPoint.current = null;
+
+    lastScratchTime.current = 0;
 
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
@@ -420,9 +451,13 @@ export default function ScratchCard({
         onPointerUp={finishScratch}
         onPointerCancel={finishScratch}
         onLostPointerCapture={() => {
+          scratchFriction.current.stop();
+
           activePointer.current = null;
 
           previousPoint.current = null;
+
+          lastScratchTime.current = 0;
         }}
       />
 

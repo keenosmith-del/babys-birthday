@@ -69,18 +69,6 @@ const photoInstructions = [
 
 const pictureConclusion = [
   {
-    id: "picture-better",
-
-    text: "Our first polaroid together ♥️",
-
-    animation: "fade",
-
-    fadeInMs: 500,
-    holdMs: 1500,
-    fadeOutMs: 550,
-    gapAfterMs: 200,
-  },
-  {
     id: "picture-missing-you",
 
     text: "Still wish I could be there though.",
