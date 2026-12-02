@@ -23,7 +23,9 @@ export type SoundEffect =
   | "bottle-open"
   | "wish-countdown"
   | "wish-go"
-  | "candle-blow";
+  | "candle-blow"
+  | "flight"
+  | "arrival";
 
 interface AudioState {
   volume: number;
@@ -620,6 +622,32 @@ export function playSound(effect: SoundEffect) {
       noise(0.32, 0.045, 1700, 0.12);
 
       noise(0.2, 0.025, 2600, 0.25);
+
+      break;
+
+    case "flight":
+      /*
+       * A quiet aircraft-like sound.
+       * Deliberately much softer than
+       * the interactive sound effects.
+       */
+
+      noise(2.8, 0.025, 480, 0, "lowpass");
+
+      noise(1.6, 0.012, 920, 0.15);
+
+      break;
+
+    case "arrival":
+      /*
+       * Soft arrival chime.
+       */
+
+      tone(523.25, 0.32, 0.045);
+
+      tone(659.25, 0.38, 0.04, 0.12);
+
+      tone(783.99, 0.42, 0.035, 0.24);
 
       break;
 

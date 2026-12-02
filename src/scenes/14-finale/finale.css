@@ -1,0 +1,581 @@
+.finale-transition {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+}
+
+.finale-empty-screen {
+  width: 100%;
+  min-height: 320px;
+}
+
+/* -------------------------
+   Flight to Shanghai
+   ------------------------- */
+
+.finale-flight-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-4);
+
+  width: 100%;
+  max-width: 880px;
+
+  overflow: hidden;
+
+  text-align: center;
+}
+
+.finale-flight-svg {
+  display: block;
+
+  width: 100%;
+  max-width: 800px;
+
+  height: auto;
+
+  overflow: hidden;
+}
+
+.finale-flight-caption {
+  min-height: 22px;
+
+  margin: 0;
+
+  font-size: var(--font-size-small);
+
+  color: var(--color-secondary);
+}
+
+.finale-destination {
+  opacity: 0;
+
+  transition: opacity 0.9s ease-in-out;
+}
+
+.finale-destination--visible {
+  opacity: 1;
+}
+
+.finale-plane {
+  transition: opacity 0.45s ease-in-out;
+}
+
+.finale-arrival-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation: finale-arrival-pulse 1s ease-out both;
+}
+
+@keyframes finale-arrival-pulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+
+  65% {
+    transform: scale(1.5);
+    opacity: 0.3;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+}
+
+/* -------------------------
+   The final birthday gift
+   ------------------------- */
+
+.finale-character-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-6);
+
+  width: 100%;
+
+  text-align: center;
+}
+
+.finale-character-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 75px;
+}
+
+.finale-character-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  overflow: hidden;
+}
+
+.finale-character-artwork {
+  width: 245px;
+  max-width: 100%;
+
+  aspect-ratio: 220 / 260;
+}
+
+.birthday-final-gift-svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+}
+
+.finale-character-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 48px;
+}
+
+.finale-character-actions .button--primary {
+  min-width: 135px;
+}
+
+/* Little walking animation */
+
+.finale-character-walking {
+  animation: finale-character-step 0.48s ease-in-out infinite;
+}
+
+@keyframes finale-character-step {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.finale-walking-leg {
+  transform-origin: 0 0;
+
+  animation: finale-leg-step 0.48s ease-in-out infinite;
+}
+
+.finale-walking-leg--right {
+  animation-delay: -0.24s;
+}
+
+@keyframes finale-leg-step {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+/* Ribbon moves gently with each step */
+
+.finale-ribbon-bounce {
+  transform-origin: 0 0;
+
+  animation: finale-ribbon-step 0.48s ease-in-out infinite;
+}
+
+@keyframes finale-ribbon-step {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.finale-flight-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+/* -------------------------
+   Permanent closing screen
+   ------------------------- */
+
+.finale-ending {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  min-height: 360px;
+
+  gap: 56px;
+
+  text-align: center;
+}
+
+.finale-ending > .birthday-message {
+  font-size: 52px;
+}
+
+.finale-ending-actions {
+  width: 100%;
+}
+
+.finale-collection-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 17px;
+
+  width: 100%;
+}
+
+.finale-collection-link {
+  padding: 7px 12px;
+
+  border: 0;
+  border-radius: var(--radius-full);
+
+  background: transparent;
+
+  color: var(--color-secondary);
+
+  font-size: 13px;
+}
+
+.finale-collection-link:hover {
+  color: var(--color-primary);
+}
+
+.finale-export-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+.finale-export-actions .button {
+  min-width: 135px;
+}
+
+.finale-export-feedback {
+  min-height: 18px;
+
+  margin: 0;
+
+  color: var(--color-secondary);
+
+  font-size: 11px;
+}
+
+/* -------------------------
+   Complete collection
+   ------------------------- */
+
+.final-collection-dialog {
+  position: fixed;
+
+  inset: 0;
+
+  width: min(860px, calc(100vw - 96px));
+
+  height: min(850px, calc(100vh - 64px));
+  height: min(850px, calc(100dvh - 64px));
+
+  max-width: none;
+  max-height: none;
+
+  padding: 0;
+
+  border: 1px solid #e8e8ed;
+  border-radius: 22px;
+
+  background: #ffffff;
+  color: #1d1d1f;
+
+  color-scheme: light;
+
+  box-shadow: 0 24px 90px #00000025;
+
+  overflow: hidden;
+}
+
+.final-collection-dialog[open] {
+  display: flex;
+  flex-direction: column;
+
+  animation: finale-overview-enter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.final-collection-dialog::backdrop {
+  background: #1d1d1f30;
+
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+@keyframes finale-overview-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.final-collection-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-shrink: 0;
+
+  gap: 20px;
+
+  padding: 24px 30px;
+
+  border-bottom: 1px solid #e8e8ed;
+}
+
+.final-collection-header h2 {
+  margin: 0 0 7px;
+
+  font-size: 23px;
+  font-weight: 500;
+
+  letter-spacing: -0.025em;
+}
+
+.final-collection-header p {
+  margin: 0;
+
+  font-size: 12px;
+
+  color: #86868b;
+}
+
+.final-collection-close {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 34px;
+  height: 34px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: #f5f5f7;
+
+  color: #86868b;
+}
+
+.final-collection-close:hover {
+  background: #ededf0;
+  color: #1d1d1f;
+}
+
+.final-collection-scroll {
+  flex: 1;
+
+  min-height: 0;
+
+  padding: 24px 30px 30px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: #d1d1d6 transparent;
+}
+
+.final-collection-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.final-collection-item {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 7px;
+
+  min-width: 0;
+  min-height: 190px;
+
+  padding: 18px 12px;
+
+  border: 1px solid #e8e8ed;
+  border-radius: 14px;
+
+  text-align: center;
+}
+
+.final-gift-number {
+  position: absolute;
+
+  top: 12px;
+  left: 12px;
+
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+
+  color: #a1a1a6;
+}
+
+.final-gift-image-space {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 105px;
+}
+
+.final-gift-image-space img {
+  display: block;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: contain;
+}
+
+.final-gift-icon {
+  display: grid;
+  place-items: center;
+
+  width: 62px;
+  height: 62px;
+
+  border-radius: 18px;
+}
+
+.final-collection-item h3 {
+  margin: 0;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+.final-gift-category {
+  margin: 0;
+
+  color: #86868b;
+
+  font-size: 10px;
+}
+
+.final-collection-footnote {
+  max-width: 480px;
+
+  margin: 30px auto 16px;
+
+  color: #86868b;
+
+  font-size: 12px;
+
+  text-align: center;
+
+  line-height: 1.6;
+}
+
+.final-collection-download {
+  display: flex;
+  justify-content: center;
+
+  width: 100%;
+}
+
+/* Compact MacBook windows */
+
+@media (max-height: 720px) {
+  .finale-character-scene {
+    gap: var(--space-4);
+  }
+
+  .finale-character-artwork {
+    width: 210px;
+  }
+
+  .finale-character-heading {
+    min-height: 60px;
+  }
+
+  .finale-ending {
+    gap: 38px;
+  }
+
+  .final-collection-dialog {
+    height: calc(100vh - 40px);
+    height: calc(100dvh - 40px);
+  }
+}
+
+@media (max-width: 850px) {
+  .final-collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finale-character-walking,
+  .finale-walking-leg,
+  .finale-ribbon-bounce,
+  .finale-arrival-halo,
+  .final-collection-dialog[open] {
+    animation: none;
+  }
+
+  .finale-destination,
+  .finale-plane {
+    transition: none;
+  }
+}

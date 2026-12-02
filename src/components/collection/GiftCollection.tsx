@@ -35,6 +35,8 @@ import { braaiGiftId } from "../../content/braai";
 
 import { cakeGiftId } from "../../content/cake";
 
+import { finalGiftId } from "../../content/finale";
+
 import "./gift-collection.css";
 
 export default function GiftCollection() {
@@ -197,7 +199,9 @@ export default function GiftCollection() {
                                                   ? Mail
                                                   : gift.id === cakeGiftId
                                                     ? Cake
-                                                    : Gift;
+                                                    : gift.id === finalGiftId
+                                                      ? Heart
+                                                      : Gift;
 
                       return (
                         <div key={gift.id} className="collection-item">
@@ -228,7 +232,9 @@ export default function GiftCollection() {
                               <span className="collection-item-type">
                                 {gift.kind === "coupon"
                                   ? "Birthday coupon"
-                                  : "Keepsake"}
+                                  : gift.id === finalGiftId
+                                    ? "Your birthday wish"
+                                    : "Keepsake"}
                               </span>
                             </span>
 

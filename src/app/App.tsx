@@ -19,7 +19,7 @@ export default function App() {
     currentScene === "constellation" || currentScene === "treasure-hunt";
 
   const darkWish =
-    (currentScene === "birthday-wish" && wishDark) || currentScene === "finale";
+    (currentScene === "birthday-wish" || currentScene === "finale") && wishDark;
 
   const night = nightSky || darkWish;
 
